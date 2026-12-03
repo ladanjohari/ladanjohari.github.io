@@ -477,6 +477,14 @@ done</div>
       const mac = d.getElementById(tab === 'layout' ? 'lmac' : 'mac');
       if (!mac) return;
       const m = mac.getBoundingClientRect();
+      const ex = tab !== 'layout' && d.getElementById('extra');
+      if (ex) {
+        // the real-size Mac (1710 pt wide): crop to the to-do's list, from just left of it to a little past its icon
+        const e = ex.getBoundingClientRect(), zm = m.width / 1710, x0 = e.right - 300 * zm, x1 = e.right + 150 * zm;
+        const sc = W / (x1 - x0);
+        f.style.transform = 'translate(' + (-x0 * sc) + 'px,' + (-m.top * sc) + 'px) scale(' + sc + ')';
+        return;
+      }
       const sc = Math.max(W / (0.6 * m.width), H / m.height);
       f.style.transform = 'translate(' + (-(m.right - W / sc) * sc) + 'px,' + (-m.top * sc) + 'px) scale(' + sc + ')';
     }
