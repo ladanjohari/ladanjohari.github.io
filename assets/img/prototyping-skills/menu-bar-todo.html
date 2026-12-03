@@ -263,7 +263,7 @@
   .panel button.on { background: var(--chip); font-weight: 600; }
 </style>
 
-<div class="top"><nav class="tabs" id="tabs" aria-label="Steps"><a href="#layout" data-t="layout">Layout</a><a href="#skeleton" data-t="skeleton">Skeleton</a><a href="#visual" data-t="visual">Visual language</a><a href="#prototype" data-t="prototype">Prototype</a></nav></div>
+<div class="top"><nav class="tabs" id="tabs" aria-label="Steps"><a href="#layout" data-t="layout">Layout</a><a href="#visual" data-t="visual">Visual language</a><a href="#skeleton" data-t="skeleton">Skeleton</a><a href="#prototype" data-t="prototype">Prototype</a></nav></div>
 
 <!-- ======================= Layout tab (/layouting) ======================= -->
 <section id="t-layout">
@@ -379,7 +379,7 @@ const STEPS = [
 ];
 const LALTS = ["A  Menu", "B  Field on top", "C  Field at the bottom"];
 const ALTS = ["A  Stays struck through until the list closes", "B  Moves to a Done section", "C  Leaves, with Undo"];
-const TABS = ["layout", "skeleton", "visual", "prototype"];
+const TABS = ["layout", "visual", "skeleton", "prototype"];
 const st = { step: 0, alt: 0, open: false, tasks: [], undo: null, editing: null, touched: false,
              L: { step: 0, alt: 1, list: [], done: [], open: false, sheet: false, typing: false, added: null } };
 const $ = id => document.getElementById(id);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rapid UI Prototyping &middot; Ladan Johari</title>
-  <meta name="description" content="Seven Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
+  <meta name="description" content="Six Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <meta property="og:title" content="Rapid UI Prototyping &middot; Ladan Johari" />
-  <meta property="og:description" content="Seven Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
+  <meta property="og:description" content="Six Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
   <meta property="og:url" content="https://ladanjohari.com/projects/prototyping-skills.html" />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="https://ladanjohari.com/assets/img/prototyping-skills/og-demo.jpg" />
@@ -268,7 +268,7 @@
   <div class="cs-header">
     <h1 class="cs-title">Rapid UI Prototyping</h1>
     <p class="cs-descriptor">
-      Seven Claude Code commands that take a designer from one sentence to a working prototype on every device, a short film and a page to share it. You answer multiple-choice questions. Claude builds.
+      Six Claude Code commands that take a designer from one sentence to a working prototype on every device, a short film and a page to share it. You answer multiple-choice questions. Claude builds.
     </p>
     <div class="cs-meta">
       <span>2026</span><span class="sep">/</span>
@@ -314,9 +314,8 @@
       <button class="step" data-s="0">install</button>
       <button class="step" data-s="1">/define</button>
       <button class="step" data-s="2">/layouting</button>
-      <button class="step" data-s="3">/skeleton</button>
-      <button class="step" data-s="4">/visual-language</button>
-      <button class="step" data-s="5">/high-fidelity</button>
+      <button class="step" data-s="3">/visual-language</button>
+      <button class="step" data-s="4">/high-fidelity</button>
       <button class="step pause" id="pause" aria-pressed="false">Pause</button>
     </div>
     <p class="demo-cap">One small project, a to-do list in the Mac menu bar, from one sentence to a working prototype. Click a command to jump.</p>
@@ -329,13 +328,12 @@
       <ul class="cmds">
         <li><code>/define</code><span>Asks who it&rsquo;s for, on which devices, and what already exists. Writes the brief.</span></li>
         <li><code>/layouting</code><span>Lays out the flow in grey boxes on every device, with 2 or 3 options to pick from.</span></li>
-        <li><code>/skeleton</code><span>For a feature inside an existing app: the app in grey, the new part in full color.</span></li>
         <li><code>/visual-language</code><span>Sets color, type, widgets and motion, and keeps the host platform&rsquo;s own system.</span></li>
-        <li><code>/high-fidelity</code><span>Builds the working prototype with that visual language. One shared state, so a hand-off between devices really works.</span></li>
+        <li><code>/high-fidelity</code><span>Builds the working prototype with that visual language, plus a view with the host app in grey and only the new part in color. One shared state, so a hand-off between devices really works.</span></li>
         <li><code>/video</code><span>Films the prototype in about 30 seconds, problem first.</span></li>
         <li><code>/project-page</code><span>Puts the film, the clickable prototype and the options that were tried on one page.</span></li>
       </ul>
-      <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and every picture in one file, <code>index.html</code>, one tab per step. Each command reads what the last one left there, and ends by naming the next one to type.</p>
+      <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and every picture in one file, <code>index.html</code>, one tab per view. Each command reads what the last one left there, and ends by naming the next one to type.</p>
     </div>
 
     <!-- The example, hidden for now (Ladan, 2 Dec). Remove this comment wrapper to show it again.
@@ -346,9 +344,9 @@
         <ol class="ex">
           <li><img src="/assets/img/prototyping-skills/example/1-define.jpg" width="830" height="720" loading="lazy" alt="The brief, BRIEF.md: problem, people, the Mac menu bar as host"><code>/define</code><span>The brief: Sam, a freelance designer whose sticky notes end up under the laptop. Mac only, Apple&rsquo;s menu bar rules.</span></li>
           <li><img src="/assets/img/prototyping-skills/example/2-layouting.jpg" width="830" height="720" loading="lazy" alt="Grey layout: the list under the menu bar icon, the field on top, a new task added"><code>/layouting</code><span>Three options in grey, each clickable. Picked: B, the field on top, closest to the icon.</span></li>
-          <li><img src="/assets/img/prototyping-skills/example/3-skeleton.jpg" width="830" height="720" loading="lazy" alt="The real macOS menu bar in grey, the to-do list in color"><code>/skeleton</code><span>A real macOS menu bar at true size, in grey. Only the to-do is in color.</span></li>
           <li><img src="/assets/img/prototyping-skills/example/4-visual-language.jpg" width="830" height="720" loading="lazy" alt="The list&rsquo;s widgets: the menu bar icon, rest, hover with delete, checked, editing, keyboard focus"><code>/visual-language</code><span>Apple&rsquo;s system kept. The product adds the count, the done style, a blue wash on a new task.</span></li>
-          <li><img src="/assets/img/prototyping-skills/example/5-high-fidelity.jpg" width="830" height="720" loading="lazy" alt="The working prototype: one task checked off, the count says 3"><code>/high-fidelity</code><span>Working: add, edit, delete, check off. A done task stays struck through until the list closes.</span></li>
+          <li><img src="/assets/img/prototyping-skills/example/3-skeleton.jpg" width="830" height="720" loading="lazy" alt="The real macOS menu bar in grey, the to-do list in color"><code>/high-fidelity</code><span>The Skeleton tab: a real macOS menu bar at true size, in grey. Only the to-do is in color.</span></li>
+          <li><img src="/assets/img/prototyping-skills/example/5-high-fidelity.jpg" width="830" height="720" loading="lazy" alt="The working prototype: one task checked off, the count says 3"><code>/high-fidelity</code><span>The Prototype tab, working: add, edit, delete, check off. A done task stays struck through until the list closes.</span></li>
         </ol>
       </div>
     </div>
@@ -359,8 +357,8 @@
 <div class="term"><span class="d"># once, in Terminal</span>
 git clone https://github.com/ladanjohari/skills.git
 mkdir -p ~/.claude/skills
-for s in define layouting skeleton high-fidelity visual-language \
-         video project-page prototype-video prototype-video-engine; do
+for s in define layouting visual-language high-fidelity \
+         video project-page; do
   cp -R skills/skills/$s ~/.claude/skills/
 done</div>
       <ol class="how">
@@ -440,7 +438,7 @@ done</div>
 
     /* Left column: each command shows up as it is typed, and gets its check when its output lands.
        After /high-fidelity, the three commands that take it further show up dimmed. */
-    const CMDS = [['/define', 'the brief'], ['/layouting', 'grey layout'], ['/skeleton', 'macOS in grey, the list in color'], ['/visual-language', 'color, type, motion'], ['/high-fidelity', 'working prototype']];
+    const CMDS = [['/define', 'the brief'], ['/layouting', 'grey layout'], ['/visual-language', 'color, type, motion'], ['/high-fidelity', 'working prototype']];
     const NEXT = ['/video', '/project-page'];
     function cmdStart(i) {
       let li = cl.children[i];
@@ -584,40 +582,31 @@ done</div>
       async (t) => {
         await wait(400, t);
         cmdStart(2);
-        await prompt('/skeleton', t, 45);
-        await spin('Greying out macOS', 1100, t);
-        tool('Edit', 'proto/menu-bar-todo/index.html', 'Skeleton tab: the real menu bar in grey, the list in color');
-        await wait(500, t);
-        goIn('skeleton', 0);
-        show('skeleton', 'localhost:8000/proto/menu-bar-todo/index.html#skeleton');
-        cmdDone(2);
-        await wait(1400, t);
-        goIn('skeleton', 1);
-        await wait(2400, t);
-      },
-      async (t) => {
-        await wait(400, t);
-        cmdStart(3);
         await prompt('/visual-language', t, 45);
         await spin('Choosing color, type and motion', 1100, t);
         tool('Edit', 'proto/menu-bar-todo/index.html', 'Visual language tab: the system blue, SF Pro, the checkbox, 4 motions');
         await wait(500, t);
         show('visual', 'localhost:8000/proto/menu-bar-todo/index.html#visual');
-        cmdDone(3);
+        cmdDone(2);
         await wait(900, t);
         clickIn('visual', '[data-replay-all]');
         await wait(3000, t);
       },
       async (t) => {
         await wait(400, t);
-        cmdStart(4);
+        cmdStart(3);
         await prompt('/high-fidelity', t, 45);
         await spin('Building the working prototype', 1300, t);
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Skeleton tab: the real menu bar in grey, the list in color');
+        await wait(400, t);
+        goIn('skeleton', 0);
+        show('skeleton', 'localhost:8000/proto/menu-bar-todo/index.html#skeleton');
+        await wait(2200, t);
         tool('Edit', 'proto/menu-bar-todo/index.html', 'Prototype tab: add, check off, edit, delete, all working');
         await wait(500, t);
         goIn('prototype', 0);
         show('prototype', 'localhost:8000/proto/menu-bar-todo/index.html#prototype');
-        cmdDone(4);
+        cmdDone(3);
         showNext();
         /* The key moment: a task comes up, it goes in with one line, one gets done, the count stays in sight. */
         await wait(1800, t);
@@ -677,7 +666,7 @@ done</div>
     });
 
     /* Reduced motion: no loop, the finished desktop with every window open. */
-    if (still) { pauseBtn.hidden = true; current = 5; mark(5); play(5); return; }
+    if (still) { pauseBtn.hidden = true; current = 4; mark(4); play(4); return; }
     new IntersectionObserver(es => es.forEach(e => {
       visible = e.isIntersecting;
       if (visible && !paused) play(current); else stop();
