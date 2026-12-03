@@ -265,11 +265,11 @@
     <div class="cs-meta">
       <span>2026</span><span class="sep">/</span>
       <span>Claude Code skills</span><span class="sep">/</span>
-      <a href="https://session-indicator.ladanjohari.com">Example: Session Indicator &rarr;</a>
+      <a href="/assets/img/prototyping-skills/menu-bar-todo.html">Example: Menu Bar To-Do &rarr;</a>
     </div>
   </div>
 
-  <section class="demo" aria-label="A Claude Code session running the commands on Session Indicator">
+  <section class="demo" aria-label="A Claude Code session running the commands on a menu bar to-do list">
     <div class="stage" id="stage">
       <div class="menubar" aria-hidden="true"><div><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span><span>Window</span></div><div>Mon 30 Nov 14:20</div></div>
 
@@ -279,7 +279,7 @@
       </div>
 
       <div class="win dark move" id="w-term" aria-hidden="true">
-        <div class="win-bar"><i></i><i></i><i></i><span>claude &middot; ~/ideas/session-indicator</span></div>
+        <div class="win-bar"><i></i><i></i><i></i><span>claude &middot; ~/ideas/menu-bar-todo</span></div>
         <div class="win-body">
           <div class="cc">
             <div class="log" id="log"></div>
@@ -289,16 +289,17 @@
         </div>
       </div>
 
-      <!-- What each command made, opened as a file. The Mac files are the real Session Indicator run, cropped to the menu bar corner. -->
+      <!-- What each command made, opened as a file. The tabs of one file, the real menu bar to-do run, the Mac cropped to the menu bar corner. -->
       <div class="win move" id="w-out" aria-hidden="true">
-        <div class="win-bar"><i></i><i></i><i></i><span>Session Indicator</span></div>
-        <div class="url"><span id="out-url">proto/session-indicator/</span></div>
+        <div class="win-bar"><i></i><i></i><i></i><span>Menu Bar To-Do</span></div>
+        <div class="url"><span id="out-url">proto/menu-bar-todo/</span></div>
         <div class="win-body">
-          <div class="view empty on" data-k="empty"><span>proto/session-indicator/ is empty</span></div>
-          <div class="view" data-k="brief"><iframe src="/assets/img/prototyping-skills/si-brief.html" tabindex="-1" loading="eager" title=""></iframe></div>
-          <div class="view" data-k="layout"><iframe src="/assets/img/prototyping-skills/si-layout.html" tabindex="-1" loading="eager" title=""></iframe></div>
-          <div class="view" data-k="skeleton"><iframe src="/assets/img/prototyping-skills/si-skeleton.html" tabindex="-1" loading="eager" title=""></iframe></div>
-          <div class="view" data-k="prototype"><iframe src="/assets/img/prototyping-skills/si-prototype.html" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view empty on" data-k="empty"><span>proto/menu-bar-todo/ is empty</span></div>
+          <div class="view" data-k="brief"><iframe src="/assets/img/prototyping-skills/todo-brief.html" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="layout"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#layout" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="skeleton"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#skeleton" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="visual"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#visual" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="prototype"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#prototype" tabindex="-1" loading="eager" title=""></iframe></div>
         </div>
       </div>
     </div>
@@ -307,10 +308,11 @@
       <button class="step" data-s="1">/define</button>
       <button class="step" data-s="2">/layouting</button>
       <button class="step" data-s="3">/skeleton</button>
-      <button class="step" data-s="4">/high-fidelity</button>
+      <button class="step" data-s="4">/visual-language</button>
+      <button class="step" data-s="5">/high-fidelity</button>
       <button class="step pause" id="pause" aria-pressed="false">Pause</button>
     </div>
-    <p class="demo-cap">One real project, Session Indicator, from one sentence to a working prototype. Click a command to jump.</p>
+    <p class="demo-cap">One small project, a to-do list in the Mac menu bar, from one sentence to a working prototype. Click a command to jump.</p>
   </section>
 
   <div class="cs-body">
@@ -321,12 +323,12 @@
         <li><code>/define</code><span>Asks who it&rsquo;s for, on which devices, and what already exists. Writes the brief.</span></li>
         <li><code>/layouting</code><span>Lays out the flow in grey boxes on every device, with 2 or 3 options to pick from.</span></li>
         <li><code>/skeleton</code><span>For a feature inside an existing app: the app in grey, the new part in full color.</span></li>
-        <li><code>/high-fidelity</code><span>Builds the working prototype. One shared state, so a hand-off between devices really works.</span></li>
         <li><code>/visual-language</code><span>Sets color, type, widgets and motion, and keeps the host platform&rsquo;s own system.</span></li>
+        <li><code>/high-fidelity</code><span>Builds the working prototype with that visual language. One shared state, so a hand-off between devices really works.</span></li>
         <li><code>/video</code><span>Films the prototype in about 30 seconds, problem first.</span></li>
         <li><code>/project-page</code><span>Puts the film, the clickable prototype and the options that were tried on one page.</span></li>
       </ul>
-      <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>. Each command reads what the last one left there, and ends by naming the next one to type.</p>
+      <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and every picture in one file, <code>index.html</code>, one tab per step. Each command reads what the last one left there, and ends by naming the next one to type.</p>
     </div>
 
     <div class="cs-section">
@@ -415,8 +417,8 @@ done</div>
 
     /* Left column: each command shows up as it is typed, and gets its check when its output lands.
        After /high-fidelity, the three commands that take it further show up dimmed. */
-    const CMDS = [['/define', 'the brief'], ['/layouting', 'grey layout'], ['/skeleton', 'macOS in grey, the pill in color'], ['/high-fidelity', 'working prototype']];
-    const NEXT = ['/visual-language', '/video', '/project-page'];
+    const CMDS = [['/define', 'the brief'], ['/layouting', 'grey layout'], ['/skeleton', 'macOS in grey, the list in color'], ['/visual-language', 'color, type, motion'], ['/high-fidelity', 'working prototype']];
+    const NEXT = ['/video', '/project-page'];
     function cmdStart(i) {
       let li = cl.children[i];
       if (!li) {
@@ -436,15 +438,24 @@ done</div>
       });
     }
 
-    /* Right column: what the command made. The Mac files are cropped to the top-right corner of the Mac,
-       the same share of the screen in each file, so the pill and its popover sit in the same place. */
+    /* Right column: what the command made. The Mac tabs are cropped to the top-right corner of the Mac,
+       the same share of the screen in each, so the icon and its list sit in the same place.
+       The brief and the visual language are documents: they fit the window's width. */
     const frame = (k) => views.find(v => v.dataset.k === k);
     const win = (k) => frame(k).querySelector('iframe').contentWindow;
     function fit(view) {
-      const f = view.querySelector('iframe');
-      const mac = f && f.contentDocument && f.contentDocument.getElementById('mac');
-      if (!mac || !view.clientWidth) return;
-      const m = mac.getBoundingClientRect(), W = view.clientWidth, H = view.clientHeight;
+      const f = view.querySelector('iframe'), d = f && f.contentDocument;
+      if (!d || !d.body || !view.clientWidth) return;
+      const tab = d.body.dataset.tab, W = view.clientWidth, H = view.clientHeight;
+      const doc = d.getElementById('doc') || (tab === 'visual' && d.querySelector('#t-visual .vl'));
+      if (doc) {
+        const m = doc.getBoundingClientRect(), sc = W / (m.width + 32);
+        f.style.transform = 'translate(' + (-(m.left - 16) * sc) + 'px,' + (-(m.top - 16) * sc) + 'px) scale(' + sc + ')';
+        return;
+      }
+      const mac = d.getElementById(tab === 'layout' ? 'lmac' : 'mac');
+      if (!mac) return;
+      const m = mac.getBoundingClientRect();
       const sc = Math.max(W / (0.6 * m.width), H / m.height);
       f.style.transform = 'translate(' + (-(m.right - W / sc) * sc) + 'px,' + (-m.top * sc) + 'px) scale(' + sc + ')';
     }
@@ -459,9 +470,17 @@ done</div>
     /* Drive the real prototype: its own go(step), and a click on the pill. */
     const goIn = (k, i) => { try { win(k).go(i); } catch (e) {} };
     const clickIn = (k, sel) => { try { win(k).document.querySelector(sel).click(); } catch (e) {} };
+    /* Type into the prototype's field like a person, then Return. Sets the value only, so focus never leaves this page. */
+    async function typeIn(text, t) {
+      let f; try { f = win('prototype').document.getElementById('new'); } catch (e) { return; }
+      for (let i = 1; i <= text.length; i++) { f.value = text.slice(0, i); await wait(50, t); }
+      await wait(300, t);
+      try { win('prototype').add(f.value); } catch (e) {}
+      f.value = '';
+    }
     function resetAll() {
       cl.innerHTML = '';
-      show('empty', 'proto/session-indicator/');
+      show('empty', 'proto/menu-bar-todo/');
     }
 
     const cc = stage.querySelector('.cc');
@@ -469,7 +488,7 @@ done</div>
       log.innerHTML = '';
       cc.classList.remove('shell');
       setInput('', true);
-      row('<div class="welcome"><span class="o">✻</span> <b>Welcome to Claude Code!</b>\n\n  <span class="d">/help for help, /status for your current setup</span>\n\n  <span class="d">cwd: ~/ideas/session-indicator</span></div>');
+      row('<div class="welcome"><span class="o">✻</span> <b>Welcome to Claude Code!</b>\n\n  <span class="d">/help for help, /status for your current setup</span>\n\n  <span class="d">cwd: ~/ideas/menu-bar-todo</span></div>');
     }
 
     /* A plain shell line, typed, before Claude Code starts. */
@@ -490,7 +509,7 @@ done</div>
         await sh('git clone https://github.com/ladanjohari/skills.git', t);
         row("Cloning into 'skills'... done.", 'd');
         await sh('cp -R skills/skills/* ~/.claude/skills/', t);
-        await sh('mkdir -p ~/ideas/session-indicator && cd ~/ideas/session-indicator', t, 16);
+        await sh('mkdir -p ~/ideas/menu-bar-todo && cd ~/ideas/menu-bar-todo', t, 16);
         await sh('claude', t, 60);
         await wait(400, t);
         reset();
@@ -503,22 +522,22 @@ done</div>
         stage.classList.add('run');
         await wait(500, t);
         cmdStart(0);
-        await prompt('/define a menu bar dot for every AI agent session, so I know which one needs me', t, 24);
+        await prompt('/define a to-do list in the Mac menu bar, so small tasks stay in sight', t, 24);
         await spin('Researching', 1100, t);
-        say('I checked what already exists. A few questions before the brief.');
-        const q = row('<div class="ask"><span class="chip">People</span>\n<b class="w">Who is it for?</b>\n<div class="opt on">❯ 1. Developers</div><div class="desc">Already live in the terminal</div><div class="opt">  2. Designers running 3 to 5 agents</div><div class="desc">Step away from the desk, miss the one that waits</div><div class="opt">  3. Type something.</div></div>');
+        say('I checked Reminders, Things and the HIG on menu bar extras. A few questions before the brief.');
+        const q = row('<div class="ask"><span class="chip">People</span>\n<b class="w">Who is it for?</b>\n<div class="opt on">❯ 1. Developers</div><div class="desc">Already keep tasks in the terminal</div><div class="opt">  2. People who write tasks on sticky notes</div><div class="desc">The note ends up under the laptop</div><div class="opt">  3. Type something.</div></div>');
         await wait(900, t);
         const o = q.querySelectorAll('.opt');
         o[0].classList.remove('on'); o[0].textContent = '  1. Developers';
-        o[1].classList.add('on'); o[1].textContent = '❯ 2. Designers running 3 to 5 agents';
+        o[1].classList.add('on'); o[1].textContent = '❯ 2. People who write tasks on sticky notes';
         await wait(800, t);
         q.remove();
         row('<span class="w">●</span> User answered Claude&rsquo;s questions:');
-        row('⎿  · Who is it for? → Designers running 3 to 5 agents', 'sub');
+        row('⎿  · Who is it for? → People who write tasks on sticky notes', 'sub');
         await spin('Writing the brief', 900, t);
-        tool('Write', 'proto/session-indicator/BRIEF.md', 'Problem, people, what already exists');
+        tool('Write', 'proto/menu-bar-todo/BRIEF.md', 'Problem, people, the Mac menu bar as host');
         await wait(500, t);
-        show('brief', 'proto/session-indicator/BRIEF.md');
+        show('brief', 'proto/menu-bar-todo/BRIEF.md');
         cmdDone(0);
         await wait(2800, t);
       },
@@ -527,50 +546,65 @@ done</div>
         cmdStart(1);
         await prompt('/layouting', t, 45);
         await spin('Laying out the menu bar', 1100, t);
-        tool('Write', 'proto/session-indicator/layout.html', '3 options for the popover. You picked B, grouped by state');
+        tool('Write', 'proto/menu-bar-todo/index.html', 'Layout tab: 3 options for the list. You picked B, field on top');
         await wait(500, t);
         goIn('layout', 0);
-        clickIn('layout', '[data-alt="1"]');
-        show('layout', 'localhost:8000/proto/session-indicator/layout.html');
+        clickIn('layout', '[data-lalt="1"]');
+        show('layout', 'localhost:8000/proto/menu-bar-todo/index.html#layout');
         cmdDone(1);
-        await wait(1200, t);
-        goIn('layout', 1);
-        await wait(2400, t);
+        await wait(1400, t);
+        clickIn('layout', '[data-lfield]');
+        await wait(1900, t);
+        clickIn('layout', '[data-lrow="dentist"]');
+        await wait(2000, t);
       },
       async (t) => {
         await wait(400, t);
         cmdStart(2);
         await prompt('/skeleton', t, 45);
         await spin('Greying out macOS', 1100, t);
-        tool('Write', 'proto/session-indicator/skeleton.html', 'macOS in grey, the pill and its popover in color');
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Skeleton tab: the real menu bar in grey, the list in color');
         await wait(500, t);
         goIn('skeleton', 0);
-        show('skeleton', 'localhost:8000/proto/session-indicator/skeleton.html');
+        show('skeleton', 'localhost:8000/proto/menu-bar-todo/index.html#skeleton');
         cmdDone(2);
-        await wait(1200, t);
+        await wait(1400, t);
         goIn('skeleton', 1);
-        await wait(2600, t);
+        await wait(2400, t);
       },
       async (t) => {
         await wait(400, t);
         cmdStart(3);
+        await prompt('/visual-language', t, 45);
+        await spin('Choosing color, type and motion', 1100, t);
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Visual language tab: the system blue, SF Pro, the checkbox, 4 motions');
+        await wait(500, t);
+        show('visual', 'localhost:8000/proto/menu-bar-todo/index.html#visual');
+        cmdDone(3);
+        await wait(900, t);
+        clickIn('visual', '[data-replay-all]');
+        await wait(3000, t);
+      },
+      async (t) => {
+        await wait(400, t);
+        cmdStart(4);
         await prompt('/high-fidelity', t, 45);
         await spin('Building the working prototype', 1300, t);
-        tool('Write', 'proto/session-indicator/prototype.html', 'The pill, its popover, Approve and Reject');
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Prototype tab: add, check off, edit, delete, all working');
         await wait(500, t);
         goIn('prototype', 0);
-        show('prototype', 'localhost:8000/proto/session-indicator/prototype.html');
-        cmdDone(3);
+        show('prototype', 'localhost:8000/proto/menu-bar-todo/index.html#prototype');
+        cmdDone(4);
         showNext();
-        /* The key moment: four sessions running, one stops and needs you, you approve it from the popover. */
-        await wait(2200, t);
-        goIn('prototype', 2);
+        /* The key moment: a task comes up, it goes in with one line, one gets done, the count stays in sight. */
         await wait(1800, t);
-        clickIn('prototype', '#pill');
-        await wait(2200, t);
-        clickIn('prototype', '[data-approve]');
-        await wait(2000, t);
-        goIn('prototype', 1);
+        await typeIn('Send the invoice to Jo', t);
+        await wait(1600, t);
+        clickIn('prototype', '#list .row:nth-child(3) .cb');
+        await wait(1800, t);
+        clickIn('prototype', '#mac');
+        await wait(1600, t);
+        clickIn('prototype', '#extra');
         await wait(3500, t);
       }
     ];
@@ -620,7 +654,7 @@ done</div>
     });
 
     /* Reduced motion: no loop, the finished desktop with every window open. */
-    if (still) { pauseBtn.hidden = true; current = 4; mark(4); play(4); return; }
+    if (still) { pauseBtn.hidden = true; current = 5; mark(5); play(5); return; }
     new IntersectionObserver(es => es.forEach(e => {
       visible = e.isIntersecting;
       if (visible && !paused) play(current); else stop();

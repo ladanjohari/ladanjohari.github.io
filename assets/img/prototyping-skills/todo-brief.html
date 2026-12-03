@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Bar To-Do: brief</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #ffffff; color: #1d1d1f; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  /* BRIEF.md as a Markdown preview */
+  .doc { width: 640px; padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 26px; letter-spacing: -.3px; }
+  .one { font-size: 16px; color: #3a3a3c; }
+  h2 { font-size: 13px; font-weight: 600; color: rgba(0,0,0,.5); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  p, li { color: #3a3a3c; }
+  ul { padding-left: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td { padding: 6px 8px 6px 0; border-top: .5px solid rgba(0,0,0,.1); vertical-align: top; }
+  td.k { color: rgba(0,0,0,.5); white-space: nowrap; width: 1%; padding-right: 16px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; }
+  .flow span { font-size: 13px; padding: 3px 10px; border-radius: 12px; background: #f2f2f4; color: #3a3a3c; }
+</style>
+</head>
+<body>
+<div class="doc" id="doc">
+  <h1>Menu Bar To-Do</h1>
+  <p class="one">A to-do list that lives in the Mac menu bar, for people who write tasks on sticky notes, by keeping the count always in sight and adding a task in one line.</p>
+  <section><h2>Problem</h2><p>Small tasks come up while working. They end up on a sticky note under the laptop, or in a to-do app nobody opens. Out of sight, they are forgotten.</p></section>
+  <section><h2>People</h2><p><b>Sam, freelance designer.</b> Works in one big app all day. Writes tasks on sticky notes.</p></section>
+  <section><h2>Host</h2>
+    <table>
+      <tr><td class="k">Device</td><td>Mac only, the menu bar</td></tr>
+      <tr><td class="k">System</td><td>Apple HIG: 24 pt menu bar, a black and clear symbol, a popover when a menu can&rsquo;t hold a text field</td></tr>
+      <tr><td class="k">Own layer</td><td>The count next to the icon</td></tr>
+    </table>
+  </section>
+  <section><h2>Scenario</h2>
+    <div class="flow"><span>3 left</span><span>Add a task</span><span>Check one off</span><span>Still 3 left, in sight</span></div>
+  </section>
+  <section><h2>Out of scope</h2><p>Due dates, lists and tags, sync, reminders.</p></section>
+</div>
+</body>
+</html>
