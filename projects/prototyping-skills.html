@@ -142,9 +142,9 @@
        the list adds up. A step at work shows a turning ring; done, a green check (GitHub's own status marks).
        Prototype's own steps sit under it, smaller, like a nested list in a README. */
     .steplist {
-      /* Centered on the terminal (34 + 494 / 2 = 281 pt); --slh is the list's height, set as it grows, so it stays centered. */
+      /* Fixed in place: the finished list (--slh, measured once) is centered on the terminal (34 + 494 / 2 = 281 pt).
+         The top never moves; each step is added below the last. */
       position: absolute; left: 0; top: calc(281 * var(--pt) - var(--slh, 0px) / 2); width: calc(140 * var(--pt));
-      transition: top .6s cubic-bezier(.2,.8,.2,1);
       color: var(--ink); font: 600 calc(17 * var(--pt))/1.25 var(--sans);
     }
     .steplist ol { list-style: none; display: flex; flex-direction: column; gap: 0.5em; }
@@ -598,7 +598,6 @@ done</pre>
     function stepIn(i) {
       sl.querySelectorAll('li').forEach(li => li.classList.add('done', 'ok'));
       sl.appendChild(item(STEPS[i]));
-      centerList();
     }
     function subIn(name) {
       const host = sl.lastElementChild;
@@ -607,9 +606,22 @@ done</pre>
       if (!ol) { ol = document.createElement('ol'); ol.className = 'sub'; host.appendChild(ol); }
       ol.querySelectorAll('li').forEach(li => li.classList.add('ok'));
       ol.appendChild(item(name));
-      centerList();
     }
-    function centerList() { stage.style.setProperty('--slh', sl.offsetHeight + 'px'); }
+    /* Measure the finished list once (all steps, /prototype's five under it) in a hidden copy, so the top is set for the whole run. */
+    function centerList() {
+      if (phone) { stage.style.setProperty('--slh', '0px'); return; }
+      const g = document.createElement('ol');
+      g.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:100%';
+      STEPS.forEach((s, i) => {
+        const li = item(s); li.style.animation = 'none';
+        if (i === 1) { const sub = document.createElement('ol'); sub.className = 'sub'; ['Brief', 'Research', 'Build', 'Check', 'Pick'].forEach(n => sub.appendChild(item(n))); li.appendChild(sub); }
+        g.appendChild(li);
+      });
+      sl.parentNode.appendChild(g);
+      stage.style.setProperty('--slh', g.offsetHeight + 'px');
+      g.remove();
+    }
+    if (document.fonts) document.fonts.ready.then(centerList);
     const subOk = () => { const l = sl.querySelector(':scope > li:last-child ol.sub > li:last-child'); if (l) l.classList.add('ok'); };
     const stepOk = () => { const l = sl.lastElementChild; if (l) { l.classList.add('ok'); l.querySelectorAll('ol.sub > li').forEach(s => s.classList.add('ok')); } };
 
