@@ -23,10 +23,15 @@ figure { margin: 0 }
 video, .shot { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line) }
 video { background: #000 }
 figcaption { font-size: 15px; color: var(--fg-2); margin-top: 10px }
-.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+/* One moment per row, each shot at its real size (364 x 332, drawn at 2x), so the menu text reads as it does on a Mac. */
+.moments { display: flex; flex-direction: column; gap: 40px; margin: 0; padding: 0; list-style: none; counter-reset: m }
+.moments li { display: grid; grid-template-columns: 364px 1fr; gap: 32px; align-items: center; counter-increment: m }
+.moments .shot { width: 364px }
+.moments p { margin: 0; font-size: 19px; line-height: 1.4 }
+.moments p::before { content: counter(m); display: block; font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 6px }
 .frame { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; background: var(--soft) }
 .frame iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0 }
-@media (max-width: 640px) { h1 { font-size: 32px } .lead { font-size: 19px } .moments { grid-template-columns: 1fr } }
+@media (max-width: 640px) { h1 { font-size: 32px } .lead { font-size: 19px } .moments li { grid-template-columns: 1fr; gap: 14px } .moments .shot { width: 100%; max-width: 364px } }
 </style>
 </head>
 <body>
@@ -41,14 +46,14 @@ figcaption { font-size: 15px; color: var(--fg-2); margin-top: 10px }
 
   <section>
     <h2>How it works</h2>
-    <div class="moments">
-      <figure><img class="shot" src="1-open.jpg" width="728" height="664" alt="The count, 4, in the menu bar, and the open list under it">
-        <figcaption>The count stays in sight. One click opens the list.</figcaption></figure>
-      <figure><img class="shot" src="2-added.jpg" width="728" height="664" alt="Water the plants added at the end of the list; the count is 5">
-        <figcaption>Add a task in one line.</figcaption></figure>
-      <figure><img class="shot" src="3-checked.jpg" width="728" height="664" alt="Reply to Sam checked off and folded into Done, with Undo; the count is back to 4">
-        <figcaption>Check it off, and it folds away.</figcaption></figure>
-    </div>
+    <ol class="moments">
+      <li><img class="shot" src="1-open.jpg" width="728" height="664" alt="The count, 4, in the menu bar, and the open list under it">
+        <p>The count stays in sight. One click opens the list.</p></li>
+      <li><img class="shot" src="2-added.jpg" width="728" height="664" alt="Water the plants added at the end of the list; the count is 5">
+        <p>Add a task in one line.</p></li>
+      <li><img class="shot" src="3-checked.jpg" width="728" height="664" alt="Reply to Sam checked off and folded into Done, with Undo; the count is back to 4">
+        <p>Check it off, and it folds away.</p></li>
+    </ol>
   </section>
 
   <section>
