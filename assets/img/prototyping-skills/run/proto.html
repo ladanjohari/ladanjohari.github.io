@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Bar To-Do</title>
+<style>
+/* Tokens: the macOS menu bar and menus (see PLATFORM.md). /video and /project-page reuse them. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --bar-h: 24px; --bar-fs: 13px; --menu-fs: 13px; --ts: 1;
+  --bar-bg: rgba(246,246,248,.62); --bar-fg: #1d1d1f;
+  --menu-bg: rgba(244,244,247,.94); --menu-fg: #1d1d1f; --menu-dim: rgba(29,29,31,.64); --menu-line: rgba(0,0,0,.1);
+  --menu-edge: rgba(0,0,0,.16); --field-bg: rgba(255,255,255,.75);
+  --accent: #0a7aff; --accent-fg: #ffffff; --link: #0052bd; --done: #34c759;
+  --radius: 10px; --row: 22px;
+  --ease: cubic-bezier(.32,.72,0,1); --fast: 160ms;
+  --wall-a: #9fb7d3; --wall-b: #d9c8de; --wall-c: #f2d6c4;
+  --win-bg: #ffffff; --win-bar: #f1f1f3; --win-line: #dedee2; --ink-soft: #c9ccd3;
+}
+.dark {
+  --bar-bg: rgba(30,30,34,.55); --bar-fg: #f5f5f7;
+  --menu-bg: rgba(40,40,44,.93); --menu-fg: #f5f5f7; --menu-dim: rgba(245,245,247,.55); --menu-line: rgba(255,255,255,.12);
+  --menu-edge: rgba(255,255,255,.14); --field-bg: rgba(255,255,255,.08); --link: #5aaaff;
+  --wall-a: #1d2b46; --wall-b: #3b2c4a; --wall-c: #4a3a3a;
+  --win-bg: #1f1f22; --win-bar: #2a2a2e; --win-line: #38383d; --ink-soft: #46474d;
+}
+@media (prefers-reduced-motion: reduce) { :root { --fast: 0ms } }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { height: 100%; background: #2b2d33; overflow: hidden; font-family: var(--font); -webkit-font-smoothing: antialiased }
+button, input { font: inherit; color: inherit }
+
+/* The Mac, drawn at 1440 x 900 and scaled to fit any window */
+#view { position: absolute; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px -20px rgba(0,0,0,.6) }
+#view { clip-path: inset(0 round 14px) } /* keeps the blurred menu bar inside the rounded corner */
+.full #view { clip-path: none }
+.full #view { border-radius: 0; box-shadow: none }
+body:not(.full) .win { display: none } /* framed on the corner: the feature, not the desktop */
+#fit { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0 }
+#mac { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--bar-fg);
+  background: radial-gradient(120% 90% at 15% 10%, var(--wall-c), transparent 60%), radial-gradient(90% 80% at 90% 90%, var(--wall-b), transparent 60%), var(--wall-a) }
+
+/* A window someone is working in, so the menu bar has a real desktop under it */
+.win { position: absolute; left: 230px; top: 120px; width: 820px; height: 600px; border-radius: 12px; background: var(--win-bg);
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 24px 60px -18px rgba(0,0,0,.45); overflow: hidden }
+.win .tb { height: 40px; background: var(--win-bar); border-bottom: 1px solid var(--win-line); display: flex; align-items: center; gap: 8px; padding: 0 14px }
+.win .tb i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-soft) }
+.win .tb span { flex: 1; text-align: center; font-size: 13px; font-weight: 600; opacity: .6; margin-right: 52px }
+.win .doc { padding: 48px 72px; display: grid; gap: 14px }
+.win .doc b { display: block; height: 14px; border-radius: 7px; background: var(--ink-soft); opacity: .6 }
+
+/* The menu bar */
+.bar { position: absolute; left: 0; right: 0; top: 0; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between;
+  padding: 0 10px; font-size: var(--bar-fs); background: var(--bar-bg); -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6); z-index: 10 }
+.bar .l, .bar .r { display: flex; align-items: center; height: 100% }
+.bar .l span { padding: 0 9px; line-height: var(--bar-h) }
+.bar .l .app { font-weight: 700 }
+.bar .r .sys { display: flex; align-items: center; height: 100%; padding: 0 8px }
+.bar .r .sys svg { width: 16px; height: 16px; fill: currentColor }
+.bar .clock { padding: 0 8px 0 10px; white-space: nowrap }
+
+/* Our menu bar extra: black and clear, 22 pt working area */
+.extra { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 5px; cursor: default; white-space: nowrap; border: 0; background: none }
+.extra svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5 }
+.extra.on { background: rgba(127,127,127,.28) }
+.extra .n { font-variant-numeric: tabular-nums; font-weight: 500 }
+.extra .task { max-width: 200px; overflow: hidden; text-overflow: ellipsis }
+.extra .more { opacity: .55 }
+
+/* Menus (options 1 and 3) */
+.menu { position: absolute; top: calc(var(--bar-h) + 2px); min-width: 270px; max-width: 340px; padding: 5px; border-radius: var(--radius);
+  background: var(--menu-bg); color: var(--menu-fg); font-size: calc(var(--menu-fs) * var(--ts));
+  -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow: 0 0 0 .5px var(--menu-edge), 0 12px 36px -8px rgba(0,0,0,.35); z-index: 20 }
+.pop { transform-origin: var(--arrow, 30px) -6px }
+.pop.in { animation: grow 220ms var(--ease) }
+@keyframes grow { from { opacity: 0; transform: scale(.94) translateY(-4px) } } /* menus appear at once, as on macOS; the popover fades in */
+@keyframes drop { from { opacity: 0 } }
+.mi { display: flex; align-items: center; gap: 6px; min-height: var(--row); padding: 2px 10px 2px 6px; border-radius: 5px; cursor: default; user-select: none }
+.mi .ck { width: 14px; flex: none; text-align: center; font-size: 12px }
+.mi .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.mi .k { opacity: .5; margin-left: 18px; font-size: .92em }
+.mi:not(.dis):hover, .mi.hi { background: var(--accent); color: var(--accent-fg) }
+.mi:not(.dis):hover .k, .mi.hi .k { opacity: .8 }
+.mi.dis { color: var(--menu-dim) }
+.mi.done .t { color: var(--menu-dim) }
+.mi.done:hover .t { color: inherit }
+.lab { padding: 4px 10px 2px 26px; font-size: .85em; font-weight: 600; color: var(--menu-dim) }
+.sep { height: 1px; margin: 5px 10px; background: var(--menu-line) }
+.fld { display: flex; align-items: center; gap: 6px; margin: 2px 2px 3px; padding: 3px 8px 3px 6px; border-radius: 6px; background: var(--field-bg); box-shadow: inset 0 0 0 .5px var(--menu-line) }
+.fld .ck { width: 14px; flex: none; display: grid; place-items: center; opacity: .55 }
+.fld .ck svg { width: 9px; height: 9px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round }
+.fld input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 2px 0 }
+.fld input::placeholder { color: var(--menu-dim) }
+.fld .k { opacity: .45; font-size: .9em }
+.fld:focus-within { box-shadow: 0 0 0 3px rgba(10,122,255,.35), inset 0 0 0 .5px var(--accent) }
+
+/* Keyboard focus: the macOS blue ring on every control */
+.extra:focus-visible, .box:focus-visible, .row .x:focus-visible, .grp:focus-visible, .toast button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+
+/* Popover (option 2) */
+.pop { position: absolute; top: calc(var(--bar-h) + 10px); width: 320px; border-radius: 12px; background: var(--menu-bg); color: var(--menu-fg);
+  font-size: calc(var(--menu-fs) * var(--ts)); -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow: 0 0 0 .5px var(--menu-edge), 0 16px 40px -10px rgba(0,0,0,.4); z-index: 20 }
+.pop::before { content: ""; position: absolute; top: -8px; left: var(--arrow, 30px); width: 18px; height: 9px; margin-left: -2px; background: var(--menu-bg); clip-path: polygon(50% 0, 100% 100%, 0 100%) }
+.pop .hd { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 14px 8px; position: relative }
+.pop .hd b { font-size: 1.08em }
+.pop .hd span { color: var(--menu-dim); font-variant-numeric: tabular-nums }
+.pop .fld { margin: 0 10px 6px; padding: 6px 10px }
+.list { max-height: 300px; overflow: auto; padding: 2px 6px 8px }
+.row { display: flex; align-items: flex-start; gap: 9px; padding: 6px 8px; border-radius: 7px }
+.row:hover { background: rgba(127,127,127,.12) }
+.box { flex: none; width: 17px; height: 17px; margin-top: calc((1.35em - 17px) / 2); border-radius: 50%; border: 1.5px solid var(--menu-dim); display: grid; place-items: center; background: none; cursor: pointer; transition: background var(--fast) ease-out, border-color var(--fast) ease-out }
+.box:hover { border-color: var(--accent) }
+.box svg { width: 11px; height: 11px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14; stroke-dashoffset: 14 }
+.row.done .box, .row.checking .box { background: var(--accent); border-color: var(--accent) }
+.row.done .box svg, .row.checking .box svg { stroke-dashoffset: 0 }
+.row.checking .box { animation: pop 380ms var(--ease) var(--t, 0ms) }
+.row.checking .box svg { animation: draw 260ms calc(90ms + var(--t, 0ms)) ease-out backwards }
+.row.checking .t { color: var(--menu-dim) }
+.row.checking .tx { background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: strike 300ms calc(160ms + var(--t, 0ms)) ease-out backwards } /* the line covers the words, not the row */
+.row.leaving { animation: fold 260ms ease-in var(--tl, 0ms) forwards; overflow: hidden }
+@keyframes pop { 0% { transform: scale(.7) } 55% { transform: scale(1.18) } 100% { transform: scale(1) } }
+@keyframes draw { from { stroke-dashoffset: 14 } }
+@keyframes strike { from { background-size: 0 1px } }
+@keyframes fold { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0 } }
+.row { max-height: 80px }
+.n.bump { display: inline-block; animation: bump 300ms var(--ease) }
+@keyframes bump { 40% { transform: translateY(-2px) scale(1.15) } }
+@media (prefers-reduced-motion: reduce) { .row.checking .box, .row.checking .box svg, .row.checking .tx, .row.leaving, .pop.in, .n.bump { animation: none } }
+.row .t { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.row.done .t { color: var(--menu-dim); text-decoration: line-through }
+.row .x { flex: none; display: grid; place-items: center; opacity: 0; border: 0; background: none; color: var(--menu-dim); width: 18px; height: 18px; border-radius: 50%; cursor: pointer; transition: opacity var(--fast) ease-out }
+.row .x svg { width: 8px; height: 8px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round }
+.row:hover .x, .row .x:focus-visible { opacity: 1 }
+.row .x:hover { background: rgba(127,127,127,.2); color: var(--menu-fg) }
+.grp { display: flex; align-items: center; gap: 6px; width: 100%; padding: 8px 8px 4px; border: 0; background: none; color: var(--menu-dim); font-size: .85em; font-weight: 600; cursor: pointer; text-align: left }
+.grp svg { width: 8px; height: 8px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--fast) var(--ease) }
+.grp[aria-expanded="true"] svg { transform: rotate(90deg) }
+.empty { padding: 18px 14px 22px; text-align: center; color: var(--menu-dim) }
+.toast { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 10px 10px; padding: 7px 10px; border-radius: 8px; background: rgba(127,127,127,.14) }
+.toast span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.toast button { border: 0; background: none; color: var(--link); border-radius: 4px; font-weight: 600; cursor: pointer }
+/* Feedback: every control answers when pressed (HIG: Feedback) */
+.box:active { transform: scale(.86); transition: transform 80ms ease-out }
+.row .x:active { background: rgba(127,127,127,.32) }
+.extra:active { background: rgba(127,127,127,.38) }
+.grp:hover { color: var(--menu-fg) }
+.toast button:hover { opacity: .8 } .toast button:active { opacity: .6 }
+/* Arrivals ease out, leavings ease in */
+.row.arrive { animation: arrive 220ms var(--ease) }
+@keyframes arrive { from { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0 } }
+.row.returning { animation: arrive 240ms var(--ease) }
+.row.returning .box { animation: unfill 280ms 120ms ease-in backwards }
+.row.returning .box svg { animation: undraw 200ms 120ms ease-in backwards }
+@keyframes unfill { from { background: var(--accent); border-color: var(--accent) } }
+@keyframes undraw { from { stroke-dashoffset: 0 } }
+.toast.in { animation: rise 200ms var(--ease) }
+@keyframes rise { from { opacity: 0; transform: translateY(4px) } }
+@media (prefers-reduced-motion: reduce) { .row.arrive, .row.returning, .row.returning .box, .row.returning .box svg, .toast.in { animation: none } .box:active { transform: none } }
+
+/* The option switcher: the tool, not the design. The same in every project. */
+.switch { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px;
+  background: rgba(20,20,22,.88); z-index: 100; font: 12px/1 ui-sans-serif, -apple-system, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.3) }
+.switch button { all: unset; cursor: pointer; padding: 7px 12px; border-radius: 999px; color: #f5f5f7; opacity: .7; white-space: nowrap }
+.switch button[aria-pressed="true"] { background: rgba(255,255,255,.16); opacity: 1 }
+.switch button:focus-visible { outline: 2px solid var(--accent) }
+.switch .kept::after { content: " · kept"; opacity: .6 }
+.bare .switch { display: none }
+</style>
+</head>
+<body>
+<div id="view"><div id="fit"><div id="mac">
+  <div class="win" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><span>Quarterly plan</span></div>
+    <div class="doc"><b style="width:46%;height:22px"></b><b style="width:92%"></b><b style="width:86%"></b><b style="width:90%"></b><b style="width:60%"></b><b style="width:0;height:10px"></b><b style="width:88%"></b><b style="width:94%"></b><b style="width:72%"></b></div></div>
+  <div class="bar" role="menubar">
+    <div class="l"><span aria-label="Apple menu">&#63743;</span><span class="app">Pages</span><span>File</span><span>Edit</span><span>Insert</span><span>Format</span><span>View</span><span>Window</span><span>Help</span></div>
+    <div class="r">
+      <span id="extra-slot"></span>
+      <span class="sys" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.2c2.4 0 4.6.9 6.2 2.5l-1 1A7.3 7.3 0 0 0 8 4.6a7.3 7.3 0 0 0-5.2 2.1l-1-1A8.7 8.7 0 0 1 8 3.2Zm0 3c1.6 0 3 .6 4.1 1.6l-1 1A4.4 4.4 0 0 0 8 7.6c-1.2 0-2.3.5-3.1 1.2l-1-1A5.8 5.8 0 0 1 8 6.2Zm0 3c.8 0 1.5.3 2 .8L8 12 6 10c.5-.5 1.2-.8 2-.8Z"/></svg></span>
+      <span class="sys" aria-hidden="true"><svg viewBox="0 0 24 16" style="width:24px"><rect x="1" y="3.5" width="19" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="2.6" y="5.1" width="13" height="5.8" rx="1.3"/><rect x="21" y="6.3" width="1.5" height="3.4" rx=".7" opacity=".5"/></svg></span>
+      <span class="sys" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="11.9" cy="5" r="1.3"/><rect x="2" y="9" width="12" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4.1" cy="11" r="1.3"/></svg></span>
+      <span class="clock">Sun 6 Dec&nbsp;&nbsp;9:41</span>
+    </div>
+  </div>
+  <div id="layer"></div>
+</div></div></div>
+
+<nav class="switch" aria-label="Options">
+  <button data-v="1">1 Menu</button><button data-v="2">2 Popover</button><button data-v="3">3 In the Bar</button>
+</nav>
+
+<script>
+const Q = new URLSearchParams(location.search);
+const KEPT = 2; // set to 1, 2 or 3 after a keep
+const NAMES = { 1: 'Menu', 2: 'Popover', 3: 'In the Bar' };
+const DATA = {
+  base: ['Reply to Sam about Friday', 'Book the dentist', 'Pay the electricity bill', 'Buy coffee filters'],
+  one: ['Book the dentist'],
+  empty: [],
+  long: ['Send Alexandra Konstantinopoulou the signed rental agreement and the deposit receipt before Friday', 'Book the dentist', 'Pay the electricity bill'],
+  intl: ['ارسال فاکتور برای مشتری تا جمعه', '歯医者の予約を確認する', 'Позвонить в банк насчёт карты', 'Buy coffee filters'],
+  many: ['Reply to Sam about Friday', 'Book the dentist', 'Pay the electricity bill', 'Buy coffee filters', 'Renew the passport', 'Return the library books', 'Call the bank about the card', 'Order printer ink', 'Send the invoice to Northwind', 'Water the plants', 'Pick up the dry cleaning', 'Back up the laptop', 'Write the thank-you card', 'Cancel the gym trial', 'Fix the bike light', 'Plan Saturday lunch', 'Update the CV', 'Book train tickets'],
+};
+let v = +Q.get('v') || KEPT || 1;
+let seq = 0;
+const mk = text => ({ id: ++seq, text, done: false });
+let tasks = (DATA[Q.get('data')] || DATA.base).map(mk);
+let opening = true, open = true, undos = [], toast = null, showDone = false, draft = '', fresh = {}, lastToast = null;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mac = document.getElementById('mac'), layer = document.getElementById('layer'), slot = document.getElementById('extra-slot');
+if (Q.has('dark')) mac.classList.add('dark');
+if (Q.get('text')) document.documentElement.style.setProperty('--ts', Q.get('text'));
+if (Q.has('bare')) document.body.classList.add('bare');
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const left = () => tasks.filter(t => !t.done);
+const doneList = () => tasks.filter(t => t.done);
+const snap = () => undos.push(JSON.stringify(tasks.filter(t => !t.removing).map(({ checking, removing, ...t }) => t)));
+function undo() { if (!undos.length) return; const before = new Map(tasks.map(t => [t.id, t])); tasks = JSON.parse(undos.pop());
+  // undo puts a row back the way it left: a checked-off row unfolds and its check undraws
+  tasks.forEach(t => { const b = before.get(t.id); if (!t.done && (!b || b.done || b.checking)) fresh[t.id] = b && (b.done || b.checking) ? 'returning' : 'arrive'; });
+  toast = null; render(); }
+function add(text) { text = text.trim(); if (!text) return; draft = ''; snap(); const n = mk(text); tasks.push(n); fresh[n.id] = 'arrive'; render(); focusField(); }
+function toggle(id) {
+  const t = tasks.find(t => t.id === id); if (!t || t.checking || t.removing) return;
+  snap();
+  if (v !== 2 || t.done || calm()) { t.done = !t.done; toast = t.done ? t.text : null; bump = true; render(); return; }
+  // the popover: let the check be seen, then fold the row into Done
+  t.checking = performance.now(); render();
+  setTimeout(() => { const r = layer.querySelector(`.row[data-id="${id}"]`); if (r) r.classList.add('leaving'); }, 620);
+  setTimeout(() => { if (!t.checking || !tasks.includes(t)) return; delete t.checking; t.done = true; toast = t.text; bump = true; render(); }, 880);
+}
+let bump = false;
+function remove(id) { const t = tasks.find(t => t.id === id); if (!t || t.removing) return; snap(); toast = null;
+  if (v !== 2 || calm()) { tasks = tasks.filter(x => x !== t); render(); return; }
+  t.removing = performance.now(); render(); // the row folds away, then goes
+  setTimeout(() => { if (!tasks.includes(t)) return; tasks = tasks.filter(x => x !== t); render(); }, 260); }
+function clearDone() { snap(); tasks = left(); render(); }
+function toFront(id) { snap(); const t = tasks.find(t => t.id === id); tasks = [t, ...tasks.filter(x => x !== t)]; render(); }
+function focusField() { const i = layer.querySelector('input'); if (i) i.focus(); }
+
+const ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.2l1.2 1.2 2-2.2M2.5 9.2l1.2 1.2 2-2.2M8 4.5h5.5M8 9.5h5.5M3 13.5h10.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CIRCLE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/></svg>';
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M5.6 8.2l1.7 1.7 3.2-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function extra() {
+  const n = left().length, on = open ? ' on' : '';
+  if (v === 3) {
+    const first = left()[0];
+    const body = first ? `${CIRCLE}<span class="task">${esc(first.text)}</span>${n > 1 ? `<span class="more">· ${n - 1} more</span>` : ''}` : `${CHECK}<span class="task">All done</span>`;
+    return `<button class="extra${on}" id="extra" aria-haspopup="menu" aria-expanded="${open}" aria-label="To-Do: ${first ? esc(first.text) + ', ' + n + ' left' : 'all done'}">${body}</button>`;
+  }
+  return `<button class="extra${on}" id="extra" aria-haspopup="${v === 2 ? 'dialog' : 'menu'}" aria-expanded="${open}" aria-label="To-Do, ${n} left">${ICON}<span class="n${bump ? ' bump' : ''}">${n}</span></button>`;
+}
+const field = (ph = 'New Task') => `<label class="fld"><span class="ck"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1v8M1 5h8"/></svg></span><input id="new" placeholder="${ph}" aria-label="New task" autocomplete="off" value="${esc(draft)}"><span class="k">&#8617;</span></label>`;
+const item = (t, extraCls = '', action = 'toggle', key = '') => `<div class="mi ${t.done ? 'done' : ''} ${extraCls}" role="menuitemcheckbox" aria-checked="${t.done}" data-${action}="${t.id}"><span class="ck">${t.done ? '&#10003;' : ''}</span><span class="t">${esc(t.text)}</span>${key ? `<span class="k">${key}</span>` : ''}</div>`;
+
+function menu1() {
+  const L = left(), D = doneList();
+  return `<div class="menu" role="menu">${field()}<div class="sep"></div>
+    ${L.length ? L.map(t => item(t)).join('') : `<div class="mi dis"><span class="ck"></span><span class="t">${D.length ? 'All done. Nice.' : 'No tasks yet'}</span></div>`}
+    ${D.length ? `<div class="sep"></div><div class="lab">Done</div>${D.map(t => item(t)).join('')}` : ''}
+    <div class="sep"></div>
+    <div class="mi ${undos.length ? '' : 'dis'}" data-undo><span class="ck"></span><span class="t">Undo</span><span class="k">&#8984;Z</span></div>
+    <div class="mi ${D.length ? '' : 'dis'}" data-clear><span class="ck"></span><span class="t">Clear Done Tasks</span></div>
+    <div class="sep"></div><div class="mi" data-close><span class="ck"></span><span class="t">Quit To-Do</span><span class="k">&#8984;Q</span></div></div>`;
+}
+function menu3() {
+  const L = left(), D = doneList(), first = L[0];
+  return `<div class="menu" role="menu">
+    ${first ? `<div class="lab">In the menu bar</div><div class="mi" data-toggle="${first.id}"><span class="ck">&#10003;</span><span class="t">Check Off &ldquo;${esc(first.text)}&rdquo;</span><span class="k">&#8984;D</span></div>`
+      : `<div class="mi dis"><span class="ck"></span><span class="t">${D.length ? 'All done. Nice.' : 'No tasks yet'}</span></div>`}
+    ${L.length > 1 ? `<div class="sep"></div><div class="lab">Up next, click to show in the bar</div>${L.slice(1).map(t => item(t, '', 'front')).join('')}` : ''}
+    <div class="sep"></div>${field()}
+    ${D.length ? `<div class="sep"></div><div class="lab">Done</div>${D.map(t => item(t)).join('')}` : ''}
+    <div class="sep"></div>
+    <div class="mi ${undos.length ? '' : 'dis'}" data-undo><span class="ck"></span><span class="t">Undo</span><span class="k">&#8984;Z</span></div>
+    <div class="mi ${D.length ? '' : 'dis'}" data-clear><span class="ck"></span><span class="t">Clear Done Tasks</span></div>
+    <div class="sep"></div><div class="mi" data-close><span class="ck"></span><span class="t">Quit To-Do</span><span class="k">&#8984;Q</span></div></div>`;
+}
+function pop2() {
+  const L = left(), D = doneList();
+  const row = t => { const el = t.checking ? performance.now() - t.checking : 0, rm = t.removing ? performance.now() - t.removing : -1;
+    const cls = [t.done && 'done', t.checking && 'checking', (el >= 620 || rm >= 0) && 'leaving', fresh[t.id]].filter(Boolean).join(' ');
+    const sty = t.checking ? ` style="--t:${-el}ms;--tl:${Math.min(0, 620 - el)}ms"` : rm >= 0 ? ` style="--tl:${-rm}ms"` : '';
+    return `<div class="row ${cls}" data-id="${t.id}"${sty}><button class="box" data-toggle="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${t.done ? 'Mark not done' : 'Check off'}: ${esc(t.text)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button><span class="t" dir="auto" title="${esc(t.text)}"><span class="tx">${esc(t.text)}</span></span><button class="x" data-remove="${t.id}" aria-label="Delete ${esc(t.text)}"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1l6 6M7 1L1 7"/></svg></button></div>`; };
+  return `<div class="pop" role="dialog" aria-label="To-Do">
+    <div class="hd"><b>To-Do</b><span>${L.length ? L.length + ' left' : D.length ? 'all done' : ''}</span></div>
+    ${field('Add a task')}
+    <div class="list">${L.length ? L.map(row).join('') : `<div class="empty">${D.length ? 'All done. Nice.' : 'Nothing to do. Add a task above.'}</div>`}
+      ${D.length ? `<button class="grp" data-showdone aria-expanded="${showDone}"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2.5 1l3 3-3 3"/></svg>Done &middot; ${D.length}</button>${showDone ? D.map(row).join('') : ''}` : ''}</div>
+    ${toast ? `<div class="toast${toast !== lastToast ? ' in' : ''}" role="status"><span>Checked off &ldquo;<bdi>${esc(toast)}</bdi>&rdquo;</span><button data-undo>Undo</button></div>` : ''}</div>`;
+}
+
+// which control had focus, so it can have it again after the list redraws
+const KEYS = ['toggle', 'remove', 'front', 'showdone', 'undo'];
+function focusKey() { const a = document.activeElement; if (!a || !layer.contains(a) || a.id === 'new') return null; const k = KEYS.find(k => k in a.dataset); return k ? [k, a.dataset[k], [...layer.querySelectorAll('[data-' + k + ']')].indexOf(a)] : null; }
+function render() {
+  const keep = document.activeElement && document.activeElement.id === 'new', fk = focusKey(), exFocus = document.activeElement && document.activeElement.id === 'extra';
+  slot.innerHTML = extra(); bump = false;
+  layer.innerHTML = open ? (v === 1 ? menu1() : v === 2 ? pop2() : menu3()) : '';
+  const ex = document.getElementById('extra'), box = layer.firstElementChild;
+  if (box && opening) { box.classList.add('in'); opening = false; }
+  if (box) {
+    const r = ex.getBoundingClientRect(), m = mac.getBoundingClientRect(), s = m.width / 1440;
+    const x = (r.left - m.left) / s, w = box.offsetWidth;
+    if (v === 2) { const cx = x + r.width / s / 2, lx = Math.min(1440 - w - 8, cx - 30); box.style.left = lx + 'px'; box.style.setProperty('--arrow', (cx - lx - 7) + 'px'); }
+    else box.style.left = Math.min(1440 - w - 6, x) + 'px';
+  }
+  if (keep) focusField();
+  fresh = {}; lastToast = toast;
+  if (exFocus) document.getElementById('extra').focus();
+  if (fk) { const [k, val, i] = fk, all = [...layer.querySelectorAll('[data-' + k + ']')]; const el = all.find(x => x.dataset[k] === val) || all[Math.min(i, all.length - 1)]; if (el) el.focus(); else focusField(); }
+  document.querySelectorAll('.switch button').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.v === v); b.classList.toggle('kept', +b.dataset.v === KEPT); });
+}
+
+// Clicks: one handler for the whole Mac. Mouse acts on press, as macOS does; Space and Return on a focused button arrive as a click.
+const ACT = '[data-toggle],[data-front],[data-remove],[data-undo],[data-clear],[data-close],[data-showdone],#extra';
+mac.addEventListener('click', e => { if (e.detail === 0 && e.target.closest(ACT)) act(e.target.closest(ACT), e); });
+mac.addEventListener('mousedown', e => {
+  const t = e.target.closest('[data-toggle],[data-front],[data-remove],[data-undo],[data-clear],[data-close],[data-showdone],#extra');
+  if (!t) { if (open && !e.target.closest('.menu,.pop')) { open = false; toast = null; render(); } return; }
+  e.preventDefault(); act(t, e);
+});
+function act(t, e) {
+  if (t.classList.contains('dis')) return;
+  if (t.id === 'extra') { open = !open; opening = open; toast = null; render(); if (open) focusField(); return; }
+  if (t.dataset.toggle) toggle(+t.dataset.toggle);
+  else if (t.dataset.front) toFront(+t.dataset.front);
+  else if (t.dataset.remove) remove(+t.dataset.remove);
+  else if ('undo' in t.dataset) undo();
+  else if ('clear' in t.dataset) clearDone();
+  else if ('showdone' in t.dataset) { showDone = !showDone; render(); }
+  else if ('close' in t.dataset) { open = false; render(); }
+}
+layer.addEventListener('input', e => { if (e.target.id === 'new') draft = e.target.value; });
+layer.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'new') { add(e.target.value); } });
+addEventListener('keydown', e => {
+  const typing = e.target.tagName === 'INPUT' && e.target.value;
+  if (e.key === 'Escape' && open) { open = false; toast = null; render(); document.getElementById('extra').focus(); }
+  else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); }
+  else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'd' && v === 3 && left()[0]) { e.preventDefault(); toggle(left()[0].id); }
+  else if (!typing && e.target.tagName !== 'INPUT' && '123'.includes(e.key) && e.key) setV(+e.key);
+  else if (!typing && e.target.tagName !== 'INPUT' && e.key === 'ArrowRight') go(step + 1);
+  else if (!typing && e.target.tagName !== 'INPUT' && e.key === 'ArrowLeft') go(step - 1);
+});
+document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => setV(+b.dataset.v)));
+function setV(n) { v = n; open = true; toast = null; const u = new URL(location); u.searchParams.set('v', n); undos = []; try { window.history.replaceState(null, '', u); } catch (e) {} render(); }
+
+// Steps, for /video and the arrow keys: 0 closed, 1 open, 2 a task added, 3 the first one checked off, 4 closed again
+let step = 1;
+const START = () => (DATA[Q.get('data')] || DATA.base).map(mk);
+function go(n) {
+  step = Math.max(0, Math.min(4, n)); tasks = START(); undos = []; toast = null; showDone = false;
+  if (step >= 2) { snap(); tasks.push(mk('Water the plants')); }
+  if (step >= 3 && left()[0]) { snap(); left()[0].done = true; toast = v === 2 ? tasks.find(t => t.done).text : null; }
+  open = step >= 1 && step <= 3; render();
+}
+window.go = go;
+
+// Fit the 1440 x 900 Mac to the window
+// The view: the menu bar corner where the feature lives (?full shows the whole desktop)
+const FULL = !Q.has('focus'); if (FULL) document.body.classList.add('full');
+const AREA = FULL ? { x: 0, y: 0, w: 1440, h: 900 } : { x: 990, y: 0, w: 450, h: 470 };
+// ?corner: the Mac's own top-right corner, edge to edge, at real size when there is room (the page's example, the demo window)
+const CORNER = Q.has('corner');
+function fit() {
+  if (CORNER) {
+    const s = Math.max(Math.min(1, innerWidth / 560), innerHeight / 900), view = document.getElementById('view');
+    Object.assign(view.style, { width: innerWidth + 'px', height: innerHeight + 'px', left: '0px', top: '0px' });
+    document.getElementById('fit').style.transform = `scale(${s}) translate(${-(1440 - innerWidth / s)}px, 0px)`;
+    render(); return;
+  }
+  const pad = FULL ? 0 : 32, s = Math.min((innerWidth - pad * 2) / AREA.w, (innerHeight - pad * 2) / AREA.h);
+  const view = document.getElementById('view'), W = AREA.w * s, H = AREA.h * s;
+  Object.assign(view.style, { width: W + 'px', height: H + 'px', left: (innerWidth - W) / 2 + 'px', top: (innerHeight - H) / 2 + 'px' });
+  document.getElementById('fit').style.transform = `scale(${s}) translate(${-AREA.x}px, ${-AREA.y}px)`;
+  render();
+}
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

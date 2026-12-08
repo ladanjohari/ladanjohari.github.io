@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rapid UI Prototyping &middot; Ladan Johari</title>
-  <meta name="description" content="Six Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
+  <meta name="description" content="Five Claude Code commands that take one sentence to three working prototypes to pick from, then test it, craft how it feels, and make a 30-second film and a page to share it." />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <meta property="og:title" content="Rapid UI Prototyping &middot; Ladan Johari" />
-  <meta property="og:description" content="Six Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
+  <meta property="og:description" content="Five Claude Code commands that take one sentence to three working prototypes to pick from, then test it, craft how it feels, and make a 30-second film and a page to share it." />
   <meta property="og:url" content="https://ladanjohari.com/projects/prototyping-skills.html" />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="https://ladanjohari.com/assets/img/prototyping-skills/og-demo.jpg" />
@@ -49,135 +49,187 @@
     code { font-family: var(--mono); font-size: 85%; padding: 0.2em 0.4em; border-radius: 6px; background: var(--code-inline); }
 
     /* ── Nav ── */
-    .pf-nav { max-width: 1012px; margin: 0 auto; padding: 40px 28px 0; }
+    .pf-nav { max-width: 960px; margin: 0 auto; padding: 40px 28px 0; }
     .pf-wordmark { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
 
     /* ── Header ── */
-    .cs-header { max-width: 1012px; margin: 0 auto; padding: 48px 28px 40px; }
+    .cs-header { max-width: 960px; margin: 0 auto; padding: 48px 28px 40px; }
     .cs-title { font-size: 2em; font-weight: 600; line-height: 1.25; padding-bottom: 0.3em; border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
     .cs-descriptor { font-size: 1rem; color: var(--ink); line-height: 1.5; margin-bottom: 16px; }
     .cs-meta { display: flex; align-items: center; gap: 14px; font-size: 0.875rem; color: var(--mid); flex-wrap: wrap; }
     .cs-meta .sep { color: var(--rule); }
     .cs-meta a { font-weight: 500; }
 
-    /* ── Demo: a desktop. Install in the terminal first, then three columns:
-          the commands so far, Claude Code working, and the page filling in ── */
-    .demo { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    /* ── Demo: on the page itself, no desktop. Install in the terminal first, then three columns:
+          the steps so far, Claude Code working, and what each step made, each in the Mac app that opens it.
+          Every size is in points of one screen: --pt is one point, set from the stage width
+          (1000 pt across on a computer, 400 pt on a phone). Window chrome measured from real
+          macOS 26 windows on 8 Dec 2026: Terminal, Xcode (.md), Safari (.html), Preview (.png), QuickTime (.mp4). ── */
+    .demo { max-width: 960px; margin: 0 auto; padding: 0 28px; }
     .stage {
       container-type: inline-size;
-      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
-      border-radius: 12px; background: #2a2d33;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 20px 50px -20px rgba(0,0,0,0.35);
+      position: relative; aspect-ratio: 1000 / 562.5;
+      --pt: calc(100cqw / 1000); --k: 0.9;
     }
-    .menubar {
-      position: absolute; top: 0; left: 0; right: 0; height: 3.2%; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 1.6%;
-      background: rgba(20,20,22,0.55); color: #e8e8e8;
-      font: 500 clamp(7px, 1.05cqw, 11px)/1 -apple-system, system-ui, sans-serif;
-    }
-    .menubar b { font-weight: 700; margin-right: 1.4em; }
-    .menubar span { margin-right: 1.4em; opacity: .85; }
-
-    .win {
-      position: absolute; display: flex; flex-direction: column; overflow: hidden;
-      border-radius: 10px; background: #fff;
-      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.5), 0 18px 40px -10px rgba(0,0,0,0.55);
-    }
-    .win-bar {
-      flex-shrink: 0; height: clamp(16px, 2.8cqw, 28px); display: flex; align-items: center; gap: 0.6em; padding: 0 0.9em;
-      background: #ececec; border-bottom: 1px solid #d6d6d6;
-      font: 500 clamp(7.5px, 1.05cqw, 11.5px)/1 -apple-system, system-ui, sans-serif; color: #4a4a4a;
-    }
-    .win-bar i { width: 0.95em; height: 0.95em; border-radius: 50%; display: block; flex-shrink: 0; }
-    .win-bar i:nth-child(1) { background: #ff5f57; } .win-bar i:nth-child(2) { background: #febc2e; } .win-bar i:nth-child(3) { background: #28c840; }
-    .win-bar span { flex: 1; text-align: center; margin-right: 3.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .win.back .win-bar i { background: #c9c9c9; }
-    .win.dark .win-bar { background: #2b2b2b; border-bottom-color: #1c1c1c; color: #a8a8a8; }
-    .win.dark.back .win-bar i { background: #4a4a4a; }
-    .win-body { position: relative; flex: 1; overflow: hidden; }
-    .win-body > img, .win-body > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-    .url {
-      flex-shrink: 0; display: flex; align-items: center; padding: 0.35em 0.9em; background: #f6f6f6; border-bottom: 1px solid #e2e2e2;
-      font: clamp(7px, 1cqw, 11px)/1.3 -apple-system, system-ui, sans-serif; color: #6b6b6b;
-    }
-    .url span { flex: 1; text-align: center; padding: 0.2em 0.8em; border-radius: 0.5em; background: #ebebeb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Install: the terminal alone in the middle. Run: commands | terminal | page. */
-    .move { transition: left .8s cubic-bezier(.32,.72,0,1), top .8s cubic-bezier(.32,.72,0,1), width .8s cubic-bezier(.32,.72,0,1), height .8s cubic-bezier(.32,.72,0,1), opacity .5s ease-out .25s, transform .8s cubic-bezier(.32,.72,0,1); }
     .stage.fast, .stage.fast * { transition: none !important; animation-duration: 0s !important; }
-    #w-term { left: 20%; top: 7%; width: 60%; height: 88%; background: #141414; }
-    .stage.run #w-term { left: 17%; top: 6%; width: 36.5%; height: 91%; }
+    .stage code { padding: 0; background: none; border-radius: 0; }
 
-    .cmdlist {
-      position: absolute; left: 1.8%; top: 6%; width: 13.8%; height: 91%;
-      opacity: 0; transform: translateX(-8%);
-      padding: 1em 0.9em; border-radius: 10px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09);
-      color: #e6e6e6; font: clamp(7.5px, 1.05cqw, 12px)/1.35 var(--mono);
+    /* A Mac window. 16.5 pt corners with a title bar, 26 pt with a toolbar; hairline edge and the system shadow. */
+    .mw {
+      position: absolute; overflow: hidden; background: #fff; color: #262626;
+      border-radius: calc(16.5 * var(--pt));
+      box-shadow: 0 0 0 calc(0.5 * var(--pt)) rgba(0,0,0,.2), 0 calc(10 * var(--pt)) calc(32 * var(--pt)) rgba(0,0,0,.22), 0 calc(2 * var(--pt)) calc(6 * var(--pt)) rgba(0,0,0,.08);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .stage.run .cmdlist { opacity: 1; transform: none; }
-    .cl-h { font: 600 0.82em/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8b8b8b; margin-bottom: 1.1em; }
-    .cmdlist ol { list-style: none; display: flex; flex-direction: column; gap: 0.95em; }
-    .cmdlist li { display: flex; gap: 0.7em; align-items: flex-start; animation: li-in .4s cubic-bezier(.32,.72,0,1); }
-    @keyframes li-in { from { opacity: 0; transform: translateY(0.6em); } }
-    .box {
-      flex-shrink: 0; width: 1.15em; height: 1.15em; margin-top: 0.05em; border-radius: 0.3em;
-      border: 1.5px solid #6f6f6f; display: grid; place-items: center;
-      transition: background .25s ease-out, border-color .25s ease-out;
-    }
-    .cmdlist li.active .box { border-color: #D97757; }
-    .cmdlist li.active .box::after { content: ''; width: 0.45em; height: 0.45em; border-radius: 50%; background: #D97757; animation: blink 1s steps(1) infinite; }
-    .cmdlist li.done .box { background: #28c840; border-color: #28c840; }
-    .cmdlist li.done .box::after { content: '✓'; color: #0c2a12; font: 700 0.8em/1 -apple-system, system-ui, sans-serif; }
-    .nm { min-width: 0; } .stage code { padding: 0; background: none; border-radius: 0; }
-    .nm code { display: block; font-size: 1em; color: #fff; overflow-wrap: anywhere; }
-    .cmdlist li:not(.done) .nm code { color: #e6e6e6; }
-    .nm small { display: block; margin-top: 0.2em; font-size: 0.86em; color: #8b8b8b; opacity: 0; transition: opacity .3s ease-out; }
-    .cmdlist li.done .nm small { opacity: 1; }
-    .cmdlist li.next { opacity: 0.4; }
-    .cmdlist li.next .box { border-style: dashed; }
-    .cmdlist li.next.first { margin-top: 1.4em; position: relative; }
-    .cmdlist li.next.first::before { content: 'then'; position: absolute; top: -1.35em; left: 0; font-size: 0.8em; color: #8b8b8b; }
+    .mw.tool { border-radius: calc(26 * var(--pt)); }
+    .mw.inactive { box-shadow: 0 0 0 calc(0.5 * var(--pt)) rgba(0,0,0,.16), 0 calc(6 * var(--pt)) calc(20 * var(--pt)) rgba(0,0,0,.14); }
+    /* Traffic lights: 14 pt, 23 pt apart. Grey when the window is not in front. */
+    .lights { position: absolute; left: calc(9 * var(--pt)); top: calc(8.75 * var(--pt)); display: flex; gap: calc(9 * var(--pt)); z-index: 2; }
+    .mw.tool .lights { left: calc(18.5 * var(--pt)); top: calc(18.5 * var(--pt)); }
+    .lights i { width: calc(14 * var(--pt)); height: calc(14 * var(--pt)); border-radius: 50%; box-shadow: inset 0 0 0 calc(0.5 * var(--pt)) rgba(0,0,0,.1); transition: background .2s ease-out; }
+    .lights i:nth-child(1) { background: #ec6765; } .lights i:nth-child(2) { background: #f2ca44; } .lights i:nth-child(3) { background: #65c466; }
+    .mw.inactive .lights i { background: #dcdcdc; }
+    .mw.dark.inactive .lights i { background: #4e5055; }
+    .tb { position: relative; height: calc(31 * var(--pt)); border-bottom: calc(1 * var(--pt)) solid #e6e6e6; }
+    .ttl { position: absolute; left: calc(82.5 * var(--pt)); right: calc(12 * var(--pt)); top: 0; height: 100%; display: flex; align-items: center; gap: calc(6 * var(--pt));
+      font-size: calc(13 * var(--pt)); font-weight: 700; color: #4d4d4d; white-space: nowrap; overflow: hidden; transition: color .2s ease-out; }
+    .ttl span { overflow: hidden; text-overflow: ellipsis; }
+    .ttl svg { width: calc(15 * var(--pt)); height: calc(15 * var(--pt)); flex-shrink: 0; }
+    .mw.inactive .ttl { color: #b3b3b3; }
 
-    /* Right column: what each command made, opened as a file. The Mac files show only the
-       top-right corner, where the pill and its popover live. */
-    #w-out { left: 55%; top: 6%; width: 43.2%; height: 91%; opacity: 0; transform: translateX(6%); }
-    .stage.run #w-out { opacity: 1; transform: none; }
-    #w-out .win-body { background: #ffffff; }
-    .view { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease-out; }
-    .view.on { opacity: 1; }
-    .empty { display: grid; place-items: center; color: #8c959f; font: clamp(7.5px, 1.05cqw, 12px)/1.4 var(--mono); }
-    .view iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
-
+    /* Terminal: SF Mono 11 pt, cells 6.85 by 14 pt, measured. 61 columns by 32 rows: the main window,
+       wider and taller than the windows on the right, its bottom on the same line as theirs. */
+    #w-term { left: calc(150 * var(--pt)); top: calc(34 * var(--pt)); width: calc(439 * var(--pt)); height: calc(494 * var(--pt)); z-index: 5; }
     .cc {
-      position: absolute; inset: 0;
+      position: absolute; left: 0; right: 0; top: calc(32 * var(--pt)); bottom: 0;
       display: flex; flex-direction: column;
-      padding: 0.9em 1.1em 0.8em; color: #e6e6e6;
-      font: clamp(7.5px, 1.2cqw, 12px)/1.55 var(--mono);
+      padding: calc(7 * var(--pt)) calc(10.5 * var(--pt)); color: #000;
+      font: calc(11 * var(--pt))/calc(14 * var(--pt)) 'SF Mono', ui-monospace, Menlo, monospace; letter-spacing: calc(0.25 * var(--pt));
     }
-    .log { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; gap: 0.45em; }
+    .log { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; gap: calc(14 * var(--pt)); }
+    /* Like a real terminal, text starts at the top and the input follows it; once the window is full, the oldest lines scroll off the top. */
+    .cc.shell .log { gap: 0; }
     .row { white-space: pre-wrap; word-break: break-word; }
-    .welcome { border: 1px solid #D97757; border-radius: 6px; padding: 0.6em 1em; align-self: flex-start; min-width: 52%; }
-    .welcome b { color: #fff; font-weight: 600; }
-    .o { color: #D97757; }
-    .d { color: #8b8b8b; }
-    .g { color: #7fd17f; }
-    .w { color: #fff; }
-    .you { color: #9b9b9b; }
-    .sub { padding-left: 2ch; color: #9b9b9b; }
-    .ask { border-top: 1px solid #3a3a3a; padding-top: 0.6em; }
-    .ask .chip { display: inline-block; padding: 0 0.6ch; background: #3a3a3a; color: #e6e6e6; border-radius: 3px; }
-    .ask .opt { padding-left: 2ch; color: #bdbdbd; }
-    .ask .opt.on { color: #8fb7ff; }
-    .ask .desc { padding-left: 5ch; color: #777; }
-    .input {
-      margin-top: 0.7em; border: 1px solid #4a4a4a; border-radius: 6px;
-      padding: 0.45em 1ch; min-height: 2.5em; color: #e6e6e6;
-    }
-    .hint { margin-top: 0.35em; padding-left: 1ch; color: #6f6f6f; }
-    .cc.shell .input, .cc.shell .hint { visibility: hidden; }
-    .caret { display: inline-block; width: 0.6em; height: 1.15em; vertical-align: -0.22em; background: #d9d9d9; animation: blink 1s steps(1) infinite; }
+    .row.tight { margin-top: calc(-14 * var(--pt)); }
+    .o { color: #d77757; }
+    .d { color: #7f7f7f; }
+    .g { color: #2c7a39; }
+    .w { color: #000; }
+    .b { font-weight: 700; }
+    .you { color: #666; }
+    .sub { color: #7f7f7f; }
+    .ask { border-top: calc(1 * var(--pt)) solid #c8c8c8; padding-top: calc(7 * var(--pt)); }
+    .ask .chip { padding: 0 0.6ch; background: #e6e6e6; border-radius: calc(2 * var(--pt)); }
+    .ask .opt { color: #555; }
+    .ask .opt.on { color: #5769f7; }
+    /* The Claude Code welcome: the mark on three rows, the name, model and folder beside it. */
+    .welcome { display: flex; align-items: center; gap: calc(19 * var(--pt)); }
+    .welcome svg { width: calc(56 * var(--pt)); height: calc(36 * var(--pt)); flex-shrink: 0; }
+        .input { margin-top: calc(14 * var(--pt)); border-top: calc(1 * var(--pt)) solid #a0a0a0; border-bottom: calc(1 * var(--pt)) solid #a0a0a0; padding: calc(3 * var(--pt)) 0; min-height: calc(22 * var(--pt)); }
+    .hint { margin-top: calc(3 * var(--pt)); color: #8a6d1f; }
+    .cc.shell .input, .cc.shell .hint { display: none; }
+    .caret { display: inline-block; width: calc(6.85 * var(--pt)); height: calc(13 * var(--pt)); vertical-align: calc(-2.5 * var(--pt)); background: #7f7f7f; animation: blink 1s steps(1) infinite; }
+    #w-term.inactive .caret { background: none; box-shadow: inset 0 0 0 calc(1 * var(--pt)) #8f8f8f; animation: none; }
     @keyframes blink { 50% { opacity: 0; } }
+
+    /* Left: the steps, plain type on the page, no panel. Each one rises in like a chapter label and stays:
+       the list adds up. A step at work shows a turning ring; done, a green check (GitHub's own status marks).
+       Prototype's own steps sit under it, smaller, like a nested list in a README. */
+    .steplist {
+      /* Centered on the terminal (34 + 494 / 2 = 281 pt); --slh is the list's height, set as it grows, so it stays centered. */
+      position: absolute; left: 0; top: calc(281 * var(--pt) - var(--slh, 0px) / 2); width: calc(140 * var(--pt));
+      transition: top .6s cubic-bezier(.2,.8,.2,1);
+      color: var(--ink); font: 600 calc(17 * var(--pt))/1.25 var(--sans);
+    }
+    .steplist ol { list-style: none; display: flex; flex-direction: column; gap: 0.5em; }
+    .steplist li { animation: step-in .7s cubic-bezier(.2,.8,.2,1) both; }
+    .steplist .lbl { display: flex; align-items: center; gap: 0.42em; transition: color .5s ease-out; }
+    .steplist li.done > .lbl { color: var(--mid); }
+    .steplist ol.sub { gap: 0.32em; margin: 0.45em 0 0.1em; padding-left: 0.5em; border-left: 2px solid var(--rule); font-size: 0.78em; font-weight: 400; }
+    @keyframes step-in { from { opacity: 0; transform: translateY(0.45em); } }
+    .st { position: relative; flex-shrink: 0; width: 0.82em; height: 0.82em; border-radius: 50%; }
+    .st::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 0.12em solid rgba(191,135,0,.22); border-top-color: #bf8700; animation: spin .8s linear infinite; }
+    .st svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(.4); transition: opacity .25s ease-out, transform .35s cubic-bezier(.34,1.56,.64,1); }
+    li.ok > .lbl .st::before { opacity: 0; animation: none; }
+    li.ok > .lbl .st svg { opacity: 1; transform: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-color-scheme: dark) { .st::before { border-color: rgba(210,153,34,.25); border-top-color: #d29922; } }
+
+    /* Right: what each step made, in the app that opens it. A new one lands in front;
+       the earlier ones move up and back. --d is how far back. */
+    .rw {
+      right: 0; bottom: calc(34.5 * var(--pt)); width: calc(var(--w) * var(--pt)); height: calc(var(--h) * var(--pt));
+      opacity: 0; transform: translateY(calc(24 * var(--pt))) scale(.97); transform-origin: 50% 0;
+      transition: transform .8s cubic-bezier(.32,.72,0,1), opacity .25s ease-out, box-shadow .3s ease-out;
+    }
+    .rw.open { opacity: 1; transform: translateY(calc(var(--d, 0) * -26 * var(--pt))) scale(calc(1 - var(--d, 0) * 0.04)); }
+    .rw.open.gone { opacity: 0; }
+    .rw::after { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .5s ease-out; z-index: 3; }
+    .rw.back::after { opacity: 0.3; }
+    /* Content drawn at its real size in points, then scaled to the stage. */
+    .px { position: absolute; left: 0; top: 0; transform: scale(var(--k)); transform-origin: 0 0; border: 0; pointer-events: none; }
+
+    /* Xcode with a Markdown file: title bar, jump bar, the source with line numbers, minimap, status bar. */
+    .xc .jb { position: absolute; left: 0; right: 0; top: calc(32 * var(--pt)); height: calc(32 * var(--pt)); border-bottom: calc(1 * var(--pt)) solid #e5e5e5;
+      display: flex; align-items: center; gap: calc(8 * var(--pt)); padding: 0 calc(12 * var(--pt)); font-size: calc(13 * var(--pt)); color: #272727; white-space: nowrap; }
+    .xc .jb svg { width: calc(16 * var(--pt)); height: calc(16 * var(--pt)); flex-shrink: 0; }
+    .xc .jb .sp { flex: 1; }
+    .xc .tb { border-bottom: 0; }
+    .xc .ed { position: absolute; left: 0; right: calc(100 * var(--pt)); top: calc(65 * var(--pt)); bottom: calc(37 * var(--pt)); overflow: hidden; padding-top: calc(6 * var(--pt));
+      font: calc(12.4 * var(--pt))/calc(17 * var(--pt)) 'SF Mono', ui-monospace, Menlo, monospace; color: #262626; }
+    .xc .ln { position: relative; padding: 0 calc(8 * var(--pt)) 0 calc(49 * var(--pt)); }
+    .xc .ln > span:first-child { position: absolute; left: 0; width: calc(38 * var(--pt)); text-align: right; color: #a6a6a6; font-size: calc(11.5 * var(--pt)); }
+    .xc .ln .t { display: block; padding-left: 4ch; text-indent: -4ch; white-space: pre-wrap; }
+    .xc .ln.h1 { font-size: calc(17.5 * var(--pt)); line-height: calc(23 * var(--pt)); }
+    .xc .ln.h2 { font-size: calc(15 * var(--pt)); line-height: calc(20 * var(--pt)); }
+    .xc .ln.cur { background: #eef5fe; margin: 0 calc(8 * var(--pt)) 0 calc(6 * var(--pt)); padding-left: calc(43 * var(--pt)); border-radius: calc(4 * var(--pt)); }
+    .xc .ln.cur > span:first-child { left: calc(-6 * var(--pt)); color: #262626; }
+    .xc .ln.cur .t::before { content: ''; position: absolute; margin-left: calc(-1.5 * var(--pt)); width: calc(1.5 * var(--pt)); height: 1.2em; background: #6397f8; }
+    .xc .m { color: #8f7223; }
+    .xc .bo { font-weight: 700; }
+    .xc .mm { position: absolute; right: 0; width: calc(100 * var(--pt)); top: calc(65 * var(--pt)); bottom: calc(37 * var(--pt)); border-left: calc(1 * var(--pt)) solid #e6e6e6; padding: calc(8 * var(--pt)) calc(10 * var(--pt)); }
+    .xc .mm i { display: block; height: calc(2 * var(--pt)); margin-bottom: calc(2.4 * var(--pt)); background: #c4c4c4; border-radius: calc(1 * var(--pt)); }
+    .xc .mm i.h { height: calc(3 * var(--pt)); background: #8c8c8c; margin-top: calc(5 * var(--pt)); }
+    .xc .mm .vis { position: absolute; left: 0; right: 0; top: 0; height: 38%; background: rgba(0,0,0,.06); }
+    .xc .sb { position: absolute; left: 0; right: 0; bottom: 0; height: calc(37 * var(--pt)); border-top: calc(1 * var(--pt)) solid #e3e3e3; background: #fdfdfd;
+      display: flex; align-items: center; justify-content: flex-end; gap: calc(10 * var(--pt)); padding: 0 calc(14 * var(--pt)); font-size: calc(12 * var(--pt)); color: #6e6e6e; }
+    .xc .sb .tag { position: absolute; left: calc(18 * var(--pt)); width: calc(17 * var(--pt)); height: calc(10 * var(--pt)); background: #3478f6; border-radius: calc(2 * var(--pt)) calc(5 * var(--pt)) calc(5 * var(--pt)) calc(2 * var(--pt)); }
+
+    /* Safari: one 52 pt toolbar tinted to the page, the address in the middle. */
+    .sf .bar { position: absolute; left: 0; right: 0; top: 0; height: calc(52 * var(--pt)); background: #fff; border-bottom: calc(1 * var(--pt)) solid rgba(0,0,0,.1); color: #6e6e73; }
+    .sf.dark .bar { background: #2b2d32; border-bottom-color: rgba(0,0,0,.35); color: #a9abb0; }
+    .sf .pill { position: absolute; top: calc(10 * var(--pt)); height: calc(32 * var(--pt)); border-radius: calc(16 * var(--pt)); background: rgba(0,0,0,.045); display: flex; align-items: center; justify-content: center; gap: calc(14 * var(--pt)); }
+    .sf.dark .pill { background: #31333a; }
+    .sf .pill svg, .sf .ic svg { width: calc(16 * var(--pt)); height: calc(16 * var(--pt)); }
+    .sf .nav { left: calc(88 * var(--pt)); width: calc(64 * var(--pt)); }
+    .sf .addr { left: calc(162 * var(--pt)); right: calc(84 * var(--pt)); font-size: calc(13 * var(--pt)); font-weight: 600; color: #1d1d1f; }
+    .sf.dark .addr { color: #e8e8ea; }
+    .sf .ic { position: absolute; top: calc(18 * var(--pt)); }
+    .sf .body { position: absolute; left: 0; right: 0; top: calc(52 * var(--pt)); bottom: 0; overflow: hidden; background: #fff; }
+    .sf.dark, .sf.dark .body { background: #2b2d33; }
+
+    /* Preview: a 52 pt toolbar with the file name, the picture on Preview's grey. */
+    .pv .bar { position: absolute; left: 0; right: 0; top: 0; height: calc(52 * var(--pt)); border-bottom: calc(1 * var(--pt)) solid #e6e6e6; background: #fff; color: #4d4d4d; }
+    .pv .glass { position: absolute; top: calc(9 * var(--pt)); height: calc(34 * var(--pt)); border-radius: calc(17 * var(--pt)); background: #fff; box-shadow: 0 0 0 calc(0.5 * var(--pt)) rgba(0,0,0,.08), 0 calc(1 * var(--pt)) calc(6 * var(--pt)) rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--pt)); }
+    .pv .glass svg { width: calc(17 * var(--pt)); height: calc(17 * var(--pt)); }
+    .pv .name { position: absolute; left: calc(150 * var(--pt)); top: 0; height: calc(52 * var(--pt)); display: flex; align-items: center; font-size: calc(14 * var(--pt)); font-weight: 700; color: #333; }
+    .pv .body { position: absolute; left: 0; right: 0; top: calc(53 * var(--pt)); bottom: 0; background: #e9e9ee; }
+    .pv .body img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* QuickTime: the film is the window. The title and controls float over it, then fade. */
+    .qt { background: #000; }
+    .qt video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .qt .top { position: absolute; left: 0; right: 0; top: 0; height: calc(52 * var(--pt)); background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,0)); transition: opacity .4s ease-out; }
+    .qt .lights { left: calc(12 * var(--pt)); top: calc(12 * var(--pt)); }
+    .qt .top b { position: absolute; left: 0; right: 0; top: calc(12 * var(--pt)); text-align: center; font-size: calc(13 * var(--pt)); color: #fff; line-height: calc(14 * var(--pt)); }
+    .qt .hud { position: absolute; left: 50%; bottom: calc(14 * var(--pt)); width: calc(300 * var(--pt)); height: calc(44 * var(--pt)); margin-left: calc(-150 * var(--pt)); border-radius: calc(22 * var(--pt));
+      background: rgba(40,40,40,.55); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); display: flex; align-items: center; gap: calc(10 * var(--pt)); padding: 0 calc(16 * var(--pt));
+      color: #fff; font-size: calc(11 * var(--pt)); font-variant-numeric: tabular-nums; transition: opacity .4s ease-out; }
+    .qt .hud svg { width: calc(14 * var(--pt)); height: calc(14 * var(--pt)); fill: #fff; flex-shrink: 0; }
+    .qt .hud .bar { flex: 1; height: calc(4 * var(--pt)); border-radius: calc(2 * var(--pt)); background: rgba(255,255,255,.3); overflow: hidden; }
+    .qt .hud .bar i { display: block; height: 100%; width: 0; background: #fff; }
+    .qt.quiet .top, .qt.quiet .hud { opacity: 0; }
 
     .steps { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
     .step {
@@ -189,11 +241,20 @@
     .step.on { color: var(--ink); border-color: var(--ink); }
     .step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (hover: hover) and (pointer: fine) { .step:hover { color: var(--ink); background: var(--hover-row); } }
-    .step.pause { border-style: dashed; }
+    /* Play and pause: an icon, set apart, so it never reads as a step. */
+    .pp {
+      width: 30px; height: 30px; margin-left: 10px; display: grid; place-items: center; cursor: pointer;
+      border-radius: 50%; border: 1px solid var(--rule); background: transparent; color: var(--mid);
+      transition: color .15s ease-out, background .15s ease-out, transform .16s ease-out;
+    }
+    .pp svg { width: 12px; height: 12px; fill: currentColor; }
+    .pp:active { transform: scale(0.94); }
+    .pp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) { .pp:hover { color: var(--ink); background: var(--hover-row); } }
     .demo-cap { margin-top: 12px; text-align: center; font-size: 0.75rem; color: var(--mid); }
 
     /* ── Body ── */
-    .cs-body { max-width: 1012px; margin: 0 auto; padding: 0 28px 64px; }
+    .cs-body { max-width: 960px; margin: 0 auto; padding: 0 28px 64px; }
     .cs-section { margin-top: 56px; }
     .cs-label {
       font-size: 1.5em; font-weight: 600; line-height: 1.25; color: var(--ink);
@@ -205,58 +266,85 @@
     .cmds li span { color: var(--ink); }
     .text { font-size: 1rem; line-height: 1.5; color: var(--ink); margin-top: 16px; }
     .text strong { color: var(--ink); font-weight: 600; }
-    /* The example: the same Mac corner after each command, in a row. Narrow screens scroll it sideways. */
-    .ex-scroll { margin-top: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
-    .ex { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-    .ex li { display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; min-width: 0; }
-    .ex img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); }
-    .ex code { align-self: flex-start; margin-top: 4px; font-weight: 600; }
-    .ex span { font-size: 0.8125rem; line-height: 1.45; color: var(--mid); }
-    @media (max-width: 760px) { .ex { grid-template-columns: repeat(5, 230px); } }
+    /* The live prototype: the Mac's own top-right corner, edge to edge, at real size. */
+    .live { margin-top: 16px; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); background: #a9bdd6; }
+    .live iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .live { position: relative; }
+    /* "Live, try it": shows after the pill has walked through the options once, and stays until the first click or key. */
+    .livetag { position: absolute; left: 50%; bottom: var(--tb, 64px); z-index: 2; pointer-events: none;
+      padding: 5px 11px; border-radius: 999px; background: #fff; color: #1d1d1f; font: 500 13px/1.2 var(--sans); white-space: nowrap;
+      box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 4px 14px rgba(0,0,0,.16);
+      opacity: 0; transform: translate(-50%, 6px); transition: opacity .3s ease-out, transform .45s cubic-bezier(.32,.72,0,1); }
+    .livetag::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; }
+    .livetag.on { opacity: 1; transform: translate(-50%, 0); }
+    .livetag.off { opacity: 0; transform: translate(-50%, 0); transition-duration: .2s; }
+    @media (max-width: 560px) { .live { aspect-ratio: 4 / 5; } }
     .term {
       margin-top: 16px; padding: 16px; border-radius: 6px; background: var(--code-bg); color: var(--ink);
       font: 85%/1.45 var(--mono); white-space: pre; overflow-x: auto;
     }
     .term .d { color: var(--mid); }
+    pre.term { margin: 0; }
+    /* What to copy sits in the frame, with a copy button in its corner (GitHub's). */
+    .codebox { position: relative; margin-top: 12px; }
+    .copy { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center;
+      border: 1px solid var(--rule); border-radius: 6px; background: var(--code-bg); color: var(--mid); cursor: pointer;
+      transition: color .15s ease-out, background-color .15s ease-out; }
+    .copy svg { width: 16px; height: 16px; fill: currentColor; }
+    .copy .i-done { display: none; }
+    .copy.done { color: #1a7f37; }
+    .copy.done .i-copy { display: none; }
+    .copy.done .i-done { display: block; }
+    @media (hover: hover) and (pointer: fine) { .copy:hover { color: var(--ink); background: var(--code-inline); } }
+    .copy:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+    /* What it needs: a small index line, not body text. */
+    .needs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; margin-top: 10px; font-size: 0.8125rem; line-height: 1.5; color: var(--mid); }
+    .needs dt { font: 600 0.6875rem/1.5 var(--sans); text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; }
+    .needs dd { margin: 0; }
+    .needs dd + dd::before { content: '·'; margin: 0 8px; }
+    .needs code { font-size: 90%; }
     ol.how { margin: 16px 0 0 2em; font-size: 1rem; line-height: 1.5; color: var(--ink); }
     ol.how li + li { margin-top: 0.25em; }
     ol.how strong { color: var(--ink); font-weight: 600; }
 
     /* ── Back + footer ── */
-    .back-work { max-width: 1012px; margin: 0 auto; padding: 0 28px 64px; }
+    .back-work { max-width: 960px; margin: 0 auto; padding: 0 28px 64px; }
     .back-work a { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 500; color: var(--ink); text-decoration: none; }
     .back-work a .arrow { color: var(--accent); transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
     @media (hover: hover) and (pointer: fine) { .back-work a:hover .arrow { transform: translateX(-3px); } }
-    .pf-footer { max-width: 1012px; margin: 0 auto; border-top: 1px solid var(--rule); padding: 26px 28px 52px; display: flex; align-items: center; justify-content: space-between; }
+    .pf-footer { max-width: 960px; margin: 0 auto; border-top: 1px solid var(--rule); padding: 26px 28px 52px; display: flex; align-items: center; justify-content: space-between; }
     .pf-footer-copy { font-size: 0.76rem; color: var(--mid); }
     .pf-footer-links { display: flex; gap: 22px; list-style: none; }
     .pf-footer-links a { font-size: 0.76rem; color: var(--mid); }
 
-    /* Phone: commands become one row of boxes on top, terminal above the page. */
+    /* Phone: 400 pt across. The current step on top, the terminal, then the newest window alone. */
     @container (max-width: 560px) {
-      .cc { padding: 8px 10px; font-size: 9px; }
-      .welcome { min-width: 0; }
-      .menubar span { display: none; }
-      #w-term { left: 3%; top: 6%; width: 94%; height: 90%; }
-      .stage.run #w-term { left: 3%; top: 14.5%; width: 94%; height: 41%; }
-      .cmdlist { left: 3%; top: 6%; width: 94%; height: 6.5%; padding: 0 0.8em; display: flex; align-items: center; font-size: 9px; transform: translateY(-20%); }
-      .cl-h { display: none; }
-      .cmdlist ol { flex-direction: row; align-items: center; gap: 0.6em; }
-      .cmdlist li:not(.active) .nm { display: none; }
-      .cmdlist li.next { display: none; }
-      .nm small { display: none; }
-      #w-out { left: 3%; top: 57.5%; width: 94%; height: 39.5%; transform: translateY(6%); }
+      #w-term { left: 0; top: calc(30 * var(--pt)); width: calc(398 * var(--pt)); height: calc(270 * var(--pt)); }
+      .steplist { left: 0; top: calc(2 * var(--pt)); width: 100%; font-size: calc(16 * var(--pt)); }
+      .steplist > ol > li:not(:last-child), .steplist ol.sub li:not(:last-child) { display: none; }
+      .steplist li:last-child { display: flex; align-items: center; gap: 0.5em; }
+      .steplist ol.sub { display: block; border: 0; padding: 0; margin: 0; font-size: 0.8em; }
+      .rw.back { opacity: 0; }
+      /* Centered in the space under the terminal, so a short window (the film) sits in the middle. */
+      .rw { top: calc((320 + (470 - var(--h)) / 2) * var(--pt)); bottom: auto; }
+      #rw-brief, #rw-research, #rw-page { --w: 400 !important; --h: 300 !important; }
+      #rw-prototype { --w: 400 !important; --h: 400 !important; }
+      #rw-test { --w: 400 !important; --h: 416 !important; }
+      #rw-craft { --w: 400 !important; --h: 470 !important; }
+      #rw-video { --w: 400 !important; --h: 250 !important; }
+      .qt .hud { width: calc(280 * var(--pt)); margin-left: calc(-140 * var(--pt)); }
     }
     @media (max-width: 540px) {
       .pf-nav, .cs-header, .demo, .cs-body, .back-work { padding-left: 20px; padding-right: 20px; }
       .pf-nav { padding-top: 28px; }
-      .stage { aspect-ratio: 4 / 5; }
+      .stage { aspect-ratio: 400 / 790; }
       .cmds li { grid-template-columns: 1fr; gap: 2px; }
       .pf-footer { flex-direction: column; gap: 14px; align-items: flex-start; padding-left: 20px; padding-right: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .move, .step, .nm small { transition: none; }
-      .cmdlist li, .fill { animation: none !important; }
+      .step, .pp, .rw, .steplist .lbl, .st svg { transition: none; }
+      .st::before { animation: none; }
+      .steplist li { animation: none !important; }
       .caret { animation: none; }
     }
   </style>
@@ -268,7 +356,7 @@
   <div class="cs-header">
     <h1 class="cs-title">Rapid UI Prototyping</h1>
     <p class="cs-descriptor">
-      Six Claude Code commands that take a designer from one sentence to a working prototype on every device, a short film and a page to share it. You answer multiple-choice questions. Claude builds.
+      Five Claude Code commands that take one sentence to three working prototypes to pick from, then test the one you keep, craft how it feels, and make a 30-second film and a page to share it.
     </p>
     <div class="cs-meta">
       <span>2026</span><span class="sep">/</span>
@@ -278,47 +366,86 @@
 
   <section class="demo" aria-label="A Claude Code session running the commands on a menu bar to-do list">
     <div class="stage" id="stage">
-      <div class="menubar" aria-hidden="true"><div><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span><span>Window</span></div><div>Mon 30 Nov 14:20</div></div>
+      <div class="steplist" aria-hidden="true"><ol id="sl"></ol></div>
 
-      <div class="cmdlist move" aria-hidden="true">
-        <p class="cl-h">Commands</p>
-        <ol id="cl"></ol>
-      </div>
-
-      <div class="win dark move" id="w-term" aria-hidden="true">
-        <div class="win-bar"><i></i><i></i><i></i><span>claude &middot; ~/ideas/menu-bar-todo</span></div>
-        <div class="win-body">
-          <div class="cc">
-            <div class="log" id="log"></div>
-            <div class="input" id="input"></div>
-            <div class="hint" id="hint">? for shortcuts</div>
-          </div>
+      <!-- Terminal, light, as on Ladan's Mac: 61 columns by 32 rows. -->
+      <div class="mw" id="w-term" aria-hidden="true">
+        <div class="tb"><div class="lights"><i></i><i></i><i></i></div>
+          <div class="ttl"><svg viewBox="0 0 16 16"><path fill="#a9a9a9" d="M1.5 3.5a1 1 0 0 1 1-1h3.6l1.4 1.4h6a1 1 0 0 1 1 1v7.6a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/><path fill="#c4c4c4" d="M1.5 6h13v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/></svg><span id="term-title">~ &ndash; -zsh &ndash; 61&times;32</span></div></div>
+        <div class="cc shell">
+          <div class="log" id="log"></div>
+          <div class="input" id="input"></div>
+          <div class="hint">&#9205;&#9205; auto mode on <span class="d">(shift+tab to cycle)</span></div>
         </div>
       </div>
 
-      <!-- What each command made, opened as a file. The tabs of one file, the real menu bar to-do run, the Mac cropped to the menu bar corner. -->
-      <div class="win move" id="w-out" aria-hidden="true">
-        <div class="win-bar"><i></i><i></i><i></i><span>Menu Bar To-Do</span></div>
-        <div class="url"><span id="out-url">proto/menu-bar-todo/</span></div>
-        <div class="win-body">
-          <div class="view empty on" data-k="empty"><span>proto/menu-bar-todo/ is empty</span></div>
-          <div class="view" data-k="brief"><iframe src="/assets/img/prototyping-skills/todo-brief.html" tabindex="-1" loading="eager" title=""></iframe></div>
-          <div class="view" data-k="layout"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#layout" tabindex="-1" loading="eager" title=""></iframe></div>
-          <div class="view" data-k="skeleton"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#skeleton" tabindex="-1" loading="eager" title=""></iframe></div>
-          <div class="view" data-k="visual"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#visual" tabindex="-1" loading="eager" title=""></iframe></div>
-          <div class="view" data-k="prototype"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#prototype" tabindex="-1" loading="eager" title=""></iframe></div>
+      <!-- What each step made, in the app that opens it on a Mac (.md: Xcode, .html: Safari, .png: Preview, .mp4: QuickTime).
+           All real output of one run of the skills (workflow-ab/run-e-menubar, 6 and 7 Dec 2026), copied into /assets/img/prototyping-skills/run/. -->
+      <div class="mw rw xc" id="rw-brief" style="--w:400;--h:320" aria-hidden="true">
+        <div class="tb"><div class="lights"><i></i><i></i><i></i></div><div class="ttl"><svg viewBox="0 0 16 16"><path fill="#fff" stroke="#b9b9b9" stroke-width=".8" d="M3.5 1.5h6l3 3v10h-9Z"/><path fill="none" stroke="#b9b9b9" stroke-width=".8" d="M9.5 1.5v3h3"/></svg><span>BRIEF.md</span></div></div>
+        <div class="jb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#c2c2c2"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#c2c2c2"><path d="m6 3 5 5-5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5C6.5 3.3 4.3 3 2 3.2v9c2.3-.2 4.5.1 6 1.3 1.5-1.2 3.7-1.5 6-1.3v-9c-2.3-.2-4.5.1-6 1.3Zm0 0v9"/></svg><span>BRIEF</span><span class="d">&rsaquo;</span><svg viewBox="0 0 16 16"><rect x="1.5" y="2" width="13" height="12" rx="2.5" fill="#5f7392"/><path d="M4.5 6h7M4.5 8.5h7M4.5 11h5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><span>Menu Bar To-Do</span><span class="sp"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#6e6e6e"><path d="M3 5h10l-3-3M13 11H3l3 3"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#6e6e6e"><path d="M2 4h5M2 8h5M2 12h5"/><rect x="9" y="3" width="5" height="10" rx="1" fill="#6e6e6e"/></svg></div>
+        <div class="ed">
+          <div class="ln h1 cur"><span>1</span><span class="t"><span class="m">#</span> Menu Bar To-Do</span></div>
+          <div class="ln"><span>2</span><span class="t"> </span></div>
+          <div class="ln"><span>3</span><span class="t">Prompt, word for word:</span></div>
+          <div class="ln"><span>4</span><span class="t">&gt; a to-do list in the Mac menu bar, so small tasks stay in sight</span></div>
+          <div class="ln"><span>5</span><span class="t"> </span></div>
+          <div class="ln h2"><span>6</span><span class="t"><span class="m">##</span> Assumptions (correct any that are wrong)</span></div>
+          <div class="ln"><span>7</span><span class="t"><span class="m">-</span> <span class="m">**</span><span class="bo">What it is:</span><span class="m">**</span> a small to-do list that lives in the Mac menu bar: add a task in one line, see how many are left, check them off, without opening an app.</span></div>
+          <div class="ln"><span>8</span><span class="t"><span class="m">-</span> <span class="m">**</span><span class="bo">Who uses it:</span><span class="m">**</span> someone at a Mac all day who writes small tasks on sticky notes today. The mock person is Noor; the tasks are a mix of work and home.</span></div>
+          <div class="ln"><span>9</span><span class="t"><span class="m">-</span> <span class="m">**</span><span class="bo">Device:</span><span class="m">**</span> a Mac, the menu bar. One device.</span></div>
+          <div class="ln"><span>10</span><span class="t"><span class="m">-</span> <span class="m">**</span><span class="bo">Platform:</span><span class="m">**</span> named: the macOS menu bar (a menu bar extra). See PLATFORM.md.</span></div>
         </div>
+        <div class="mm"><div class="vis"></div><i class="h" style="width:60%"></i><i style="width:90%"></i><i style="width:80%"></i><i class="h" style="width:85%"></i><i style="width:95%"></i><i style="width:70%"></i><i style="width:92%"></i><i style="width:60%"></i><i class="h" style="width:50%"></i><i style="width:96%"></i><i style="width:88%"></i><i style="width:93%"></i><i style="width:40%"></i><i class="h" style="width:30%"></i><i style="width:90%"></i><i style="width:75%"></i></div>
+        <div class="sb"><span class="tag"></span>Line: 1&nbsp;&nbsp;Col: 1</div>
+      </div>
+      <div class="mw rw xc" id="rw-research" style="--w:400;--h:320" aria-hidden="true">
+        <div class="tb"><div class="lights"><i></i><i></i><i></i></div><div class="ttl"><svg viewBox="0 0 16 16"><path fill="#fff" stroke="#b9b9b9" stroke-width=".8" d="M3.5 1.5h6l3 3v10h-9Z"/><path fill="none" stroke="#b9b9b9" stroke-width=".8" d="M9.5 1.5v3h3"/></svg><span>PLATFORM.md</span></div></div>
+        <div class="jb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#c2c2c2"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#c2c2c2"><path d="m6 3 5 5-5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5C6.5 3.3 4.3 3 2 3.2v9c2.3-.2 4.5.1 6 1.3 1.5-1.2 3.7-1.5 6-1.3v-9c-2.3-.2-4.5.1-6 1.3Zm0 0v9"/></svg><span>PLATFORM</span><span class="d">&rsaquo;</span><svg viewBox="0 0 16 16"><rect x="1.5" y="2" width="13" height="12" rx="2.5" fill="#5f7392"/><path d="M4.5 6h7M4.5 8.5h7M4.5 11h5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg><span>Platform: the macOS menu bar</span><span class="sp"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#6e6e6e"><path d="M3 5h10l-3-3M13 11H3l3 3"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:#6e6e6e"><path d="M2 4h5M2 8h5M2 12h5"/><rect x="9" y="3" width="5" height="10" rx="1" fill="#6e6e6e"/></svg></div>
+        <div class="ed">
+          <div class="ln h1 cur"><span>1</span><span class="t"><span class="m">#</span> Platform: the macOS menu bar (menu bar extra)</span></div>
+          <div class="ln"><span>2</span><span class="t"> </span></div>
+          <div class="ln"><span>3</span><span class="t">Built inside the Mac menu bar, from Apple's Human Interface Guidelines (6 Dec 2026), 4 sources.</span></div>
+          <div class="ln"><span>4</span><span class="t"> </span></div>
+          <div class="ln"><span>5</span><span class="t"><span class="m">|</span> Topic <span class="m">|</span> Rule used here <span class="m">|</span> Source <span class="m">|</span></span></div>
+          <div class="ln"><span>6</span><span class="t"><span class="m">|---|---|---|</span></span></div>
+          <div class="ln"><span>7</span><span class="t"><span class="m">|</span> Menu or popover <span class="m">|</span> "Display a menu, not a popover" when people click it; a popover only if it is "too complex for a menu". <span class="m">|</span> <span class="m">[</span>HIG: The menu bar<span class="m">](</span>https://developer.apple.com/design/human-interface-guidelines/the-menu-bar<span class="m">)</span> <span class="m">|</span></span></div>
+        </div>
+        <div class="mm"><div class="vis"></div><i class="h" style="width:80%"></i><i style="width:96%"></i><i style="width:40%"></i><i style="width:70%"></i><i style="width:30%"></i><i style="width:97%"></i><i style="width:95%"></i><i style="width:97%"></i><i style="width:94%"></i><i style="width:97%"></i><i style="width:92%"></i><i style="width:96%"></i><i style="width:98%"></i><i style="width:90%"></i><i class="h" style="width:40%"></i><i style="width:85%"></i></div>
+        <div class="sb"><span class="tag"></span>Line: 1&nbsp;&nbsp;Col: 1</div>
+      </div>
+      <div class="mw rw tool sf" id="rw-prototype" style="--w:400;--h:420" aria-hidden="true">
+        <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="pill nav"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><path d="m6 3 5 5-5 5"/></svg></div><div class="pill addr">localhost</div><span class="ic" style="right:calc(50 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v8.5M5 4.5l3-3 3 3M5.5 7H4v7.5h8V7h-1.5"/></svg></span><span class="ic" style="right:calc(18 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="9" rx="1.5"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7.5"/></svg></span></div>
+        <div class="body"><iframe class="px" id="proto" src="/assets/img/prototyping-skills/run/proto.html?corner&amp;v=1" style="width:calc(var(--w) * 1px);height:calc((var(--h) - 52) * 1px)" tabindex="-1" loading="eager" title=""></iframe></div>
+      </div>
+      <div class="mw rw tool pv" id="rw-test" style="--w:400;--h:416" aria-hidden="true">
+        <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="glass" style="left:calc(88 * var(--pt));width:calc(52 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11M3.3 5.3h1M3.3 7.3h1"/></svg></div><div class="name">test-before-after.png</div><div class="glass" style="right:calc(12 * var(--pt));width:calc(42 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v8.5M5 4.5l3-3 3 3M5.5 7H4v7.5h8V7h-1.5"/></svg></div></div>
+        <div class="body"><img src="/assets/img/prototyping-skills/run/test-2x2.png" alt="" loading="eager"></div>
+      </div>
+      <div class="mw rw tool sf" id="rw-craft" style="--w:400;--h:470" aria-hidden="true">
+        <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="pill nav"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><path d="m6 3 5 5-5 5"/></svg></div><div class="pill addr">localhost</div><span class="ic" style="right:calc(50 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v8.5M5 4.5l3-3 3 3M5.5 7H4v7.5h8V7h-1.5"/></svg></span><span class="ic" style="right:calc(18 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="9" rx="1.5"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7.5"/></svg></span></div>
+        <div class="body"><iframe class="px" src="/assets/img/prototyping-skills/run/spec.html" style="width:calc(var(--w) * 1px);height:calc((var(--h) - 52) * 1px)" tabindex="-1" loading="eager" title=""></iframe></div>
+      </div>
+      <div class="mw rw qt" id="rw-video" style="--w:400;--h:250" aria-hidden="true">
+        <video id="film" src="/assets/img/prototyping-skills/run/page/film.mp4" poster="/assets/img/prototyping-skills/run/page/poster.jpg" muted playsinline preload="auto" tabindex="-1"></video>
+        <div class="top"><div class="lights"><i></i><i></i><i></i></div><b>film.mp4</b></div>
+        <div class="hud"><svg viewBox="0 0 14 14"><rect x="3" y="2" width="3" height="10" rx=".6"/><rect x="8" y="2" width="3" height="10" rx=".6"/></svg><span id="qt-t">0:00</span><span class="bar"><i id="qt-bar"></i></span><span id="qt-r">-0:30</span></div>
+      </div>
+      <div class="mw rw tool sf" id="rw-page" style="--w:400;--h:340" aria-hidden="true">
+        <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="pill nav"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><path d="m6 3 5 5-5 5"/></svg></div><div class="pill addr">localhost</div><span class="ic" style="right:calc(50 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v8.5M5 4.5l3-3 3 3M5.5 7H4v7.5h8V7h-1.5"/></svg></span><span class="ic" style="right:calc(18 * var(--pt))"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="9" rx="1.5"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7.5"/></svg></span></div>
+        <div class="body"><iframe class="px" id="pagef" src="/assets/img/prototyping-skills/run/page/index.html" style="width:calc(var(--w) * 1px);height:calc((var(--h) - 52) * 1px)" tabindex="-1" loading="eager" title=""></iframe></div>
       </div>
     </div>
     <div class="steps" id="steps" role="group" aria-label="Jump to a command">
       <button class="step" data-s="0">install</button>
-      <button class="step" data-s="1">/define</button>
-      <button class="step" data-s="2">/layouting</button>
-      <button class="step" data-s="3">/visual-language</button>
-      <button class="step" data-s="4">/high-fidelity</button>
-      <button class="step pause" id="pause" aria-pressed="false">Pause</button>
+      <button class="step" data-s="1">/prototype</button>
+      <button class="step" data-s="2">/test</button>
+      <button class="step" data-s="3">/craft</button>
+      <button class="step" data-s="4">/video</button>
+      <button class="step" data-s="5">/project-page</button>
+      <button class="pp" id="pause" aria-label="Pause the demo"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.6"/></svg></button>
     </div>
-    <p class="demo-cap">One small project, a to-do list in the Mac menu bar, from one sentence to a working prototype. Click a command to jump.</p>
+    <p class="demo-cap">Example: a to-do list in the Mac menu bar, from one sentence to a page to share it.</p>
   </section>
 
   <div class="cs-body">
@@ -326,47 +453,42 @@
     <div class="cs-section">
       <p class="cs-label">The commands</p>
       <ul class="cmds">
-        <li><code>/define</code><span>Asks who it&rsquo;s for, on which devices, and what already exists. Writes the brief.</span></li>
-        <li><code>/layouting</code><span>Lays out the flow in grey boxes on every device, with 2 or 3 options to pick from.</span></li>
-        <li><code>/visual-language</code><span>Sets color, type, widgets and motion, and keeps the host platform&rsquo;s own system.</span></li>
-        <li><code>/high-fidelity</code><span>Builds the working prototype with that visual language, plus a view with the host app in grey and only the new part in color. One shared state, so a hand-off between devices really works.</span></li>
-        <li><code>/video</code><span>Films the prototype in about 30 seconds, problem first.</span></li>
-        <li><code>/project-page</code><span>Puts the film, the clickable prototype and the options that were tried on one page.</span></li>
+        <li><code>/prototype</code><span>Builds three working, high-fidelity options behind a picker, with no questions first. Name a platform and it builds inside that platform&rsquo;s own design rules. Keep one or riff on it, and say why: your taste is saved in your words.</span></li>
+        <li><code>/test</code><span>Tests the one you kept hard: worst-case data, every control in every state at 2x, keyboard, dark mode, the platform&rsquo;s rules. Fixes what fails and says what&rsquo;s left.</span></li>
+        <li><code>/craft</code><span>Makes the key moment felt: how it moves and responds, feedback on every press, Reduce Motion respected. Shows the motion as a strip of frames.</span></li>
+        <li><code>/video</code><span>Films the one you kept in 30 seconds, problem first.</span></li>
+        <li><code>/project-page</code><span>Puts the sentence, the film and the prototype to try on one short page, in the shape the project needs: a feature, a new product or a proposal.</span></li>
       </ul>
-      <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and every picture in one file, <code>index.html</code>, one tab per view. Each command reads what the last one left there, and ends by naming the next one to type.</p>
+      <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and your taste in <code>proto/TASTE.md</code>, so the next idea starts from it. Each command reads what the last one left there, and ends by naming the next one to type.</p>
     </div>
 
-    <!-- The example, hidden for now (Ladan, 2 Dec). Remove this comment wrapper to show it again.
     <div class="cs-section">
       <p class="cs-label">The example</p>
-      <p class="text">One sentence in: <strong>a to-do list in the Mac menu bar, so small tasks stay in sight.</strong> The pictures show the same corner of the Mac after each command.</p>
-      <div class="ex-scroll">
-        <ol class="ex">
-          <li><img src="/assets/img/prototyping-skills/example/1-define.jpg" width="830" height="720" loading="lazy" alt="The brief, BRIEF.md: problem, people, the Mac menu bar as host"><code>/define</code><span>The brief: Sam, a freelance designer whose sticky notes end up under the laptop. Mac only, Apple&rsquo;s menu bar rules.</span></li>
-          <li><img src="/assets/img/prototyping-skills/example/2-layouting.jpg" width="830" height="720" loading="lazy" alt="Grey layout: the list under the menu bar icon, the field on top, a new task added"><code>/layouting</code><span>Three options in grey, each clickable. Picked: B, the field on top, closest to the icon.</span></li>
-          <li><img src="/assets/img/prototyping-skills/example/4-visual-language.jpg" width="830" height="720" loading="lazy" alt="The list&rsquo;s widgets: the menu bar icon, rest, hover with delete, checked, editing, keyboard focus"><code>/visual-language</code><span>Apple&rsquo;s system kept. The product adds the count, the done style, a blue wash on a new task.</span></li>
-          <li><img src="/assets/img/prototyping-skills/example/3-skeleton.jpg" width="830" height="720" loading="lazy" alt="The real macOS menu bar in grey, the to-do list in color"><code>/high-fidelity</code><span>The Skeleton tab: a real macOS menu bar at true size, in grey. Only the to-do is in color.</span></li>
-          <li><img src="/assets/img/prototyping-skills/example/5-high-fidelity.jpg" width="830" height="720" loading="lazy" alt="The working prototype: one task checked off, the count says 3"><code>/high-fidelity</code><span>The Prototype tab, working: add, edit, delete, check off. A done task stays struck through until the list closes.</span></li>
-        </ol>
-      </div>
+      <p class="text"><strong>A to-do list in the Mac menu bar, so small tasks stay in sight.</strong> This is what <code>/prototype</code> built on the run.</p>
+      <div class="live"><div class="livetag" id="livetag" aria-hidden="true">Live, try it</div><iframe id="live" src="/assets/img/prototyping-skills/run/proto.html?corner&amp;v=1" title="The menu bar to-do prototype, three options to switch between" loading="lazy"></iframe></div>
     </div>
-    -->
 
     <div class="cs-section">
-      <p class="cs-label">Try it</p>
-<div class="term"><span class="d"># once, in Terminal</span>
-git clone https://github.com/ladanjohari/skills.git
+      <p class="cs-label">Install</p>
+      <p class="text">Open Terminal, paste this and press Return. It adds the five commands to Claude Code.</p>
+      <div class="codebox">
+<pre class="term" id="install-code">git clone https://github.com/ladanjohari/skills.git
 mkdir -p ~/.claude/skills
-for s in define layouting visual-language high-fidelity \
-         video project-page; do
+for s in prototype test craft video project-page; do
   cp -R skills/skills/$s ~/.claude/skills/
-done</div>
+done</pre>
+        <button class="copy" type="button" aria-label="Copy the install commands" data-for="install-code"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg></button>
+      </div>
+      <dl class="needs"><dt>Needs</dt><dd>Claude Code</dd><dd>Python 3</dd><dd>Node 18 and ffmpeg, for <code>/video</code></dd></dl>
+      <p class="text">Then, for each new idea:</p>
       <ol class="how">
-        <li>Make an empty folder for your idea and open Claude Code in it.</li>
-        <li>Type <code>/define</code> and one sentence about the idea.</li>
-        <li>Pick an answer in each round. <strong>Your own answer is always an option.</strong></li>
+        <li>In Terminal, make a new folder for your idea, go into it, and type <code>claude</code> to start Claude Code.</li>
+        <li>In Claude Code, type <code>/prototype</code> and describe your idea in one sentence. To build for a platform, name it, for example &ldquo;a macOS menu bar app&rdquo;.</li>
+        <li>The prototype opens in your browser. Press 1, 2 or 3 there to switch between the three options.</li>
+        <li>Back in Claude Code, pick the one to keep when it asks, and say why in a few words. Your reason is saved, so the next idea starts from your taste.</li>
+        <li>In Claude Code, type <code>/test</code>, then <code>/craft</code>. Each one opens the updated prototype in your browser.</li>
+        <li>When you want to share it, type <code>/video</code>, then <code>/project-page</code>. The page opens in your browser, with the film on it.</li>
       </ol>
-      <p class="text">Needs Claude Code and Python 3. <code>/video</code> also needs Node 18 and ffmpeg.</p>
     </div>
 
   </div>
@@ -388,9 +510,9 @@ done</div>
     const stage = document.getElementById('stage');
     const log = document.getElementById('log');
     const input = document.getElementById('input');
-    const cl = document.getElementById('cl');
-    const outUrl = document.getElementById('out-url');
-    const views = [...stage.querySelectorAll('.view')];
+    const sl = document.getElementById('sl');
+    const term = document.getElementById('w-term');
+    const termTitle = document.getElementById('term-title');
     const steps = [...document.querySelectorAll('.step[data-s]')];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -398,19 +520,41 @@ done</div>
     class Stop extends Error {}
     const wait = (ms, t) => new Promise((res, rej) => setTimeout(() => t === token ? res() : rej(new Stop()), still || fastT === t ? 0 : ms));
 
+    /* One point of the screen in pixels: the stage is 1000 pt across, 400 on a phone. */
+    let phone = false;
+    function size() {
+      const w = stage.clientWidth; if (!w) return;
+      phone = w <= 560;
+      const k = w / (phone ? 400 : 1000);
+      stage.style.setProperty('--pt', k + 'px');
+      stage.style.setProperty('--k', k);
+      setTitle(termTitle.dataset.base || '~ – -zsh');
+      if (typeof centerList === 'function') centerList();
+    }
+    function setTitle(base) {
+      termTitle.dataset.base = base;
+      termTitle.textContent = base + ' – ' + (phone ? '55×16' : '61×32');
+    }
+    new ResizeObserver(size).observe(stage);
+
+    /* The window in front has colored lights; the others are grey. */
+    const wins = [...stage.querySelectorAll('.mw')];
+    const focus = (el) => wins.forEach(w => w.classList.toggle('inactive', w !== el));
+
     const row = (html, cls) => {
       const d = document.createElement('div');
       d.className = 'row ' + (cls || '');
       d.innerHTML = html;
       log.appendChild(d);
-      while (log.children.length > 30) log.firstChild.remove();
+      while (log.children.length > 40) log.firstChild.remove();
       return d;
     };
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const setInput = (text, caret) => { input.innerHTML = '<span class="d">&gt; </span>' + esc(text) + (caret ? '<span class="caret"></span>' : ''); };
+    const setInput = (text, caret) => { input.innerHTML = '❯ ' + esc(text) + (caret ? '<span class="caret"></span>' : ''); };
 
-    /* Type into the input box, then send it to the log like Claude Code does. */
+    /* Type into the input, then send it to the log like Claude Code does. */
     async function prompt(text, t, speed = 26) {
+      focus(term);
       if (!still && fastT !== t) for (let i = 1; i <= text.length; i++) { setInput(text.slice(0, i), true); await wait(speed, t); }
       setInput(text, true);
       await wait(350, t);
@@ -430,101 +574,106 @@ done</div>
       } while (performance.now() < end);
       d.remove();
     }
-    const say = (html) => row('<span class="w">●</span> ' + html);
+    const say = (html) => row('● ' + html);
     const tool = (name, arg, result) => {
-      row('<span class="g">●</span> <span class="w">' + name + '</span>(' + arg + ')');
-      row('⎿  ' + result, 'sub');
+      row('<span class="g">●</span> <span class="b">' + name + '</span>(' + arg + ')');
+      row('  ⎿  ' + result, 'sub tight');
     };
 
-    /* Left column: each command shows up as it is typed, and gets its check when its output lands.
-       After /high-fidelity, the three commands that take it further show up dimmed. */
-    const CMDS = [['/define', 'the brief'], ['/layouting', 'grey layout'], ['/visual-language', 'color, type, motion'], ['/high-fidelity', 'working prototype']];
-    const NEXT = ['/video', '/project-page'];
-    function cmdStart(i) {
-      let li = cl.children[i];
-      if (!li) {
-        li = document.createElement('li');
-        li.innerHTML = '<span class="box"></span><span class="nm"><code>' + CMDS[i][0] + '</code><small>' + CMDS[i][1] + '</small></span>';
-        cl.appendChild(li);
-      }
-      li.className = 'active';
+    /* Left: each step rises in under the last and stays. A turning ring while it works, a green check when done.
+       subIn adds one of the current step's own steps under it (/prototype: Brief, Research, Build, Check, Pick). */
+    const STEPS = ['Install', '/prototype', '/test', '/craft', '/video', '/project-page'];
+    const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1a7f37"/><path d="M4.6 8.3 7 10.6l4.4-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const item = (name) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="lbl"><span class="st">' + CHECK + '</span><span></span></span>';
+      li.querySelector('.lbl span:last-child').textContent = name;
+      return li;
+    };
+    function stepIn(i) {
+      sl.querySelectorAll('li').forEach(li => li.classList.add('done', 'ok'));
+      sl.appendChild(item(STEPS[i]));
+      centerList();
     }
-    const cmdDone = (i) => { cl.children[i].className = 'done'; };
-    function showNext() {
-      NEXT.forEach((c, i) => {
-        const li = document.createElement('li');
-        li.className = 'next' + (i === 0 ? ' first' : '');
-        li.innerHTML = '<span class="box"></span><span class="nm"><code>' + c + '</code></span>';
-        cl.appendChild(li);
+    function subIn(name) {
+      const host = sl.lastElementChild;
+      if (!host) return;
+      let ol = host.querySelector('ol.sub');
+      if (!ol) { ol = document.createElement('ol'); ol.className = 'sub'; host.appendChild(ol); }
+      ol.querySelectorAll('li').forEach(li => li.classList.add('ok'));
+      ol.appendChild(item(name));
+      centerList();
+    }
+    function centerList() { stage.style.setProperty('--slh', sl.offsetHeight + 'px'); }
+    const subOk = () => { const l = sl.querySelector(':scope > li:last-child ol.sub > li:last-child'); if (l) l.classList.add('ok'); };
+    const stepOk = () => { const l = sl.lastElementChild; if (l) { l.classList.add('ok'); l.querySelectorAll('ol.sub > li').forEach(s => s.classList.add('ok')); } };
+
+    /* Right: each result opens in its own window in front; the others move back one. */
+    const opened = [];
+    function openWin(k) {
+      if (!opened.includes(k)) opened.push(k);
+      opened.forEach((kk, j) => {
+        const el = document.getElementById('rw-' + kk), d = opened.length - 1 - j;
+        el.style.setProperty('--d', Math.min(d, 2));
+        el.style.zIndex = 20 - d;
+        el.classList.add('open');
+        el.classList.toggle('back', d > 0);
+        el.classList.toggle('gone', d > 2);
       });
+      focus(document.getElementById('rw-' + k));
     }
 
-    /* Right column: what the command made. The Mac tabs are cropped to the top-right corner of the Mac,
-       the same share of the screen in each, so the icon and its list sit in the same place.
-       The brief and the visual language are documents: they fit the window's width. */
-    const frame = (k) => views.find(v => v.dataset.k === k);
-    const win = (k) => frame(k).querySelector('iframe').contentWindow;
-    function fit(view) {
-      const f = view.querySelector('iframe'), d = f && f.contentDocument;
-      if (!d || !d.body || !view.clientWidth) return;
-      const tab = d.body.dataset.tab, W = view.clientWidth, H = view.clientHeight;
-      const doc = d.getElementById('doc') || (tab === 'visual' && d.querySelector('#t-visual .vl'));
-      if (doc) {
-        const m = doc.getBoundingClientRect(), sc = W / (m.width + 32);
-        f.style.transform = 'translate(' + (-(m.left - 16) * sc) + 'px,' + (-(m.top - 16) * sc) + 'px) scale(' + sc + ')';
-        return;
-      }
-      const mac = d.getElementById(tab === 'layout' ? 'lmac' : 'mac');
-      if (!mac) return;
-      const m = mac.getBoundingClientRect();
-      const ex = tab !== 'layout' && d.getElementById('extra');
-      if (ex) {
-        // the real-size Mac (1710 pt wide): crop to the to-do's list, from just left of it to a little past its icon
-        const e = ex.getBoundingClientRect(), zm = m.width / 1710, x0 = e.right - 300 * zm, x1 = e.right + 150 * zm;
-        const sc = W / (x1 - x0);
-        f.style.transform = 'translate(' + (-x0 * sc) + 'px,' + (-m.top * sc) + 'px) scale(' + sc + ')';
-        return;
-      }
-      const sc = Math.max(W / (0.6 * m.width), H / m.height);
-      f.style.transform = 'translate(' + (-(m.right - W / sc) * sc) + 'px,' + (-m.top * sc) + 'px) scale(' + sc + ')';
-    }
-    const fitAll = () => views.forEach(fit);
-    views.forEach(v => { const f = v.querySelector('iframe'); if (f) f.addEventListener('load', () => fit(v)); });
-    new ResizeObserver(fitAll).observe(stage);
-    function show(k, url) {
-      views.forEach(v => v.classList.toggle('on', v.dataset.k === k));
-      outUrl.textContent = url;
-      fit(frame(k));
-    }
-    /* Drive the real prototype: its own go(step), and a click on the pill. */
-    const goIn = (k, i) => { try { win(k).go(i); } catch (e) {} };
-    const clickIn = (k, sel) => { try { win(k).document.querySelector(sel).click(); } catch (e) {} };
-    /* Type into the prototype's field like a person, then Return. Sets the value only, so focus never leaves this page. */
-    async function typeIn(text, t) {
-      let f; try { f = win('prototype').document.getElementById('new'); } catch (e) { return; }
-      for (let i = 1; i <= text.length; i++) { f.value = text.slice(0, i); await wait(50, t); }
-      await wait(300, t);
-      try { win('prototype').add(f.value); } catch (e) {}
-      f.value = '';
-    }
+    /* Drive the real prototype: its own setV(n) for the options, go(step) for the flow. */
+    const proto = document.getElementById('proto');
+    const pw = () => proto.contentWindow;
+    const setV = (n, kept) => { try {
+      pw().setV(n);
+      pw().document.querySelectorAll('.switch button').forEach(b => b.classList.toggle('kept', !!kept && +b.dataset.v === n));
+    } catch (e) {} };
+    const goP = (n) => { try { pw().go(n); } catch (e) {} };
+    /* QuickTime: the film plays; its title and controls show, then fade. */
+    const film = document.getElementById('film'), qt = document.getElementById('rw-video');
+    const qtT = document.getElementById('qt-t'), qtR = document.getElementById('qt-r'), qtBar = document.getElementById('qt-bar');
+    const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    film.addEventListener('timeupdate', () => {
+      const d = film.duration || 30;
+      qtT.textContent = mmss(film.currentTime); qtR.textContent = '-' + mmss(d - film.currentTime);
+      qtBar.style.width = (film.currentTime / d * 100) + '%';
+    });
+    const pageWin = () => { try { return document.getElementById('pagef').contentWindow; } catch (e) { return null; } };
     function resetAll() {
-      cl.innerHTML = '';
-      show('empty', 'proto/menu-bar-todo/');
+      sl.innerHTML = '';
+      centerList();
+      opened.length = 0;
+      stage.querySelectorAll('.rw').forEach(el => { el.classList.remove('open', 'back', 'gone'); el.style.removeProperty('--d'); });
+      setV(1);
+      try { film.pause(); film.currentTime = 0; } catch (e) {}
+      qt.classList.remove('quiet');
+      const pwn = pageWin(); if (pwn) pwn.scrollTo(0, 0);
+      focus(term);
     }
 
     const cc = stage.querySelector('.cc');
+    /* The Claude Code mark, as it draws in a light Terminal: body, arms, eyes, four feet. Measured from a screenshot. */
+    const MARK = '<svg viewBox="0 0 112 72" aria-hidden="true" shape-rendering="crispEdges"><g fill="#ca7b5e">'
+      + '<rect x="6" y="0" width="96" height="57"/><rect x="0" y="18" width="111" height="8"/>'
+      + '<rect x="6" y="63" width="6" height="8"/><rect x="21" y="63" width="6" height="8"/><rect x="84" y="63" width="6" height="8"/><rect x="96" y="63" width="6" height="8"/></g>'
+      + '<g fill="#000"><rect x="24" y="15" width="6" height="11"/><rect x="75" y="15" width="7" height="11"/></g></svg>';
     function reset() {
       log.innerHTML = '';
       cc.classList.remove('shell');
       setInput('', true);
-      row('<div class="welcome"><span class="o">✻</span> <b>Welcome to Claude Code!</b>\n\n  <span class="d">/help for help, /status for your current setup</span>\n\n  <span class="d">cwd: ~/ideas/menu-bar-todo</span></div>');
+      setTitle('menu-bar-todo – ✳ Claude Code – claude');
+      row('<div class="welcome">' + MARK + '<div><div><span class="b">Claude Code</span> <span class="d">v2.1.336</span></div><div class="d">Opus 5.5 · Claude Pro</div><div class="d">~/ideas/menu-bar-todo</div></div></div>');
     }
 
-    /* A plain shell line, typed, before Claude Code starts. */
+    /* A plain zsh line, typed, before Claude Code starts. */
+    let cwd = '~';
     async function sh(text, t, speed = 22) {
       const d = row('', 'w');
-      if (!still && fastT !== t) for (let i = 1; i <= text.length; i++) { d.innerHTML = '<span class="d">$ </span>' + esc(text.slice(0, i)) + '<span class="caret"></span>'; await wait(speed, t); }
-      d.innerHTML = '<span class="d">$ </span>' + esc(text);
+      const p = '<span>' + cwd + ' % </span>';
+      if (!still && fastT !== t) for (let i = 1; i <= text.length; i++) { d.innerHTML = p + esc(text.slice(0, i)) + '<span class="caret"></span>'; await wait(speed, t); }
+      d.innerHTML = p + esc(text);
       await wait(250, t);
     }
 
@@ -532,100 +681,119 @@ done</div>
       async (t) => {
         log.innerHTML = '';
         resetAll();
-        stage.classList.remove('run');
         cc.classList.add('shell');
+        cwd = '~'; setTitle('~ – -zsh');
+        stepIn(0);
         await wait(500, t);
         await sh('git clone https://github.com/ladanjohari/skills.git', t);
-        row("Cloning into 'skills'... done.", 'd');
+        row("Cloning into 'skills'... done.");
         await sh('cp -R skills/skills/* ~/.claude/skills/', t);
-        await sh('mkdir -p ~/ideas/menu-bar-todo && cd ~/ideas/menu-bar-todo', t, 16);
+        await sh('mkdir -p ideas/menu-bar-todo && cd ideas/menu-bar-todo', t, 16);
+        cwd = 'menu-bar-todo'; setTitle('menu-bar-todo – -zsh');
         await sh('claude', t, 60);
         await wait(400, t);
         reset();
-        await wait(1000, t);
-        stage.classList.add('run');
-        await wait(1300, t);
+        stepOk();
+        await wait(1600, t);
       },
+      /* /prototype. Its own steps go by faster than the commands. */
       async (t) => {
         if (!log.querySelector('.welcome')) reset();
-        stage.classList.add('run');
+        stepIn(1);
         await wait(500, t);
-        cmdStart(0);
-        await prompt('/define a to-do list in the Mac menu bar, so small tasks stay in sight', t, 24);
-        await spin('Researching', 1100, t);
-        say('I checked Reminders, Things and the HIG on menu bar extras. A few questions before the brief.');
-        const q = row('<div class="ask"><span class="chip">People</span>\n<b class="w">Who is it for?</b>\n<div class="opt on">❯ 1. Developers</div><div class="desc">Already keep tasks in the terminal</div><div class="opt">  2. People who write tasks on sticky notes</div><div class="desc">The note ends up under the laptop</div><div class="opt">  3. Type something.</div></div>');
+        await prompt('/prototype a to-do list in the Mac menu bar, so small tasks stay in sight', t, 24);
+        subIn('Brief');
+        await spin('Reading the prompt', 600, t);
+        say('No questions first. My assumptions:');
+        row('  a menu bar to-do · someone at a Mac all day · Mac · macOS', 'sub tight');
+        tool('Write', 'proto/menu-bar-todo/BRIEF.md', 'What, who, device, platform');
+        openWin('brief'); subOk();
+        await wait(1100, t);
+        subIn('Research');
+        await spin('Reading Apple’s menu bar rules', 800, t);
+        tool('Write', 'proto/menu-bar-todo/PLATFORM.md', 'Built inside the Mac menu bar, from Apple’s HIG, 4 sources');
+        openWin('research'); subOk();
+        await wait(1100, t);
+        subIn('Build');
+        await spin('Building 3 options', 900, t);
+        tool('Write', 'proto/menu-bar-todo/index.html', '3 options: Menu, Popover, In the Bar');
+        setV(1);
+        openWin('prototype'); subOk();
+        await wait(1100, t);
+        setV(2);
+        await wait(1000, t);
+        setV(3);
+        await wait(1100, t);
+        subIn('Check');
+        focus(term);
+        await spin('Trying worst cases', 700, t);
+        row('  ⎿  A long task, 18 tasks, text at 200%, dark: fixed what broke', 'sub');
+        subOk();
+        await wait(700, t);
+        subIn('Pick');
+        row('<span class="chip">Pick</span> Which one stays?\n<span class="opt">  1. Menu</span>\n<span class="opt on">❯ 2. Popover</span>\n<span class="opt">  3. In the Bar</span>\n<span class="opt">  4. Riff on one</span>', 'ask');
+        await wait(1200, t);
+        row('&gt; 2, the popover is good', 'you');
+        setV(2, true);
+        tool('Edit', 'proto/TASTE.md', '“the popover is good”, in your words');
+        focus(document.getElementById('rw-prototype'));
+        stepOk();
         await wait(900, t);
-        const o = q.querySelectorAll('.opt');
-        o[0].classList.remove('on'); o[0].textContent = '  1. Developers';
-        o[1].classList.add('on'); o[1].textContent = '❯ 2. People who write tasks on sticky notes';
-        await wait(800, t);
-        q.remove();
-        row('<span class="w">●</span> User answered Claude&rsquo;s questions:');
-        row('⎿  · Who is it for? → People who write tasks on sticky notes', 'sub');
-        await spin('Writing the brief', 900, t);
-        tool('Write', 'proto/menu-bar-todo/BRIEF.md', 'Problem, people, the Mac menu bar as host');
-        await wait(500, t);
-        show('brief', 'proto/menu-bar-todo/BRIEF.md');
-        cmdDone(0);
-        await wait(2800, t);
+        /* The key moment, in the kept option: a task goes in, one gets checked off. */
+        goP(2);
+        await wait(1300, t);
+        goP(3);
+        await wait(1800, t);
       },
       async (t) => {
+        stepIn(2);
         await wait(400, t);
-        cmdStart(1);
-        await prompt('/layouting', t, 45);
-        await spin('Laying out the menu bar', 1100, t);
-        tool('Write', 'proto/menu-bar-todo/index.html', 'Layout tab: 3 options for the list. You picked B, field on top');
-        await wait(500, t);
-        goIn('layout', 0);
-        clickIn('layout', '[data-lalt="1"]');
-        show('layout', 'localhost:8000/proto/menu-bar-todo/index.html#layout');
-        cmdDone(1);
-        await wait(1400, t);
-        clickIn('layout', '[data-lfield]');
-        await wait(1900, t);
-        clickIn('layout', '[data-lrow="dentist"]');
-        await wait(2000, t);
+        await prompt('/test', t, 45);
+        await spin('Testing every state', 1300, t);
+        tool('Edit', 'proto/menu-bar-todo/index.html', '9 fixes: contrast, keyboard, focus, typed text kept…');
+        await wait(400, t);
+        openWin('test'); stepOk();
+        await wait(3600, t);
       },
       async (t) => {
+        stepIn(3);
         await wait(400, t);
-        cmdStart(2);
-        await prompt('/visual-language', t, 45);
-        await spin('Choosing color, type and motion', 1100, t);
-        tool('Edit', 'proto/menu-bar-todo/index.html', 'Visual language tab: the system blue, SF Pro, the checkbox, 4 motions');
+        await prompt('/craft', t, 45);
+        await spin('Tuning the key moment', 1300, t);
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Check-off felt: the circle turns into a check; undo reverses it');
         await wait(500, t);
-        show('visual', 'localhost:8000/proto/menu-bar-todo/index.html#visual');
-        cmdDone(2);
-        await wait(900, t);
-        clickIn('visual', '[data-replay-all]');
-        await wait(3000, t);
+        tool('Write', 'proto/menu-bar-todo/spec.html', 'Handoff for engineers: color, size, the check-off timing');
+        await wait(400, t);
+        openWin('craft'); stepOk();
+        await wait(3600, t);
       },
       async (t) => {
+        stepIn(4);
         await wait(400, t);
-        cmdStart(3);
-        await prompt('/high-fidelity', t, 45);
-        await spin('Building the working prototype', 1300, t);
-        tool('Edit', 'proto/menu-bar-todo/index.html', 'Skeleton tab: the real menu bar in grey, the list in color');
+        await prompt('/video', t, 45);
+        await spin('Filming', 1400, t);
+        tool('Write', 'proto/menu-bar-todo/page/film.mp4', '30 seconds, no sound');
         await wait(400, t);
-        goIn('skeleton', 0);
-        show('skeleton', 'localhost:8000/proto/menu-bar-todo/index.html#skeleton');
+        qt.classList.remove('quiet');
+        openWin('video'); stepOk();
+        if (!still && fastT !== t) { try { film.currentTime = 0; await film.play(); } catch (e) {} }
         await wait(2200, t);
-        tool('Edit', 'proto/menu-bar-todo/index.html', 'Prototype tab: add, check off, edit, delete, all working');
-        await wait(500, t);
-        goIn('prototype', 0);
-        show('prototype', 'localhost:8000/proto/menu-bar-todo/index.html#prototype');
-        cmdDone(3);
-        showNext();
-        /* The key moment: a task comes up, it goes in with one line, one gets done, the count stays in sight. */
+        qt.classList.add('quiet');
+        await wait(6800, t);
+        film.pause();
+      },
+      async (t) => {
+        stepIn(5);
+        await wait(400, t);
+        await prompt('/project-page', t, 45);
+        await spin('Making the page', 1300, t);
+        tool('Write', 'proto/menu-bar-todo/page/index.html', 'The sentence, the film, how it works, try it');
+        await wait(400, t);
+        openWin('page'); stepOk();
         await wait(1800, t);
-        await typeIn('Send the invoice to Jo', t);
-        await wait(1600, t);
-        clickIn('prototype', '#list .row:nth-child(3) .cb');
-        await wait(1800, t);
-        clickIn('prototype', '#mac');
-        await wait(1600, t);
-        clickIn('prototype', '#extra');
-        await wait(3500, t);
+        const pwn = pageWin();
+        if (pwn && !still) pwn.scrollTo({ top: 520, behavior: 'smooth' });
+        await wait(4000, t);
       }
     ];
 
@@ -640,8 +808,7 @@ done</div>
       try {
         /* Jumping to a step: replay the steps before it instantly, so the columns show the run so far. */
         stage.classList.add('fast');
-        stage.classList.toggle('run', i > 0);
-        if (i > 1) { fastT = t; for (let j = 1; j < i; j++) await scenes[j](t); fastT = -1; }
+        if (i > 0) { fastT = t; for (let j = 0; j < i; j++) await scenes[j](t); fastT = -1; }
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         stage.classList.remove('fast');
         while (true) {
@@ -665,22 +832,76 @@ done</div>
     const pauseBtn = document.getElementById('pause');
     function setPaused(p) {
       paused = p;
-      pauseBtn.textContent = p ? 'Play' : 'Pause';
-      pauseBtn.setAttribute('aria-pressed', String(p));
+      pauseBtn.setAttribute('aria-label', p ? 'Play the demo' : 'Pause the demo');
+      pauseBtn.innerHTML = p
+        ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5Z"/></svg>'
+        : '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.6"/></svg>';
     }
     pauseBtn.addEventListener('click', () => {
       if (paused) { setPaused(false); if (visible) play(current); }
       else { setPaused(true); stop(); }
     });
 
-    /* Reduced motion: no loop, the finished desktop with every window open. */
-    if (still) { pauseBtn.hidden = true; current = 4; mark(4); play(4); return; }
+    /* Reduced motion: no loop, the finished screen with every window open. */
+    if (still) { pauseBtn.hidden = true; current = 5; mark(5); play(5); return; }
     new IntersectionObserver(es => es.forEach(e => {
       visible = e.isIntersecting;
       if (visible && !paused) play(current); else stop();
     }), { threshold: 0.35 }).observe(stage);
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (visible && !paused) play(current); });
   })();
+  </script>
+  <script>
+  /* The example: once it is in view, the real option pill walks 1, 2, 3 and back to 2, the prototype changing with it.
+     Then "Live, try it" sits over the pill until the first click, tap or key (a scroll over the frame does not count). Reduce Motion: no walk, the tag only. */
+  (() => {
+    const frame = document.getElementById('live'), tag = document.getElementById('livetag');
+    if (!frame || !tag) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let done = false, touched = false;
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+    function place() {
+      try {
+        const pill = frame.contentDocument.querySelector('.switch');
+        if (pill) tag.style.setProperty('--tb', (frame.clientHeight - pill.getBoundingClientRect().top + 10) + 'px');
+      } catch (e) {}
+    }
+    function hush() { if (touched) return; touched = true; tag.classList.add('off'); tag.classList.remove('on'); }
+    function hook() {
+      try {
+        const d = frame.contentDocument;
+        ['pointerup', 'keydown'].forEach(t => d.addEventListener(t, hush, { once: true }));
+      } catch (e) {}
+    }
+    async function walk() {
+      if (done) return; done = true;
+      place();
+      const w = frame.contentWindow;
+      if (!still) {
+        await wait(600);
+        for (const n of [2, 3, 2]) { if (touched) return; try { w.setV(n); } catch (e) {} await wait(1100); }
+      }
+      if (!touched) { place(); tag.classList.add('on'); }
+    }
+    function ready() {
+      hook(); place();
+      new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); walk(); } }), { threshold: 0.6 }).observe(frame);
+    }
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.setV) ready();
+    else frame.addEventListener('load', ready, { once: true });
+    addEventListener('resize', place);
+  })();
+  </script>
+  <script>
+    /* Copy buttons: copy the frame's text, show a check for a moment. */
+    document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+      const text = document.getElementById(b.dataset.for).textContent;
+      try { await navigator.clipboard.writeText(text); } catch (e) {
+        const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      b.classList.add('done'); b.setAttribute('aria-label', 'Copied');
+      setTimeout(() => { b.classList.remove('done'); b.setAttribute('aria-label', 'Copy the install commands'); }, 1600);
+    }));
   </script>
 </body>
 </html>

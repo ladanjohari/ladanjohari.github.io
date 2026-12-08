@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Bar To-Do: handoff spec</title>
+<!-- Every value here is taken from the kept prototype, proto/menu-bar-todo/index.html (run of 6 Dec 2026). -->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font: 12px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #1f2328; background: #fff; padding: 14px 18px; -webkit-font-smoothing: antialiased }
+h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; padding-bottom: 6px; border-bottom: 1px solid #d1d9e0 }
+h1 small { display: block; font-size: 11px; font-weight: 400; color: #59636e; margin-top: 1px }
+h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #59636e; margin: 11px 0 6px }
+code { font: 9.5px ui-monospace, "SF Mono", Menlo, monospace; color: #59636e }
+.sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
+.sw div { display: flex; flex-direction: column; gap: 3px }
+.sw i { display: flex; height: 20px; border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08) }
+.sw i b { flex: 1 }
+.sw span { font-weight: 600; font-size: 11.5px }
+.sz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 12px }
+.sz div { display: flex; justify-content: space-between; border-bottom: 1px solid #eff2f5; padding: 2px 0 }
+.sz b { font-weight: 600; font-variant-numeric: tabular-nums }
+.tl { position: relative; padding-left: 92px }
+.tl .ax { display: flex; justify-content: space-between; color: #59636e; font: 9.5px ui-monospace, "SF Mono", Menlo, monospace; margin-bottom: 3px }
+.tl .r { position: relative; height: 18px; display: flex; align-items: center }
+.tl .r span { position: absolute; left: -92px; width: 88px; font-size: 11.5px }
+.tl .r i { position: absolute; height: 12px; border-radius: 3px; background: #0a7aff; display: flex; align-items: center; padding-left: 5px; color: #fff; font: 600 9px ui-monospace, "SF Mono", Menlo, monospace; white-space: nowrap }
+.tl .r i.g { background: #8c959f }
+.tl .grid { position: absolute; inset: 14px 0 0 92px; background: repeating-linear-gradient(90deg, #eff2f5 0 1px, transparent 1px calc(100% / 9)); pointer-events: none }
+.note { margin-top: 8px; color: #59636e; font-size: 11px }
+.note b { color: #1f2328; font-weight: 600 }
+</style>
+</head>
+<body>
+<h1>Menu Bar To-Do: handoff spec<small>Option 2, the popover. Values from <code>index.html</code>; light and dark.</small></h1>
+
+<h2>Color</h2>
+<div class="sw">
+  <div><i><b style="background:#0a7aff"></b></i><span>Accent</span><code>#0A7AFF</code></div>
+  <div><i><b style="background:#1d1d1f"></b><b style="background:#f5f5f7"></b></i><span>Text</span><code>#1D1D1F/#F5F5F7</code></div>
+  <div><i><b style="background:rgba(29,29,31,.64)"></b><b style="background:linear-gradient(rgba(245,245,247,.55),rgba(245,245,247,.55)),#28282c"></b></i><span>Dim text</span><code>64%/55%</code></div>
+  <div><i><b style="background:rgb(244,244,247)"></b><b style="background:rgb(40,40,44)"></b></i><span>Popover</span><code>94%/93%</code></div>
+</div>
+
+<h2>Size</h2>
+<div class="sz">
+  <div><span>Text, SF Pro</span><b>13 px</b></div>
+  <div><span>Menu bar</span><b>24 px</b></div>
+  <div><span>Row</span><b>22 px</b></div>
+  <div><span>Popover</span><b>320 px</b></div>
+  <div><span>Corner</span><b>12 px</b></div>
+  <div><span>Check circle</span><b>17 px</b></div>
+</div>
+
+<h2>Motion: checking off a task</h2>
+<div class="tl">
+  <div class="ax"><span>0</span><span>300</span><span>600</span><span>900 ms</span></div>
+  <div class="grid"></div>
+  <div class="r"><span>Circle pops</span><i style="left:0;width:42.2%">380</i></div>
+  <div class="r"><span>Check draws</span><i style="left:10%;width:28.9%">260</i></div>
+  <div class="r"><span>Text strikes</span><i style="left:17.8%;width:33.3%">300</i></div>
+  <div class="r"><span>Row folds away</span><i class="g" style="left:68.9%;width:28.9%">260</i></div>
+</div>
+<p class="note"><b>Popover blur</b> 40 px. <b>Ease</b> <code>cubic-bezier(.32,.72,0,1)</code>, fold <code>ease-in</code>. <b>Undo</b> reverses it. <b>Reduce Motion:</b> no animation, the change happens at once.</p>
+</body>
+</html>

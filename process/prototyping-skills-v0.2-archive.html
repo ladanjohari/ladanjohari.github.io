@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Archived 8 Dec 2026: the live page before the v0.4 rework (commit ac57855). Kept for reference; not linked. -->
+  <meta name="robots" content="noindex">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapid UI Prototyping &middot; Ladan Johari</title>
+  <meta name="description" content="Six Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <meta property="og:title" content="Rapid UI Prototyping &middot; Ladan Johari" />
+  <meta property="og:description" content="Six Claude Code commands that take a designer from one sentence to a working cross-device prototype, a short film and a page to share it." />
+  <meta property="og:url" content="https://ladanjohari.com/projects/prototyping-skills.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://ladanjohari.com/assets/img/prototyping-skills/og-demo.jpg" />
+  <link rel="canonical" href="https://ladanjohari.com/projects/prototyping-skills.html" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Color and type of a GitHub README (light and dark). */
+    :root {
+      --bg: #ffffff; --ink: #1f2328; --mid: #59636e;
+      --rule: #d1d9e0; --hover-row: #f6f8fa; --code-bg: #f6f8fa; --code-inline: rgba(129,139,152,0.12);
+      --accent: #0969da;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117; --ink: #f0f6fc; --mid: #9198a1;
+        --rule: #3d444d; --hover-row: #151b23; --code-bg: #151b23; --code-inline: rgba(101,108,118,0.2);
+        --accent: #4493f8;
+      }
+    }
+
+    html { background: var(--bg); }
+    body {
+      font: 16px/1.5 var(--sans);
+      background: var(--bg); color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    @media (hover: hover) and (pointer: fine) { a:hover { text-decoration: underline; } }
+    code { font-family: var(--mono); font-size: 85%; padding: 0.2em 0.4em; border-radius: 6px; background: var(--code-inline); }
+
+    /* ── Nav ── */
+    .pf-nav { max-width: 1012px; margin: 0 auto; padding: 40px 28px 0; }
+    .pf-wordmark { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+
+    /* ── Header ── */
+    .cs-header { max-width: 1012px; margin: 0 auto; padding: 48px 28px 40px; }
+    .cs-title { font-size: 2em; font-weight: 600; line-height: 1.25; padding-bottom: 0.3em; border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
+    .cs-descriptor { font-size: 1rem; color: var(--ink); line-height: 1.5; margin-bottom: 16px; }
+    .cs-meta { display: flex; align-items: center; gap: 14px; font-size: 0.875rem; color: var(--mid); flex-wrap: wrap; }
+    .cs-meta .sep { color: var(--rule); }
+    .cs-meta a { font-weight: 500; }
+
+    /* ── Demo: a desktop. Install in the terminal first, then three columns:
+          the commands so far, Claude Code working, and the page filling in ── */
+    .demo { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    .stage {
+      container-type: inline-size;
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      border-radius: 12px; background: #2a2d33;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 20px 50px -20px rgba(0,0,0,0.35);
+    }
+    .menubar {
+      position: absolute; top: 0; left: 0; right: 0; height: 3.2%; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 1.6%;
+      background: rgba(20,20,22,0.55); color: #e8e8e8;
+      font: 500 clamp(7px, 1.05cqw, 11px)/1 -apple-system, system-ui, sans-serif;
+    }
+    .menubar b { font-weight: 700; margin-right: 1.4em; }
+    .menubar span { margin-right: 1.4em; opacity: .85; }
+
+    .win {
+      position: absolute; display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 10px; background: #fff;
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.5), 0 18px 40px -10px rgba(0,0,0,0.55);
+    }
+    .win-bar {
+      flex-shrink: 0; height: clamp(16px, 2.8cqw, 28px); display: flex; align-items: center; gap: 0.6em; padding: 0 0.9em;
+      background: #ececec; border-bottom: 1px solid #d6d6d6;
+      font: 500 clamp(7.5px, 1.05cqw, 11.5px)/1 -apple-system, system-ui, sans-serif; color: #4a4a4a;
+    }
+    .win-bar i { width: 0.95em; height: 0.95em; border-radius: 50%; display: block; flex-shrink: 0; }
+    .win-bar i:nth-child(1) { background: #ff5f57; } .win-bar i:nth-child(2) { background: #febc2e; } .win-bar i:nth-child(3) { background: #28c840; }
+    .win-bar span { flex: 1; text-align: center; margin-right: 3.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .win.back .win-bar i { background: #c9c9c9; }
+    .win.dark .win-bar { background: #2b2b2b; border-bottom-color: #1c1c1c; color: #a8a8a8; }
+    .win.dark.back .win-bar i { background: #4a4a4a; }
+    .win-body { position: relative; flex: 1; overflow: hidden; }
+    .win-body > img, .win-body > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .url {
+      flex-shrink: 0; display: flex; align-items: center; padding: 0.35em 0.9em; background: #f6f6f6; border-bottom: 1px solid #e2e2e2;
+      font: clamp(7px, 1cqw, 11px)/1.3 -apple-system, system-ui, sans-serif; color: #6b6b6b;
+    }
+    .url span { flex: 1; text-align: center; padding: 0.2em 0.8em; border-radius: 0.5em; background: #ebebeb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Install: the terminal alone in the middle. Run: commands | terminal | page. */
+    .move { transition: left .8s cubic-bezier(.32,.72,0,1), top .8s cubic-bezier(.32,.72,0,1), width .8s cubic-bezier(.32,.72,0,1), height .8s cubic-bezier(.32,.72,0,1), opacity .5s ease-out .25s, transform .8s cubic-bezier(.32,.72,0,1); }
+    .stage.fast, .stage.fast * { transition: none !important; animation-duration: 0s !important; }
+    #w-term { left: 20%; top: 7%; width: 60%; height: 88%; background: #141414; }
+    .stage.run #w-term { left: 17%; top: 6%; width: 36.5%; height: 91%; }
+
+    .cmdlist {
+      position: absolute; left: 1.8%; top: 6%; width: 13.8%; height: 91%;
+      opacity: 0; transform: translateX(-8%);
+      padding: 1em 0.9em; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09);
+      color: #e6e6e6; font: clamp(7.5px, 1.05cqw, 12px)/1.35 var(--mono);
+    }
+    .stage.run .cmdlist { opacity: 1; transform: none; }
+    .cl-h { font: 600 0.82em/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8b8b8b; margin-bottom: 1.1em; }
+    .cmdlist ol { list-style: none; display: flex; flex-direction: column; gap: 0.95em; }
+    .cmdlist li { display: flex; gap: 0.7em; align-items: flex-start; animation: li-in .4s cubic-bezier(.32,.72,0,1); }
+    @keyframes li-in { from { opacity: 0; transform: translateY(0.6em); } }
+    .box {
+      flex-shrink: 0; width: 1.15em; height: 1.15em; margin-top: 0.05em; border-radius: 0.3em;
+      border: 1.5px solid #6f6f6f; display: grid; place-items: center;
+      transition: background .25s ease-out, border-color .25s ease-out;
+    }
+    .cmdlist li.active .box { border-color: #D97757; }
+    .cmdlist li.active .box::after { content: ''; width: 0.45em; height: 0.45em; border-radius: 50%; background: #D97757; animation: blink 1s steps(1) infinite; }
+    .cmdlist li.done .box { background: #28c840; border-color: #28c840; }
+    .cmdlist li.done .box::after { content: '✓'; color: #0c2a12; font: 700 0.8em/1 -apple-system, system-ui, sans-serif; }
+    .nm { min-width: 0; } .stage code { padding: 0; background: none; border-radius: 0; }
+    .nm code { display: block; font-size: 1em; color: #fff; overflow-wrap: anywhere; }
+    .cmdlist li:not(.done) .nm code { color: #e6e6e6; }
+    .nm small { display: block; margin-top: 0.2em; font-size: 0.86em; color: #8b8b8b; opacity: 0; transition: opacity .3s ease-out; }
+    .cmdlist li.done .nm small { opacity: 1; }
+    .cmdlist li.next { opacity: 0.4; }
+    .cmdlist li.next .box { border-style: dashed; }
+    .cmdlist li.next.first { margin-top: 1.4em; position: relative; }
+    .cmdlist li.next.first::before { content: 'then'; position: absolute; top: -1.35em; left: 0; font-size: 0.8em; color: #8b8b8b; }
+
+    /* Right column: what each command made, opened as a file. The Mac files show only the
+       top-right corner, where the pill and its popover live. */
+    #w-out { left: 55%; top: 6%; width: 43.2%; height: 91%; opacity: 0; transform: translateX(6%); }
+    .stage.run #w-out { opacity: 1; transform: none; }
+    #w-out .win-body { background: #ffffff; }
+    .view { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease-out; }
+    .view.on { opacity: 1; }
+    .empty { display: grid; place-items: center; color: #8c959f; font: clamp(7.5px, 1.05cqw, 12px)/1.4 var(--mono); }
+    .view iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+
+    .cc {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      padding: 0.9em 1.1em 0.8em; color: #e6e6e6;
+      font: clamp(7.5px, 1.2cqw, 12px)/1.55 var(--mono);
+    }
+    .log { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; gap: 0.45em; }
+    .row { white-space: pre-wrap; word-break: break-word; }
+    .welcome { border: 1px solid #D97757; border-radius: 6px; padding: 0.6em 1em; align-self: flex-start; min-width: 52%; }
+    .welcome b { color: #fff; font-weight: 600; }
+    .o { color: #D97757; }
+    .d { color: #8b8b8b; }
+    .g { color: #7fd17f; }
+    .w { color: #fff; }
+    .you { color: #9b9b9b; }
+    .sub { padding-left: 2ch; color: #9b9b9b; }
+    .ask { border-top: 1px solid #3a3a3a; padding-top: 0.6em; }
+    .ask .chip { display: inline-block; padding: 0 0.6ch; background: #3a3a3a; color: #e6e6e6; border-radius: 3px; }
+    .ask .opt { padding-left: 2ch; color: #bdbdbd; }
+    .ask .opt.on { color: #8fb7ff; }
+    .ask .desc { padding-left: 5ch; color: #777; }
+    .input {
+      margin-top: 0.7em; border: 1px solid #4a4a4a; border-radius: 6px;
+      padding: 0.45em 1ch; min-height: 2.5em; color: #e6e6e6;
+    }
+    .hint { margin-top: 0.35em; padding-left: 1ch; color: #6f6f6f; }
+    .cc.shell .input, .cc.shell .hint { visibility: hidden; }
+    .caret { display: inline-block; width: 0.6em; height: 1.15em; vertical-align: -0.22em; background: #d9d9d9; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .steps { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .step {
+      font: 500 12px var(--mono); color: var(--mid); cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; background: transparent; border: 1px solid var(--rule);
+      transition: color .15s ease-out, border-color .15s ease-out, background .15s ease-out, transform .16s ease-out;
+    }
+    .step:active { transform: scale(0.97); }
+    .step.on { color: var(--ink); border-color: var(--ink); }
+    .step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) { .step:hover { color: var(--ink); background: var(--hover-row); } }
+    .step.pause { border-style: dashed; }
+    .demo-cap { margin-top: 12px; text-align: center; font-size: 0.75rem; color: var(--mid); }
+
+    /* ── Body ── */
+    .cs-body { max-width: 1012px; margin: 0 auto; padding: 0 28px 64px; }
+    .cs-section { margin-top: 56px; }
+    .cs-label {
+      font-size: 1.5em; font-weight: 600; line-height: 1.25; color: var(--ink);
+      padding-bottom: 0.3em; border-bottom: 1px solid var(--rule); margin-bottom: 8px;
+    }
+    .cmds { list-style: none; }
+    .cmds li { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 1rem; line-height: 1.5; }
+    .cmds li code { color: var(--ink); font-weight: 600; justify-self: start; align-self: start; }
+    .cmds li span { color: var(--ink); }
+    .text { font-size: 1rem; line-height: 1.5; color: var(--ink); margin-top: 16px; }
+    .text strong { color: var(--ink); font-weight: 600; }
+    /* The example: the same Mac corner after each command, in a row. Narrow screens scroll it sideways. */
+    .ex-scroll { margin-top: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .ex { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .ex li { display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; min-width: 0; }
+    .ex img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); }
+    .ex code { align-self: flex-start; margin-top: 4px; font-weight: 600; }
+    .ex span { font-size: 0.8125rem; line-height: 1.45; color: var(--mid); }
+    @media (max-width: 760px) { .ex { grid-template-columns: repeat(5, 230px); } }
+    .term {
+      margin-top: 16px; padding: 16px; border-radius: 6px; background: var(--code-bg); color: var(--ink);
+      font: 85%/1.45 var(--mono); white-space: pre; overflow-x: auto;
+    }
+    .term .d { color: var(--mid); }
+    ol.how { margin: 16px 0 0 2em; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+    ol.how li + li { margin-top: 0.25em; }
+    ol.how strong { color: var(--ink); font-weight: 600; }
+
+    /* ── Back + footer ── */
+    .back-work { max-width: 1012px; margin: 0 auto; padding: 0 28px 64px; }
+    .back-work a { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+    .back-work a .arrow { color: var(--accent); transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+    @media (hover: hover) and (pointer: fine) { .back-work a:hover .arrow { transform: translateX(-3px); } }
+    .pf-footer { max-width: 1012px; margin: 0 auto; border-top: 1px solid var(--rule); padding: 26px 28px 52px; display: flex; align-items: center; justify-content: space-between; }
+    .pf-footer-copy { font-size: 0.76rem; color: var(--mid); }
+    .pf-footer-links { display: flex; gap: 22px; list-style: none; }
+    .pf-footer-links a { font-size: 0.76rem; color: var(--mid); }
+
+    /* Phone: commands become one row of boxes on top, terminal above the page. */
+    @container (max-width: 560px) {
+      .cc { padding: 8px 10px; font-size: 9px; }
+      .welcome { min-width: 0; }
+      .menubar span { display: none; }
+      #w-term { left: 3%; top: 6%; width: 94%; height: 90%; }
+      .stage.run #w-term { left: 3%; top: 14.5%; width: 94%; height: 41%; }
+      .cmdlist { left: 3%; top: 6%; width: 94%; height: 6.5%; padding: 0 0.8em; display: flex; align-items: center; font-size: 9px; transform: translateY(-20%); }
+      .cl-h { display: none; }
+      .cmdlist ol { flex-direction: row; align-items: center; gap: 0.6em; }
+      .cmdlist li:not(.active) .nm { display: none; }
+      .cmdlist li.next { display: none; }
+      .nm small { display: none; }
+      #w-out { left: 3%; top: 57.5%; width: 94%; height: 39.5%; transform: translateY(6%); }
+    }
+    @media (max-width: 540px) {
+      .pf-nav, .cs-header, .demo, .cs-body, .back-work { padding-left: 20px; padding-right: 20px; }
+      .pf-nav { padding-top: 28px; }
+      .stage { aspect-ratio: 4 / 5; }
+      .cmds li { grid-template-columns: 1fr; gap: 2px; }
+      .pf-footer { flex-direction: column; gap: 14px; align-items: flex-start; padding-left: 20px; padding-right: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .move, .step, .nm small { transition: none; }
+      .cmdlist li, .fill { animation: none !important; }
+      .caret { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="pf-nav"><a class="pf-wordmark" href="/">Ladan Johari</a></nav>
+
+  <div class="cs-header">
+    <h1 class="cs-title">Rapid UI Prototyping</h1>
+    <p class="cs-descriptor">
+      Six Claude Code commands that take a designer from one sentence to a working prototype on every device, a short film and a page to share it. You answer multiple-choice questions. Claude builds.
+    </p>
+    <div class="cs-meta">
+      <span>2026</span><span class="sep">/</span>
+      <span>Claude Code skills</span>
+    </div>
+  </div>
+
+  <section class="demo" aria-label="A Claude Code session running the commands on a menu bar to-do list">
+    <div class="stage" id="stage">
+      <div class="menubar" aria-hidden="true"><div><b>Terminal</b><span>Shell</span><span>Edit</span><span>View</span><span>Window</span></div><div>Mon 30 Nov 14:20</div></div>
+
+      <div class="cmdlist move" aria-hidden="true">
+        <p class="cl-h">Commands</p>
+        <ol id="cl"></ol>
+      </div>
+
+      <div class="win dark move" id="w-term" aria-hidden="true">
+        <div class="win-bar"><i></i><i></i><i></i><span>claude &middot; ~/ideas/menu-bar-todo</span></div>
+        <div class="win-body">
+          <div class="cc">
+            <div class="log" id="log"></div>
+            <div class="input" id="input"></div>
+            <div class="hint" id="hint">? for shortcuts</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What each command made, opened as a file. The tabs of one file, the real menu bar to-do run, the Mac cropped to the menu bar corner. -->
+      <div class="win move" id="w-out" aria-hidden="true">
+        <div class="win-bar"><i></i><i></i><i></i><span>Menu Bar To-Do</span></div>
+        <div class="url"><span id="out-url">proto/menu-bar-todo/</span></div>
+        <div class="win-body">
+          <div class="view empty on" data-k="empty"><span>proto/menu-bar-todo/ is empty</span></div>
+          <div class="view" data-k="brief"><iframe src="/assets/img/prototyping-skills/todo-brief.html" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="layout"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#layout" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="skeleton"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#skeleton" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="visual"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#visual" tabindex="-1" loading="eager" title=""></iframe></div>
+          <div class="view" data-k="prototype"><iframe src="/assets/img/prototyping-skills/menu-bar-todo.html?bare#prototype" tabindex="-1" loading="eager" title=""></iframe></div>
+        </div>
+      </div>
+    </div>
+    <div class="steps" id="steps" role="group" aria-label="Jump to a command">
+      <button class="step" data-s="0">install</button>
+      <button class="step" data-s="1">/define</button>
+      <button class="step" data-s="2">/layouting</button>
+      <button class="step" data-s="3">/visual-language</button>
+      <button class="step" data-s="4">/high-fidelity</button>
+      <button class="step pause" id="pause" aria-pressed="false">Pause</button>
+    </div>
+    <p class="demo-cap">One small project, a to-do list in the Mac menu bar, from one sentence to a working prototype. Click a command to jump.</p>
+  </section>
+
+  <div class="cs-body">
+
+    <div class="cs-section">
+      <p class="cs-label">The commands</p>
+      <ul class="cmds">
+        <li><code>/define</code><span>Asks who it&rsquo;s for, on which devices, and what already exists. Writes the brief.</span></li>
+        <li><code>/layouting</code><span>Lays out the flow in grey boxes on every device, with 2 or 3 options to pick from.</span></li>
+        <li><code>/visual-language</code><span>Sets color, type, widgets and motion, and keeps the host platform&rsquo;s own system.</span></li>
+        <li><code>/high-fidelity</code><span>Builds the working prototype with that visual language, plus a view with the host app in grey and only the new part in color. One shared state, so a hand-off between devices really works.</span></li>
+        <li><code>/video</code><span>Films the prototype in about 30 seconds, problem first.</span></li>
+        <li><code>/project-page</code><span>Puts the film, the clickable prototype and the options that were tried on one page.</span></li>
+      </ul>
+      <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and every picture in one file, <code>index.html</code>, one tab per view. Each command reads what the last one left there, and ends by naming the next one to type.</p>
+    </div>
+
+    <!-- The example, hidden for now (Ladan, 2 Dec). Remove this comment wrapper to show it again.
+    <div class="cs-section">
+      <p class="cs-label">The example</p>
+      <p class="text">One sentence in: <strong>a to-do list in the Mac menu bar, so small tasks stay in sight.</strong> The pictures show the same corner of the Mac after each command.</p>
+      <div class="ex-scroll">
+        <ol class="ex">
+          <li><img src="/assets/img/prototyping-skills/example/1-define.jpg" width="830" height="720" loading="lazy" alt="The brief, BRIEF.md: problem, people, the Mac menu bar as host"><code>/define</code><span>The brief: Sam, a freelance designer whose sticky notes end up under the laptop. Mac only, Apple&rsquo;s menu bar rules.</span></li>
+          <li><img src="/assets/img/prototyping-skills/example/2-layouting.jpg" width="830" height="720" loading="lazy" alt="Grey layout: the list under the menu bar icon, the field on top, a new task added"><code>/layouting</code><span>Three options in grey, each clickable. Picked: B, the field on top, closest to the icon.</span></li>
+          <li><img src="/assets/img/prototyping-skills/example/4-visual-language.jpg" width="830" height="720" loading="lazy" alt="The list&rsquo;s widgets: the menu bar icon, rest, hover with delete, checked, editing, keyboard focus"><code>/visual-language</code><span>Apple&rsquo;s system kept. The product adds the count, the done style, a blue wash on a new task.</span></li>
+          <li><img src="/assets/img/prototyping-skills/example/3-skeleton.jpg" width="830" height="720" loading="lazy" alt="The real macOS menu bar in grey, the to-do list in color"><code>/high-fidelity</code><span>The Skeleton tab: a real macOS menu bar at true size, in grey. Only the to-do is in color.</span></li>
+          <li><img src="/assets/img/prototyping-skills/example/5-high-fidelity.jpg" width="830" height="720" loading="lazy" alt="The working prototype: one task checked off, the count says 3"><code>/high-fidelity</code><span>The Prototype tab, working: add, edit, delete, check off. A done task stays struck through until the list closes.</span></li>
+        </ol>
+      </div>
+    </div>
+    -->
+
+    <div class="cs-section">
+      <p class="cs-label">Try it</p>
+<div class="term"><span class="d"># once, in Terminal</span>
+git clone https://github.com/ladanjohari/skills.git
+mkdir -p ~/.claude/skills
+for s in define layouting visual-language high-fidelity \
+         video project-page; do
+  cp -R skills/skills/$s ~/.claude/skills/
+done</div>
+      <ol class="how">
+        <li>Make an empty folder for your idea and open Claude Code in it.</li>
+        <li>Type <code>/define</code> and one sentence about the idea.</li>
+        <li>Pick an answer in each round. <strong>Your own answer is always an option.</strong></li>
+      </ol>
+      <p class="text">Needs Claude Code and Python 3. <code>/video</code> also needs Node 18 and ffmpeg.</p>
+    </div>
+
+  </div>
+
+  <div class="back-work">
+    <a href="../index.html#work"><span class="arrow">&larr;</span><span>Works</span></a>
+  </div>
+
+  <footer class="pf-footer">
+    <span class="pf-footer-copy">&copy; 2026 Ladan Johari</span>
+    <ul class="pf-footer-links">
+      <li><a href="https://github.com/ladanjohari" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ladan-johari/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <script>
+  (() => {
+    const stage = document.getElementById('stage');
+    const log = document.getElementById('log');
+    const input = document.getElementById('input');
+    const cl = document.getElementById('cl');
+    const outUrl = document.getElementById('out-url');
+    const views = [...stage.querySelectorAll('.view')];
+    const steps = [...document.querySelectorAll('.step[data-s]')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let token = 0, current = 0, visible = false, paused = false, fastT = -1;
+    class Stop extends Error {}
+    const wait = (ms, t) => new Promise((res, rej) => setTimeout(() => t === token ? res() : rej(new Stop()), still || fastT === t ? 0 : ms));
+
+    const row = (html, cls) => {
+      const d = document.createElement('div');
+      d.className = 'row ' + (cls || '');
+      d.innerHTML = html;
+      log.appendChild(d);
+      while (log.children.length > 30) log.firstChild.remove();
+      return d;
+    };
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const setInput = (text, caret) => { input.innerHTML = '<span class="d">&gt; </span>' + esc(text) + (caret ? '<span class="caret"></span>' : ''); };
+
+    /* Type into the input box, then send it to the log like Claude Code does. */
+    async function prompt(text, t, speed = 26) {
+      if (!still && fastT !== t) for (let i = 1; i <= text.length; i++) { setInput(text.slice(0, i), true); await wait(speed, t); }
+      setInput(text, true);
+      await wait(350, t);
+      setInput('', true);
+      row('&gt; ' + esc(text), 'you');
+    }
+    /* The Claude Code spinner: a glyph that turns while the word stays. */
+    async function spin(word, ms, t) {
+      const d = row('', 'o');
+      const glyphs = ['·', '✢', '✳', '✶', '✻', '✽'];
+      const end = performance.now() + (still || fastT === t ? 0 : ms);
+      let i = 0;
+      do {
+        d.textContent = glyphs[i++ % glyphs.length] + ' ' + word + '… ';
+        d.insertAdjacentHTML('beforeend', '<span class="d">(esc to interrupt)</span>');
+        await wait(120, t);
+      } while (performance.now() < end);
+      d.remove();
+    }
+    const say = (html) => row('<span class="w">●</span> ' + html);
+    const tool = (name, arg, result) => {
+      row('<span class="g">●</span> <span class="w">' + name + '</span>(' + arg + ')');
+      row('⎿  ' + result, 'sub');
+    };
+
+    /* Left column: each command shows up as it is typed, and gets its check when its output lands.
+       After /high-fidelity, the three commands that take it further show up dimmed. */
+    const CMDS = [['/define', 'the brief'], ['/layouting', 'grey layout'], ['/visual-language', 'color, type, motion'], ['/high-fidelity', 'working prototype']];
+    const NEXT = ['/video', '/project-page'];
+    function cmdStart(i) {
+      let li = cl.children[i];
+      if (!li) {
+        li = document.createElement('li');
+        li.innerHTML = '<span class="box"></span><span class="nm"><code>' + CMDS[i][0] + '</code><small>' + CMDS[i][1] + '</small></span>';
+        cl.appendChild(li);
+      }
+      li.className = 'active';
+    }
+    const cmdDone = (i) => { cl.children[i].className = 'done'; };
+    function showNext() {
+      NEXT.forEach((c, i) => {
+        const li = document.createElement('li');
+        li.className = 'next' + (i === 0 ? ' first' : '');
+        li.innerHTML = '<span class="box"></span><span class="nm"><code>' + c + '</code></span>';
+        cl.appendChild(li);
+      });
+    }
+
+    /* Right column: what the command made. The Mac tabs are cropped to the top-right corner of the Mac,
+       the same share of the screen in each, so the icon and its list sit in the same place.
+       The brief and the visual language are documents: they fit the window's width. */
+    const frame = (k) => views.find(v => v.dataset.k === k);
+    const win = (k) => frame(k).querySelector('iframe').contentWindow;
+    function fit(view) {
+      const f = view.querySelector('iframe'), d = f && f.contentDocument;
+      if (!d || !d.body || !view.clientWidth) return;
+      const tab = d.body.dataset.tab, W = view.clientWidth, H = view.clientHeight;
+      const doc = d.getElementById('doc') || (tab === 'visual' && d.querySelector('#t-visual .vl'));
+      if (doc) {
+        const m = doc.getBoundingClientRect(), sc = W / (m.width + 32);
+        f.style.transform = 'translate(' + (-(m.left - 16) * sc) + 'px,' + (-(m.top - 16) * sc) + 'px) scale(' + sc + ')';
+        return;
+      }
+      const mac = d.getElementById(tab === 'layout' ? 'lmac' : 'mac');
+      if (!mac) return;
+      const m = mac.getBoundingClientRect();
+      const ex = tab !== 'layout' && d.getElementById('extra');
+      if (ex) {
+        // the real-size Mac (1710 pt wide): crop to the to-do's list, from just left of it to a little past its icon
+        const e = ex.getBoundingClientRect(), zm = m.width / 1710, x0 = e.right - 300 * zm, x1 = e.right + 150 * zm;
+        const sc = W / (x1 - x0);
+        f.style.transform = 'translate(' + (-x0 * sc) + 'px,' + (-m.top * sc) + 'px) scale(' + sc + ')';
+        return;
+      }
+      const sc = Math.max(W / (0.6 * m.width), H / m.height);
+      f.style.transform = 'translate(' + (-(m.right - W / sc) * sc) + 'px,' + (-m.top * sc) + 'px) scale(' + sc + ')';
+    }
+    const fitAll = () => views.forEach(fit);
+    views.forEach(v => { const f = v.querySelector('iframe'); if (f) f.addEventListener('load', () => fit(v)); });
+    new ResizeObserver(fitAll).observe(stage);
+    function show(k, url) {
+      views.forEach(v => v.classList.toggle('on', v.dataset.k === k));
+      outUrl.textContent = url;
+      fit(frame(k));
+    }
+    /* Drive the real prototype: its own go(step), and a click on the pill. */
+    const goIn = (k, i) => { try { win(k).go(i); } catch (e) {} };
+    const clickIn = (k, sel) => { try { win(k).document.querySelector(sel).click(); } catch (e) {} };
+    /* Type into the prototype's field like a person, then Return. Sets the value only, so focus never leaves this page. */
+    async function typeIn(text, t) {
+      let f; try { f = win('prototype').document.getElementById('new'); } catch (e) { return; }
+      for (let i = 1; i <= text.length; i++) { f.value = text.slice(0, i); await wait(50, t); }
+      await wait(300, t);
+      try { win('prototype').add(f.value); } catch (e) {}
+      f.value = '';
+    }
+    function resetAll() {
+      cl.innerHTML = '';
+      show('empty', 'proto/menu-bar-todo/');
+    }
+
+    const cc = stage.querySelector('.cc');
+    function reset() {
+      log.innerHTML = '';
+      cc.classList.remove('shell');
+      setInput('', true);
+      row('<div class="welcome"><span class="o">✻</span> <b>Welcome to Claude Code!</b>\n\n  <span class="d">/help for help, /status for your current setup</span>\n\n  <span class="d">cwd: ~/ideas/menu-bar-todo</span></div>');
+    }
+
+    /* A plain shell line, typed, before Claude Code starts. */
+    async function sh(text, t, speed = 22) {
+      const d = row('', 'w');
+      if (!still && fastT !== t) for (let i = 1; i <= text.length; i++) { d.innerHTML = '<span class="d">$ </span>' + esc(text.slice(0, i)) + '<span class="caret"></span>'; await wait(speed, t); }
+      d.innerHTML = '<span class="d">$ </span>' + esc(text);
+      await wait(250, t);
+    }
+
+    const scenes = [
+      async (t) => {
+        log.innerHTML = '';
+        resetAll();
+        stage.classList.remove('run');
+        cc.classList.add('shell');
+        await wait(500, t);
+        await sh('git clone https://github.com/ladanjohari/skills.git', t);
+        row("Cloning into 'skills'... done.", 'd');
+        await sh('cp -R skills/skills/* ~/.claude/skills/', t);
+        await sh('mkdir -p ~/ideas/menu-bar-todo && cd ~/ideas/menu-bar-todo', t, 16);
+        await sh('claude', t, 60);
+        await wait(400, t);
+        reset();
+        await wait(1000, t);
+        stage.classList.add('run');
+        await wait(1300, t);
+      },
+      async (t) => {
+        if (!log.querySelector('.welcome')) reset();
+        stage.classList.add('run');
+        await wait(500, t);
+        cmdStart(0);
+        await prompt('/define a to-do list in the Mac menu bar, so small tasks stay in sight', t, 24);
+        await spin('Researching', 1100, t);
+        say('I checked Reminders, Things and the HIG on menu bar extras. A few questions before the brief.');
+        const q = row('<div class="ask"><span class="chip">People</span>\n<b class="w">Who is it for?</b>\n<div class="opt on">❯ 1. Developers</div><div class="desc">Already keep tasks in the terminal</div><div class="opt">  2. People who write tasks on sticky notes</div><div class="desc">The note ends up under the laptop</div><div class="opt">  3. Type something.</div></div>');
+        await wait(900, t);
+        const o = q.querySelectorAll('.opt');
+        o[0].classList.remove('on'); o[0].textContent = '  1. Developers';
+        o[1].classList.add('on'); o[1].textContent = '❯ 2. People who write tasks on sticky notes';
+        await wait(800, t);
+        q.remove();
+        row('<span class="w">●</span> User answered Claude&rsquo;s questions:');
+        row('⎿  · Who is it for? → People who write tasks on sticky notes', 'sub');
+        await spin('Writing the brief', 900, t);
+        tool('Write', 'proto/menu-bar-todo/BRIEF.md', 'Problem, people, the Mac menu bar as host');
+        await wait(500, t);
+        show('brief', 'proto/menu-bar-todo/BRIEF.md');
+        cmdDone(0);
+        await wait(2800, t);
+      },
+      async (t) => {
+        await wait(400, t);
+        cmdStart(1);
+        await prompt('/layouting', t, 45);
+        await spin('Laying out the menu bar', 1100, t);
+        tool('Write', 'proto/menu-bar-todo/index.html', 'Layout tab: 3 options for the list. You picked B, field on top');
+        await wait(500, t);
+        goIn('layout', 0);
+        clickIn('layout', '[data-lalt="1"]');
+        show('layout', 'localhost:8000/proto/menu-bar-todo/index.html#layout');
+        cmdDone(1);
+        await wait(1400, t);
+        clickIn('layout', '[data-lfield]');
+        await wait(1900, t);
+        clickIn('layout', '[data-lrow="dentist"]');
+        await wait(2000, t);
+      },
+      async (t) => {
+        await wait(400, t);
+        cmdStart(2);
+        await prompt('/visual-language', t, 45);
+        await spin('Choosing color, type and motion', 1100, t);
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Visual language tab: the system blue, SF Pro, the checkbox, 4 motions');
+        await wait(500, t);
+        show('visual', 'localhost:8000/proto/menu-bar-todo/index.html#visual');
+        cmdDone(2);
+        await wait(900, t);
+        clickIn('visual', '[data-replay-all]');
+        await wait(3000, t);
+      },
+      async (t) => {
+        await wait(400, t);
+        cmdStart(3);
+        await prompt('/high-fidelity', t, 45);
+        await spin('Building the working prototype', 1300, t);
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Skeleton tab: the real menu bar in grey, the list in color');
+        await wait(400, t);
+        goIn('skeleton', 0);
+        show('skeleton', 'localhost:8000/proto/menu-bar-todo/index.html#skeleton');
+        await wait(2200, t);
+        tool('Edit', 'proto/menu-bar-todo/index.html', 'Prototype tab: add, check off, edit, delete, all working');
+        await wait(500, t);
+        goIn('prototype', 0);
+        show('prototype', 'localhost:8000/proto/menu-bar-todo/index.html#prototype');
+        cmdDone(3);
+        showNext();
+        /* The key moment: a task comes up, it goes in with one line, one gets done, the count stays in sight. */
+        await wait(1800, t);
+        await typeIn('Send the invoice to Jo', t);
+        await wait(1600, t);
+        clickIn('prototype', '#list .row:nth-child(3) .cb');
+        await wait(1800, t);
+        clickIn('prototype', '#mac');
+        await wait(1600, t);
+        clickIn('prototype', '#extra');
+        await wait(3500, t);
+      }
+    ];
+
+    const mark = (i) => steps.forEach(s => s.classList.toggle('on', +s.dataset.s === i));
+
+    async function play(from) {
+      const t = ++token;
+      let i = from;
+      fastT = -1;
+      resetAll();
+      reset();
+      try {
+        /* Jumping to a step: replay the steps before it instantly, so the columns show the run so far. */
+        stage.classList.add('fast');
+        stage.classList.toggle('run', i > 0);
+        if (i > 1) { fastT = t; for (let j = 1; j < i; j++) await scenes[j](t); fastT = -1; }
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        stage.classList.remove('fast');
+        while (true) {
+          current = i; mark(i);
+          await scenes[i](t);
+          if (still) return;
+          i = (i + 1) % scenes.length;
+        }
+      } catch (e) { if (!(e instanceof Stop)) throw e; if (t === token) stage.classList.remove('fast'); }
+    }
+    function stop() { token++; stage.querySelectorAll('video').forEach(v => v.pause()); }
+
+    steps.forEach(s => s.addEventListener('click', () => {
+      current = +s.dataset.s; mark(current);
+      if (still) { play(Math.max(current, 1)); return; }
+      setPaused(false);
+      if (visible) play(current);
+    }));
+
+    /* Auto-playing motion gets a pause (WCAG 2.2.2). */
+    const pauseBtn = document.getElementById('pause');
+    function setPaused(p) {
+      paused = p;
+      pauseBtn.textContent = p ? 'Play' : 'Pause';
+      pauseBtn.setAttribute('aria-pressed', String(p));
+    }
+    pauseBtn.addEventListener('click', () => {
+      if (paused) { setPaused(false); if (visible) play(current); }
+      else { setPaused(true); stop(); }
+    });
+
+    /* Reduced motion: no loop, the finished desktop with every window open. */
+    if (still) { pauseBtn.hidden = true; current = 4; mark(4); play(4); return; }
+    new IntersectionObserver(es => es.forEach(e => {
+      visible = e.isIntersecting;
+      if (visible && !paused) play(current); else stop();
+    }), { threshold: 0.35 }).observe(stage);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (visible && !paused) play(current); });
+  })();
+  </script>
+</body>
+</html>
