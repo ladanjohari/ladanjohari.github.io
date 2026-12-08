@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Link preview: Rapid UI Prototyping</title>
+<!-- Source of assets/img/prototyping-skills/og-skills.jpg (1200 x 630, rendered at 2x).
+     Real content from the 6 Dec 2026 run: the Pick moment in Claude Code, and the kept option (2, the popover) in Safari. -->
+<style>
+@font-face { font-family: Geist; src: url(/assets/fonts/geist-latin.woff2) format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { position: relative; background: #F7F6F3; color: #111; font-family: Geist, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 470px; padding-bottom: 6px; display: flex; flex-direction: column; justify-content: center; }
+.eyebrow { display: flex; align-items: center; gap: 12px; font: 600 15px/1 Geist; letter-spacing: .14em; text-transform: uppercase; color: #0066FF; }
+.eyebrow i { width: 10px; height: 10px; border-radius: 50%; background: #0066FF; }
+h1 { margin-top: 22px; font: 700 70px/.98 Geist; letter-spacing: -.035em; }
+.sub { margin-top: 22px; font: 400 25px/1.35 Geist; color: #6B6B6B; letter-spacing: -.01em; }
+.cmds { margin-top: 30px; display: flex; flex-wrap: nowrap; gap: 6px; }
+.cmds span { font: 500 13.5px/1 ui-monospace, 'SF Mono', Menlo, monospace; padding: 7px 9px; white-space: nowrap; border-radius: 8px; background: rgba(17,17,17,.06); color: #111; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #0066FF; }
+
+/* Mac windows, measured from macOS 26 (same as the page): 14 pt lights 23 pt apart, 16.5 pt corners, 26 with a toolbar. */
+.mw { position: absolute; overflow: hidden; background: #fff; border-radius: 16.5px;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.2), 0 22px 60px rgba(0,0,0,.20), 0 4px 12px rgba(0,0,0,.08); }
+.lights { position: absolute; display: flex; gap: 9px; z-index: 2; }
+.lights i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.1); }
+.lights i:nth-child(1) { background: #ec6765; } .lights i:nth-child(2) { background: #f2ca44; } .lights i:nth-child(3) { background: #65c466; }
+.inactive .lights i { background: #dcdcdc; }
+
+#term { left: 548px; top: 86px; width: 404px; height: 372px; }
+#term .lights { left: 9px; top: 8.75px; }
+.tb { height: 32px; border-bottom: 1px solid #e6e6e6; display: flex; align-items: center; padding-left: 82px; font: 700 13px -apple-system, sans-serif; color: #b3b3b3; white-space: nowrap; overflow: hidden; }
+.cc { padding: 9px 12px; font: 11.5px/15px 'SF Mono', ui-monospace, Menlo, monospace; color: #000; display: flex; flex-direction: column; gap: 14px; }
+.row { white-space: pre-wrap; }
+.d { color: #7f7f7f; } .g { color: #2c7a39; } .b { font-weight: 700; } .you { color: #666; }
+.on { color: #5769f7; }
+.chip { padding: 0 .6ch; background: #e6e6e6; border-radius: 2px; }
+.ask { border-top: 1px solid #c8c8c8; padding-top: 8px; }
+.input { border-top: 1px solid #a0a0a0; border-bottom: 1px solid #a0a0a0; padding: 3px 0; }
+.caret { display: inline-block; width: 7px; height: 13px; vertical-align: -2px; box-shadow: inset 0 0 0 1px #8f8f8f; }
+.hint { margin-top: -10px; color: #8a6d1f; }
+
+#saf { left: 740px; top: 206px; width: 420px; height: 362px; border-radius: 26px; }
+#saf .lights { left: 18.5px; top: 18.5px; }
+.sbar { position: absolute; left: 0; right: 0; top: 0; height: 52px; border-bottom: 1px solid rgba(0,0,0,.1); background: #fff; }
+.pill { position: absolute; top: 10px; height: 32px; border-radius: 16px; background: rgba(0,0,0,.045); display: flex; align-items: center; justify-content: center; font: 600 13px -apple-system, sans-serif; color: #3a3a3c; }
+.nav { left: 90px; width: 64px; gap: 14px; color: #6e6e73; }
+.nav svg { width: 16px; height: 16px; }
+.addr { left: 166px; right: 24px; }
+.body { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; overflow: hidden; }
+.body iframe { border: 0; width: 420px; height: 310px; display: block; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="eyebrow"><i></i>Claude Code skills</div>
+    <h1>Rapid UI Prototyping</h1>
+    <p class="sub">One sentence in. Three working prototypes to pick from.</p>
+    <div class="cmds"><span>/prototype</span><span>/test</span><span>/craft</span><span>/video</span><span>/project-page</span></div>
+  </div>
+
+  <div class="mw inactive" id="term">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="tb">menu-bar-todo &ndash; &#x2733; Claude Code &ndash; claude</div>
+    <div class="cc">
+      <div class="row you">&gt; /prototype a to-do list in the Mac menu bar, so small tasks stay in sight</div>
+      <div class="row"><span class="g">&#x25CF;</span> <span class="b">Write</span>(proto/menu-bar-todo/index.html)
+<span class="d">  &#x23BF;  3 options: Menu, Popover, In the Bar</span></div>
+      <div class="row ask"><span class="chip">Pick</span> Which one stays?
+<span class="d">  1. Menu</span>
+<span class="on">&#x276F; 2. Popover</span>
+<span class="d">  3. In the Bar</span>
+<span class="d">  4. Riff on one</span></div>
+      <div class="row you">&gt; 2, the popover is good</div>
+      <div class="row"><span class="g">&#x25CF;</span> <span class="b">Edit</span>(proto/TASTE.md)
+<span class="d">  &#x23BF;  &ldquo;the popover is good&rdquo;, in your words</span></div>
+      <div class="input">&#x276F; <span class="caret"></span></div>
+      <div class="row hint">&#x23F5;&#x23F5; auto mode on <span class="d">(shift+tab to cycle)</span></div>
+    </div>
+  </div>
+
+  <div class="mw" id="saf">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="pill nav"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><path d="m6 3 5 5-5 5"/></svg></div>
+      <div class="pill addr">localhost</div>
+    </div>
+    <div class="body"><iframe src="/assets/img/prototyping-skills/run/proto.html?corner&amp;v=2"></iframe></div>
+  </div>
+
+  <div class="bar"></div>
+  <script>
+    /* For a clean card: only the wallpaper, the menu bar and the to-do; the Pages document behind it is left out. */
+    const f = document.querySelector('.body iframe');
+    f.addEventListener('load', () => { const st = f.contentDocument.createElement('style'); st.textContent = '.win { display: none !important; }'; f.contentDocument.head.appendChild(st); });
+  </script>
+</body>
+</html>
