@@ -189,6 +189,12 @@
     .lab .spine { flex: 0 0 40px; min-width: 0; border: 0; border-radius: 10px; background: var(--c); color: var(--t); cursor: pointer; padding: 0; position: relative; overflow: hidden; transition: flex-basis .6s cubic-bezier(.32,.72,0,1), transform .25s cubic-bezier(.32,.72,0,1); text-align: left; }
     @media (hover: hover) and (pointer: fine) { .lab .spine:not(.cur):hover { transform: translateY(-6px); } }
     .lab .spine:active { transform: scale(.97); }
+    .lab .spine { box-shadow: inset 0 0 0 .5px rgba(0,0,0,.07); }
+    @media (prefers-color-scheme: dark) { .lab .spine { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.07); } }
+    .lab .spine .sd { position: absolute; left: 50%; top: 14px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; transition: opacity .1s ease; }
+    .lab .spine.cur .sd { opacity: 0; }
+    .lab .od { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+    .lab .sheet .bar .od { width: 9px; height: 9px; margin-right: 9px; }
     .lab .spine .name { position: absolute; left: 11px; bottom: 12px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: opacity .2s ease .22s; }
     .lab .spine .open { position: absolute; inset: 14px; width: 192px; opacity: 0; transition: opacity .12s ease; }
     .lab .spine .open b { position: absolute; left: 0; bottom: 0; font-size: 13px; font-weight: 500; opacity: .9; }
@@ -228,6 +234,10 @@
     .lab .k-hold .ck { position: absolute; left: 50%; top: 50%; width: 18px; height: 9px; margin: -7px 0 0 -9px; border-left: 2.5px solid var(--c); border-bottom: 2.5px solid var(--c); transform: rotate(-45deg) scale(0); transition: transform .15s ease; }
     .lab .k-hold.on .ck { transform: rotate(-45deg) scale(1); transition: transform .45s cubic-bezier(.34,1.4,.64,1) 1.65s; }
     .lab .k-hold { --wd: 1.9s; }
+    /* Starling: tabs in a mixed list slide into two groups */
+    .lab .k-sort { --wd: 1.3s; }
+    .lab .k-sort .p { border-radius: 3px; }
+    .lab .k-sort .p.i1, .lab .k-sort .p.i3, .lab .k-sort .p.i4 { background: var(--t); }
     .lab .ind { padding-top: 14px; }
     .lab .cbar { display: flex; justify-content: center; }
     .lab .cwin { --slot: 30px; --cw: 84px; --pw: 56px; --ph: 12px; --dd: 10px; position: relative; width: calc(var(--slot) * 2 + var(--cw)); height: 44px; overflow: hidden; }
@@ -271,6 +281,9 @@
     .lab .sheet .go svg { width: 12px; height: 12px; flex: none; }
     .lab .sheet .go { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; font-size: 14px; }
     .lab .sheet .go:hover { opacity: .88; }
+    .lab .sheet .also { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; color: var(--mid); font-size: 14px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) { .lab .sheet .also:hover { color: var(--ink); } }
+    .lab .sheet .also:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .lab .sheet .x:focus-visible, .lab .sheet .go:focus-visible, .lab .seg2 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* the pitch frame: concentric with the sheet (20 = 12 + 8) */
@@ -397,6 +410,20 @@
     .lab .k-link.on .band { opacity: .3; transition: opacity .5s ease .5s; }
     .lab .k-link .thread { fill: none; stroke: var(--a); stroke-width: 1.5; stroke-dasharray: 100; stroke-dashoffset: 100; }
     .lab .k-link.on .thread { stroke-dashoffset: 0; transition: stroke-dashoffset .6s cubic-bezier(.45,0,.25,1) .8s; }
+
+    /* Starling: Today a strip of tabs too narrow to read; with Starling, named groups in a sidebar */
+    .lab .p-st .tabs { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 2px; padding: 5px 8px; border-bottom: 1px solid var(--rule); }
+    .lab .p-st .tabs i { flex: 1; min-width: 0; height: 12px; border-radius: 3px; background: var(--skl); box-shadow: inset 0 0 0 1px var(--rule); }
+    .lab .p-st .tabs i:nth-child(9) { background: var(--card); }
+    .lab .p-st .pg { position: absolute; left: 10%; right: 10%; top: 40px; display: grid; gap: 7px; }
+    .lab .p-st .st.b .pg { left: calc(34% + 16px); right: 8%; top: 14px; }
+    .lab .p-st .side { position: absolute; left: 0; top: 0; bottom: 0; width: 34%; padding: 8px; background: var(--skl); border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+    .lab .p-st .g { display: grid; gap: 4px; opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .2s ease; }
+    .lab .pitch[data-s="b"] .p-st .g { opacity: 1; transform: none; transition: opacity .5s ease var(--d), transform .6s cubic-bezier(.32,.72,0,1) var(--d); }
+    .lab .p-st .g b { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 9.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lab .p-st .g b i { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+    .lab .p-st .g .sk { height: 5px; margin-left: 10px; }
+    .lab .p-st .org { margin-top: auto; padding: 3px 0; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); text-align: center; font-size: 9.5px; font-weight: 500; }
 
     .lab .p-pf .vid { position: absolute; left: 8%; right: 8%; top: 10px; height: 52%; border-radius: 6px; background: #111111; }
     .lab .p-pf .st.b .vid { right: 40%; }
@@ -593,36 +620,28 @@
 
 
       <li class="work-item reveal">
-        <a class="work-row" draggable="false" href="/projects/starling.html">
-          <div class="work-thumb"><svg class="thumb-light" viewBox="0 0 196 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <rect width="196" height="122" fill="#ECEBE7"/>
-        <rect x="14" y="8" width="168" height="106" rx="7" fill="#FFFFFF" stroke="#DCDBD6" stroke-width=".6"/>
-        <circle cx="24" cy="20" r="2.2" fill="#28A745"/><rect x="30" y="18" width="40" height="4" rx="2" fill="#9A9AA0"/>
-        <rect x="24" y="27" width="112" height="5" rx="2.5" fill="#E2E2E6"/><rect x="24" y="36" width="94" height="5" rx="2.5" fill="#E2E2E6"/>
-        <circle cx="24" cy="50" r="2.2" fill="#F08A00"/><rect x="30" y="48" width="52" height="4" rx="2" fill="#9A9AA0"/>
-        <rect x="24" y="57" width="120" height="5" rx="2.5" fill="#E2E2E6"/><rect x="24" y="66" width="100" height="5" rx="2.5" fill="#E2E2E6"/>
-        <circle cx="24" cy="80" r="2.2" fill="#0071E3"/><rect x="30" y="78" width="36" height="4" rx="2" fill="#9A9AA0"/>
-        <rect x="24" y="87" width="108" height="5" rx="2.5" fill="#E2E2E6"/>
-        <rect x="56" y="98" width="84" height="11" rx="5.5" fill="#EFEFF2"/>
-        <path d="M78 101.2 L79 103.5 L81.3 104.5 L79 105.5 L78 107.8 L77 105.5 L74.7 104.5 L77 103.5 Z" fill="#1C1C1E"/>
-        <text x="85" y="106.6" fill="#1C1C1E" font-family="Geist,sans-serif" font-size="6.2" font-weight="600">Organize</text>
-      </svg><svg class="thumb-dark" viewBox="0 0 196 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <!-- a browser sidebar: tabs gathered into three named groups, the Organize pill below -->
+        <a class="work-row" draggable="false" href="/projects/smart-find.html">
+          <div class="work-thumb"><svg viewBox="0 0 196 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <!-- four things the Mac named by rule, each now named for what it is -->
         <rect width="196" height="122" fill="#101114"/>
-        <rect x="14" y="8" width="168" height="106" rx="7" fill="#17181c" stroke="#26272d" stroke-width=".6"/>
-        <circle cx="24" cy="20" r="2.2" fill="#34C759"/><rect x="30" y="18" width="40" height="4" rx="2" fill="#5c5e66"/>
-        <rect x="24" y="27" width="112" height="5" rx="2.5" fill="#3a3c44"/><rect x="24" y="36" width="94" height="5" rx="2.5" fill="#3a3c44"/>
-        <circle cx="24" cy="50" r="2.2" fill="#FF9500"/><rect x="30" y="48" width="52" height="4" rx="2" fill="#5c5e66"/>
-        <rect x="24" y="57" width="120" height="5" rx="2.5" fill="#3a3c44"/><rect x="24" y="66" width="100" height="5" rx="2.5" fill="#3a3c44"/>
-        <circle cx="24" cy="80" r="2.2" fill="#0A84FF"/><rect x="30" y="78" width="36" height="4" rx="2" fill="#5c5e66"/>
-        <rect x="24" y="87" width="108" height="5" rx="2.5" fill="#3a3c44"/>
-        <rect x="56" y="98" width="84" height="11" rx="5.5" fill="#26272d"/>
-        <path d="M78 101.2 L79 103.5 L81.3 104.5 L79 105.5 L78 107.8 L77 105.5 L74.7 104.5 L77 103.5 Z" fill="#e8e8e8"/>
-        <text x="85" y="106.6" fill="#e8e8e8" font-family="Geist,sans-serif" font-size="6.2" font-weight="600">Organize</text>
-      </svg><video class="thumb-video" src="/assets/previews/starling-frame.mp4" data-src-light="/assets/previews/starling-frame.mp4" data-src-dark="/assets/previews/starling-frame.mp4" loop muted playsinline preload="metadata"></video></div>
+        <rect x="7" y="6" width="182" height="110" rx="5" fill="#17181c" stroke="#26272d" stroke-width=".5"/>
+        <circle cx="12" cy="11" r="1.5" fill="#34363d"/><circle cx="17" cy="11" r="1.5" fill="#34363d"/><circle cx="22" cy="11" r="1.5" fill="#34363d"/>
+        <rect x="7" y="16.5" width="182" height=".5" fill="#222329"/>
+        <rect x="7" y="41" width="182" height=".5" fill="#222329"/><rect x="7" y="65.5" width="182" height=".5" fill="#222329"/><rect x="7" y="90" width="182" height=".5" fill="#222329"/>
+        <rect x="15" y="24" width="13" height="9.5" rx="2" fill="#26272d"/><rect x="17" y="26.5" width="3.5" height="2" rx=".7" fill="#3a3c44"/><rect x="21.3" y="26.5" width="3.5" height="2" rx=".7" fill="#3a3c44"/><rect x="17" y="29.5" width="9" height="1.5" rx=".7" fill="#3a3c44"/>
+        <rect x="15" y="48.5" width="13" height="9.5" rx="2" fill="#26272d"/><rect x="17.5" y="50.5" width="8" height="5.5" rx=".7" fill="#3a3c44"/>
+        <rect x="15" y="73" width="13" height="9.5" rx="2" fill="#26272d"/><rect x="17" y="75" width="9" height="5.5" rx="1" fill="#3a3c44"/><path d="M18.5 79.3 L20.5 77.8 L22 78.5 L24.5 76.8" stroke="#55575f" stroke-width=".6" fill="none"/>
+        <rect x="15" y="97.5" width="13" height="9.5" rx="2" fill="#26272d"/><path d="M20.5 100 L20.5 104.5 L24 102.25 Z" fill="#55575f"/>
+        <g font-family="Geist,sans-serif" font-size="7" font-weight="600" fill="#ececf0">
+          <text x="35" y="31.3">Lisbon travel</text><text x="35" y="55.8">Dentist invoice</text><text x="35" y="80.3">Chart of hours slept</text><text x="35" y="104.8">Landing on Mars</text>
+        </g>
+        <g font-family="Geist,sans-serif" font-size="5" fill="#55575f" text-anchor="end">
+          <text x="181" y="30.8">5 tabs</text><text x="181" y="55.3">Screenshot</text><text x="181" y="79.8">Window</text><text x="181" y="104.3">Video moment</text>
+        </g>
+      </svg><video class="thumb-video" src="/assets/previews/smart-find-frame.mp4" data-src-light="/assets/previews/smart-find-frame.mp4" data-src-dark="/assets/previews/smart-find-frame.mp4" loop muted playsinline preload="metadata"></video></div>
           <div class="work-info">
-            <h3 class="work-title">Starling</h3>
-            <div class="work-desc">A browser that sorts your open tabs into named groups with one press.</div>
+            <h3 class="work-title">Smart Find</h3>
+            <div class="work-desc">Your Mac reads what things are, so it can name, sort and find them for you.</div>
           </div>
           <div class="work-meta">
             <span class="work-status">View project <span class="work-arrow">&rarr;</span></span>
@@ -672,46 +691,29 @@
           </div>
         </a>
       </li>
-
       <li class="work-item reveal">
-        <a class="work-row" draggable="false"href="/projects/promptedfind.html">
-          <div class="work-thumb"><svg class="thumb-light" viewBox="0 0 196 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <rect width="196" height="122" fill="#EEF2FA"/>
-        <rect x="14" y="8" width="168" height="38" rx="6" fill="#FFFFFF" stroke="#D6DEEE" stroke-width=".6"/>
-        <path d="M93 21 L93 33 L104 27 Z" fill="#9FB0D4"/>
-        <text x="16" y="58" fill="#7686A8" font-family="Geist,sans-serif" font-size="5">0:00</text>
-        <text x="98" y="58" fill="#7686A8" font-family="Geist,sans-serif" font-size="5" text-anchor="middle">37:00</text>
-        <text x="180" y="58" fill="#7686A8" font-family="Geist,sans-serif" font-size="5" text-anchor="end">1:14:31</text>
-        <rect x="16" y="63" width="164" height="4.6" rx="2.3" fill="#D9E1F0"/>
-        <rect x="16" y="63" width="22" height="4.6" rx="2.3" fill="#8EA8E0"/><rect x="52" y="63" width="26" height="4.6" rx="2.3" fill="#8EA8E0"/><rect x="104" y="63" width="24" height="4.6" rx="2.3" fill="#8EA8E0"/><rect x="148" y="63" width="32" height="4.6" rx="2.3" fill="#8EA8E0"/>
-        <circle cx="119" cy="65.3" r="5.4" fill="#e0524d"/>
-        <rect x="16" y="84" width="36" height="16" rx="4.5" fill="#2e4d94"/><text x="34" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Why h&#8230;</text>
-        <rect x="56" y="84" width="40" height="16" rx="4.5" fill="#2e4d94"/><text x="76" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Mars at&#8230;</text>
-        <rect x="100" y="84" width="38" height="16" rx="4.5" fill="#d0433e"/><text x="119" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Deploy&#8230;</text>
-        <rect x="142" y="84" width="38" height="16" rx="4.5" fill="#2e4d94"/><text x="161" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Precision</text>
-      </svg><svg class="thumb-dark" viewBox="0 0 196 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <rect width="196" height="122" fill="#0d1424"/>
-        <!-- video player -->
-        <rect x="14" y="8" width="168" height="38" rx="6" fill="#101a32" stroke="#1e2d52" stroke-width=".6"/>
-        <path d="M93 21 L93 33 L104 27 Z" fill="#334a80"/>
-        <!-- ruler -->
-        <text x="16" y="58" fill="#44598a" font-family="Geist,sans-serif" font-size="5">0:00</text>
-        <text x="98" y="58" fill="#44598a" font-family="Geist,sans-serif" font-size="5" text-anchor="middle">37:00</text>
-        <text x="180" y="58" fill="#44598a" font-family="Geist,sans-serif" font-size="5" text-anchor="end">1:14:31</text>
-        <!-- track with segments (image 1) -->
-        <rect x="16" y="63" width="164" height="4.6" rx="2.3" fill="#1b2a4a"/>
-        <rect x="16" y="63" width="22" height="4.6" rx="2.3" fill="#2e4d94"/><rect x="52" y="63" width="26" height="4.6" rx="2.3" fill="#2e4d94"/><rect x="104" y="63" width="24" height="4.6" rx="2.3" fill="#2e4d94"/><rect x="148" y="63" width="32" height="4.6" rx="2.3" fill="#2e4d94"/>
-        <!-- red round playhead on the track -->
-        <circle cx="119" cy="65.3" r="5.4" fill="#e0524d"/>
-        <!-- moment pills, white labels (image 1) -->
-        <rect x="16" y="84" width="36" height="16" rx="4.5" fill="#2e4d94"/><text x="34" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Why h&#8230;</text>
-        <rect x="56" y="84" width="40" height="16" rx="4.5" fill="#2e4d94"/><text x="76" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Mars at&#8230;</text>
-        <rect x="100" y="84" width="38" height="16" rx="4.5" fill="#e0524d"/><text x="119" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Deploy&#8230;</text>
-        <rect x="142" y="84" width="38" height="16" rx="4.5" fill="#2e4d94"/><text x="161" y="94.6" fill="#fff" font-family="Geist,sans-serif" font-size="6.4" font-weight="600" text-anchor="middle">Precision</text>
-      </svg><video class="thumb-video" src="/assets/previews/promptedfind-frame.mp4" data-src-light="/assets/previews/promptedfind-frame.mp4" data-src-dark="/assets/previews/promptedfind-frame-dark.mp4" loop muted playsinline preload="metadata"></video></div>
+        <a class="work-row" draggable="false" href="/projects/prototyping-skills.html">
+          <div class="work-thumb"><svg viewBox="0 0 196 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <!-- a Claude Code session: the five-command set (live page), three run so far, /craft running; no hover clip until one is recorded from the current demo -->
+        <rect width="196" height="122" fill="#141414"/>
+        <rect width="196" height="12" fill="#1f1f1f"/><circle cx="8" cy="6" r="2.2" fill="#ff5f57"/><circle cx="15" cy="6" r="2.2" fill="#febc2e"/><circle cx="22" cy="6" r="2.2" fill="#28c840"/>
+        <rect x="10" y="19" width="96" height="20" rx="3" fill="none" stroke="#D97757" stroke-width=".7"/>
+        <text x="15" y="27.5" fill="#D97757" font-family="ui-monospace,Menlo,monospace" font-size="5.4">&#10043;</text><text x="21" y="27.5" fill="#fff" font-family="ui-monospace,Menlo,monospace" font-size="5.2" font-weight="600">Welcome to Claude Code!</text>
+        <text x="15" y="35" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="4.4">cwd: ~/ideas/menu-bar-todo</text>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="5">
+          <text x="10" y="50" fill="#9b9b9b">&gt; /prototype a to-do list in the menu bar</text>
+          <text x="10" y="58" fill="#7fd17f">&#9679;</text><text x="16" y="58" fill="#e6e6e6">Three working options to pick from</text>
+          <text x="10" y="66" fill="#9b9b9b">&gt; /test</text>
+          <text x="10" y="74" fill="#7fd17f">&#9679;</text><text x="16" y="74" fill="#e6e6e6">Tested hard, and fixed</text>
+          <text x="10" y="82" fill="#9b9b9b">&gt; /craft</text>
+          <text x="10" y="90" fill="#D97757">&#10043; Making the key moment felt&#8230;</text>
+        </g>
+        <rect x="10" y="99" width="176" height="13" rx="2.5" fill="none" stroke="#4a4a4a" stroke-width=".6"/>
+        <text x="14" y="107.6" fill="#777" font-family="ui-monospace,Menlo,monospace" font-size="5">&gt;</text><rect x="20" y="102.6" width="2.6" height="6" fill="#d9d9d9"/>
+      </svg></div>
           <div class="work-info">
-            <h3 class="work-title">Prompted Find</h3>
-            <div class="work-desc">Find the moment you need in a long video by meaning, not keywords.</div>
+            <h3 class="work-title">Rapid UI Prototyping</h3>
+            <div class="work-desc">Five Claude Code commands that take one sentence to working prototypes, a 30-second film and a page to share it.</div>
           </div>
           <div class="work-meta">
             <span class="work-status">View project <span class="work-arrow">&rarr;</span></span>
@@ -719,6 +721,7 @@
         </a>
       </li>
 
+      <!-- Light Cube row: parked 9 Dec 2026 (off the homepage for now; the page stays live at /light-cube/). To bring it back, uncomment.
       <li class="work-item reveal">
         <a class="work-row" draggable="false" href="/light-cube/">
           <div class="work-thumb"><img class="thumb-still thumb-light" src="/assets/previews/light-cube-day-still.webp" alt="" width="480" height="300" decoding="async" draggable="false"><img class="thumb-still thumb-dark" src="/assets/previews/light-cube-night-still.webp" alt="" width="480" height="300" decoding="async" draggable="false"><div class="thumb-scrub" data-sprite="/assets/previews/light-cube-night-scrub.webp" data-sprite-light="/assets/previews/light-cube-day-scrub.webp" data-frames="24" aria-hidden="true"></div></div>
@@ -731,6 +734,7 @@
           </div>
         </a>
       </li>
+      -->
 
     </ul>
   </section>
@@ -1033,8 +1037,10 @@
   var host = document.querySelector("[data-lab-row]"); if (!host) return;
   // [name, word on the card, is a package, scene, card colour, accent on the card]
   var PIECES = [
+    ["Starling", "Sorted.", false, "sort", "#FFCC00", "#FFFFFF"],
+    ["Prompted Find", "Found.", false, "find", "#5856D6", "#FF453A"],
     ["Xcode Symbol Browser", "Mapped.", false, "cols", "#147EFB", "#FFFFFF"],
-    ["Trails", "Linked.", false, "link", "#FFCC00", "#FF3B30"],
+    ["Trails", "Linked.", false, "link", "#43885F", "#FFFFFF"],
     ["Substrate", "Planned.", false, "plan", "#16305C", "#4D94FF"],
     ["Tags", "Tagged.", false, "tag", "#34C759", "#FFFFFF"],
     ["agent-approvals", "Hold.", true, "hold", "#FF453A", "#FFFFFF"]
@@ -1051,7 +1057,10 @@
       title: "The interface for the moment an AI agent needs a person.",
       text: "When every request looks the same, people stop reading: Anthropic found users approve about 93% of permission prompts. agent-approvals is a set of React components that clear routine requests in one click, and make anything that can\u2019t be undone, like a refund, wait for a 1.2 second hold.",
       src: ["Anthropic, How we contain Claude across products, May 2026", "https://www.anthropic.com/engineering/how-we-contain-claude"] },
-    "Prompted Find": { url: "/projects/promptedfind.html", kind: "more",
+    "Starling": { url: "/projects/starling.html", kind: "more", also: ["Part of Smart Find", "/projects/smart-find.html"],
+      title: "One press, and your tabs sort themselves into named groups.",
+      text: "Too many tabs is common enough to have a name: tab hoarding. Finding one means reading tiny titles one by one, and sorting them by hand takes longer than it is worth. Starling is a browser with one Organize button. It reads every tab, puts related pages together by topic, and names each group in about a second. Groups you named stay yours." },
+    "Prompted Find": { url: "/projects/promptedfind.html", kind: "more", also: ["Part of Smart Find", "/projects/smart-find.html"],
       title: "Ask a question about a video. Land on the moment that answers it.",
       text: "A document has headings and a table of contents. A video only has time, so finding one part of a 74 minute talk means dragging the scrubber and guessing. Prompted Find breaks a long video into labeled parts by meaning. Ask a question, and the parts that answer it light up on the timeline. One click jumps there." },
     "Xcode Symbol Browser": { url: "https://youtu.be/b9VX6qipe84", kind: "demo",
@@ -1065,7 +1074,11 @@
   function lum(hex) { var v = [1, 3, 5].map(function (i) { var c = parseInt(hex.substr(i, 2), 16) / 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
   function inkBar(hex) { return 1.05 / (lum(hex) + .05) >= 4.5 ? "#FFFFFF" : "#111111"; }
   function ink(hex) { return 1.05 / (lum(hex) + .05) >= 3 ? "#FFFFFF" : "#111111"; }
-  function colours() { return PIECES.map(function (pc) { return { c: pc[4], t: ink(pc[4]), a: pc[5] }; }); }
+  // paper spines, two tones so neighbours read apart; the piece's own colour goes to its dot (d) and its drawing (a)
+  function paper(i) { return dark.matches ? (i % 2 ? "#2B2A28" : "#262523") : (i % 2 ? "#E7E4DE" : "#EEECE7"); }
+  // a dot too dark to see on the dark shelf takes the piece's lighter accent
+  function dotc(pc) { return dark.matches && 1.05 / (lum(pc[4]) + .05) > 12 && pc[5] !== "#FFFFFF" ? pc[5] : pc[4]; }
+  function colours() { return PIECES.map(function (pc, i) { var c = paper(i); return { c: c, t: ink(c), a: pc[5] === "#FFFFFF" ? pc[4] : pc[5], d: pc[4] }; }); }
 
   // each piece acts out what it does on its open card, then its word lands in the centre
   var ACTS = {
@@ -1082,6 +1095,10 @@
     // a button that fills while it is held, then confirms
     hold: { n: 1, fill: true,
       a: [[12, 56, 76, 20]], b: [[12, 56, 76, 20]] },
+    // tabs in a mixed list slide into two groups
+    sort: { n: 6, d: [0, .06, .12, .18, .24, .3],
+      a: [[12, 34, 64, 5], [12, 43, 52, 5], [12, 52, 72, 5], [12, 61, 58, 5], [12, 70, 66, 5], [12, 79, 48, 5]],
+      b: [[12, 32, 64, 5], [12, 64, 52, 5], [12, 40, 72, 5], [12, 72, 58, 5], [12, 80, 66, 5], [12, 48, 48, 5]] },
     // after the Prompted Find clip: moments on a timeline; one is picked, the playhead jumps to it and progress follows
     find: { n: 12, cls: ["", "hl", "", "", "card", "card hl", "card", "card", "head", "knob", "track", "fill"],
       d: [0, .03, .06, .09, .05, .08, .11, .14, .45, .45, .45, .45],
@@ -1141,6 +1158,8 @@
   function bub(w, me, x) { return '<div class="bub' + (me ? ' me' : '') + '"' + (x || '') + '><span class="sk" style="--w:' + w + 'px"></span></div>'; }
   var THREAD = [70, 0, 50, 1, 84, 1, 46, 0, 62, 1, 40, 0, 76, 0, 52, 1, 66, 1, 44, 0, 72, 1, 58, 0].reduce(function (h, v, i, a) { return i % 2 ? h : h + bub(v, a[i + 1]); }, '');
   // Xcode Symbol Browser, Today: a file tree, and lines of code beside it
+  // a web page, drawn: a heading and a few lines
+  var PAGE = '<div class="pg"><span class="sk" style="width:46%;height:9px"></span><span class="sk" style="width:90%"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:86%"></span><span class="sk" style="width:58%"></span></div>';
   var FILES = [["Sources", 0, 1], ["App", 1, 1], ["AppDelegate.swift", 2], ["Models", 1, 1], ["Branch.swift", 2], ["Commit.swift", 2], ["GitRepository.swift", 2], ["Remote.swift", 2], ["Views", 1, 1], ["CommitList.swift", 2], ["DiffView.swift", 2], ["Sidebar.swift", 2], ["Utilities", 1, 1], ["Extensions.swift", 2], ["Shell.swift", 2]].reduce(function (h, f) { return h + '<div class="f' + (f[2] ? ' dir' : '') + '" style="--in:' + f[1] + '"><i></i>' + f[0] + '</div>'; }, '');
   var CODE = [40, 72, 64, 30, 0, 56, 80, 68, 44, 0, 62, 76, 38].reduce(function (h, w) { return h + (w ? '<span class="sk" style="width:' + w + '%"></span>' : '<span></span>'); }, '');
   // Xcode Symbol Browser, after: a run of symbols of one kind, each with its letter badge; one may be picked
@@ -1159,6 +1178,9 @@
     "agent-approvals": { cls: "p-aa", b: "agent-approvals",
       a: '<div class="list"><div class="act"><i></i><span>Search the web for the refund policy</span><b class="allow">Allow</b></div><div class="act"><i></i><span>Read order 4473</span><b class="allow">Allow</b></div><div class="act"><i></i><span>Draft the reply</span><b class="allow">Allow</b></div><div class="act"><i></i><span>Refund $240 to the customer</span><b class="allow">Allow</b></div></div>',
       bb: '<div class="list"><div class="act grp"><i></i><span>3 routine requests</span><b class="allow">Allow all</b></div><div class="act risk"><i></i><span>Refund $240 to the customer</span><b class="hold">Hold to approve<s><span>Hold to approve</span></s></b></div><div class="why">Can’t be undone, so it takes a 1.2 second hold</div></div>' },
+    "Starling": { cls: "p-st", b: "Starling",
+      a: '<div class="tabs">' + new Array(21).join('<i></i>') + '</div>' + PAGE,
+      bb: '<div class="side"><div class="g" style="--d:.2s"><b><i style="background:var(--ok)"></i>Lisbon travel</b><span class="sk" style="width:78%"></span><span class="sk" style="width:62%"></span><span class="sk" style="width:70%"></span></div><div class="g" style="--d:.45s"><b><i style="background:var(--warn)"></i>Sourdough baking</b><span class="sk" style="width:74%"></span><span class="sk" style="width:58%"></span></div><div class="g" style="--d:.7s"><b><i style="background:var(--imsg)"></i>Typography</b><span class="sk" style="width:66%"></span><span class="sk" style="width:80%"></span></div><span class="org">Organize</span></div>' + PAGE },
     "Prompted Find": { cls: "p-pf", b: "Prompted Find",
       a: '<div class="vid"><i></i></div><div class="bar"><b class="ph"></b></div><div class="tm"><span>0:00</span><span>1:14:31</span></div>',
       bb: '<div class="vid"><i></i></div><div class="ask"><span>Where do they talk about landing?</span><em>Landing &middot; 29:48</em></div><div class="segs"><i style="--d:.3s"></i><i style="--d:.4s"></i><i class="hit" style="--d:.5s"></i><i style="--d:.6s"></i><b class="ph"></b></div><div class="lbls"><span>Mission</span><span>Heat shields</span><span class="hit">Landing</span><span>Q&amp;A</span></div>' },
@@ -1192,11 +1214,11 @@
   function key(name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
   function openPop(pc, from, push) {
     var d = INFO[pc[0]], body = document.getElementById("labPopB");
-    sheet.style.setProperty("--c", pc[4]); sheet.style.setProperty("--t", inkBar(pc[4]));
-    var pt = document.getElementById("labPopT"); pt.className = pc[2] ? "pkg" : ""; pt.innerHTML = esc(pc[0]) + (pc[2] ? ' <span class="npmtag">npm</span>' : '');
+    sheet.style.setProperty("--c", paper(0)); sheet.style.setProperty("--t", inkBar(paper(0)));
+    var pt = document.getElementById("labPopT"); pt.className = pc[2] ? "pkg" : ""; pt.innerHTML = '<i class="od" style="background:' + dotc(pc) + '"></i>' + esc(pc[0]) + (pc[2] ? ' <span class="npmtag">npm</span>' : '');
     body.innerHTML = ""; body.appendChild(pitch(pc[0]));
     var g = GO[d.kind], ext = d.url.charAt(0) !== "/";
-    body.insertAdjacentHTML("beforeend", '<div class="about"><h3>' + esc(d.title) + '</h3><p>' + esc(d.text).replace(/agent-approvals/g, '<span class="nw">agent-approvals</span>') + '</p>' + (d.src ? '<p class="src">Source: <a href="' + d.src[1] + '" target="_blank" rel="noopener">' + esc(d.src[0]) + '</a></p>' : '') + '</div><div class="foot"><a class="go" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (d.kind === "demo" ? g[1] + g[0] : g[0] + g[1]) + '</a>' + (d.npm ? '<button type="button" class="npm" aria-label="Copy ' + d.npm + '">' + d.npm + '<span>Copy</span></button>' : '') + '</div>');
+    body.insertAdjacentHTML("beforeend", '<div class="about"><h3>' + esc(d.title) + '</h3><p>' + esc(d.text).replace(/agent-approvals/g, '<span class="nw">agent-approvals</span>') + '</p>' + (d.src ? '<p class="src">Source: <a href="' + d.src[1] + '" target="_blank" rel="noopener">' + esc(d.src[0]) + '</a></p>' : '') + '</div><div class="foot"><a class="go" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (d.kind === "demo" ? g[1] + g[0] : g[0] + g[1]) + '</a>' + (d.npm ? '<button type="button" class="npm" aria-label="Copy ' + d.npm + '">' + d.npm + '<span>Copy</span></button>' : '') + (d.also ? '<a class="also" href="' + d.also[1] + '">' + esc(d.also[0]) + '</a>' : '') + '</div>');
     var cp = body.querySelector(".npm");
     if (cp) cp.addEventListener("click", function () { var t = cp.querySelector("span"); (navigator.clipboard ? navigator.clipboard.writeText(d.npm) : Promise.reject()).then(function () { t.textContent = "Copied"; setTimeout(function () { t.textContent = "Copy"; }, 1600); }, function () {}); });
     body.scrollTop = 0; if (from) last = from;
@@ -1227,7 +1249,7 @@
 
   // the pill takes the card colour, or its accent when the card colour would vanish on a dark page
   var dark = window.matchMedia("(prefers-color-scheme: dark)");
-  function pill(k) { return dark.matches && 1.05 / (lum(k.c) + .05) > 12 ? k.a : k.c; }
+  function pill(k) { return dark.matches && 1.05 / (lum(k.d) + .05) > 12 ? k.a : k.d; }
   // one shelf of spines; the open spine is current
   var SW = 40, GAP = 5, OPEN = 220, PAD = 0;
   function makeRow(host, opts) {
@@ -1237,8 +1259,8 @@
     var items = PIECES.map(function (pc, i) {
       var b = document.createElement("button"); b.type = "button"; b.className = "spine"; b.setAttribute("aria-label", pc[0]);
       if (K[i]) { b.style.setProperty("--c", K[i].c); b.style.setProperty("--t", K[i].t); b.style.setProperty("--a", K[i].a); }
-      var pk = pc[2] ? ' class="pkg"' : ''; b.innerHTML = '<span class="name' + (pc[2] ? ' pkg' : '') + '">' + pc[0] + '</span>';
-      var o = document.createElement("div"); o.className = "open"; var s = scene(pc); o.appendChild(s.el); o.insertAdjacentHTML("beforeend", "<b" + pk + ">" + pc[0] + "</b>"); b.appendChild(o); b._s = s;
+      var pk = pc[2] ? ' class="pkg"' : ''; b.innerHTML = '<span class="name' + (pc[2] ? ' pkg' : '') + '">' + pc[0] + '</span><i class="sd" style="background:' + dotc(pc) + '"></i>';
+      var o = document.createElement("div"); o.className = "open"; var s = scene(pc); o.appendChild(s.el); o.insertAdjacentHTML("beforeend", "<b" + pk + "><i class=\"od\" style=\"background:" + dotc(pc) + "\"></i>" + pc[0] + "</b>"); b.appendChild(o); b._s = s;
       shelf.appendChild(b);
       if (!touch) { b.addEventListener("mouseenter", function () { clearTimeout(ht); ht = setTimeout(function () { set(i); }, 90); }); b.addEventListener("mouseleave", function () { clearTimeout(ht); }); }
       b.addEventListener("click", function () { if (row.cur !== i) { row.go(i); return; } openPop(pc, b, true); });
