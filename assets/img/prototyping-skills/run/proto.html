@@ -119,15 +119,14 @@ body:not(.full) .win { display: none } /* framed on the corner: the feature, not
 .row.checking .box svg { animation: draw 260ms calc(90ms + var(--t, 0ms)) ease-out backwards }
 .row.checking .t { color: var(--menu-dim) }
 .row.checking .tx { background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: strike 300ms calc(160ms + var(--t, 0ms)) ease-out backwards } /* the line covers the words, not the row */
-.row.leaving { animation: fold 260ms ease-in var(--tl, 0ms) forwards; overflow: hidden }
-@keyframes pop { 0% { transform: scale(.7) } 55% { transform: scale(1.18) } 100% { transform: scale(1) } }
+.row.leaving { animation: fold 260ms var(--ease) var(--tl, 0ms) forwards; overflow: hidden }
+@keyframes pop { 0% { transform: scale(.7) } 55% { transform: scale(1.06) } 100% { transform: scale(1) } }
 @keyframes draw { from { stroke-dashoffset: 14 } }
 @keyframes strike { from { background-size: 0 1px } }
 @keyframes fold { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0 } }
 .row { max-height: 80px }
 .n.bump { display: inline-block; animation: bump 300ms var(--ease) }
 @keyframes bump { 40% { transform: translateY(-2px) scale(1.15) } }
-@media (prefers-reduced-motion: reduce) { .row.checking .box, .row.checking .box svg, .row.checking .tx, .row.leaving, .pop.in, .n.bump { animation: none } }
 .row .t { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
 .row.done .t { color: var(--menu-dim); text-decoration: line-through }
 .row .x { flex: none; display: grid; place-items: center; opacity: 0; border: 0; background: none; color: var(--menu-dim); width: 18px; height: 18px; border-radius: 50%; cursor: pointer; transition: opacity var(--fast) ease-out }
@@ -147,17 +146,28 @@ body:not(.full) .win { display: none } /* framed on the corner: the feature, not
 .extra:active { background: rgba(127,127,127,.38) }
 .grp:hover { color: var(--menu-fg) }
 .toast button:hover { opacity: .8 } .toast button:active { opacity: .6 }
-/* Arrivals ease out, leavings ease in */
+/* Everything eases out, arriving and leaving */
 .row.arrive { animation: arrive 220ms var(--ease) }
 @keyframes arrive { from { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0 } }
 .row.returning { animation: arrive 240ms var(--ease) }
-.row.returning .box { animation: unfill 280ms 120ms ease-in backwards }
-.row.returning .box svg { animation: undraw 200ms 120ms ease-in backwards }
+.row.returning .box { animation: unfill 280ms 120ms var(--ease) backwards }
+.row.returning .box svg { animation: undraw 200ms 120ms var(--ease) backwards }
 @keyframes unfill { from { background: var(--accent); border-color: var(--accent) } }
 @keyframes undraw { from { stroke-dashoffset: 0 } }
 .toast.in { animation: rise 200ms var(--ease) }
 @keyframes rise { from { opacity: 0; transform: translateY(4px) } }
-@media (prefers-reduced-motion: reduce) { .row.arrive, .row.returning, .row.returning .box, .row.returning .box svg, .toast.in { animation: none } .box:active { transform: none } }
+/* Reduce Motion: nothing moves, scales or folds; every change is a short fade, in the same order (HIG: Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  .row.checking .box svg, .row.checking .tx, .n.bump, .row.returning .box svg { animation: none }
+  .row.checking .box { animation: fillin 150ms ease-out var(--t, 0ms) backwards }
+  .row.returning .box { animation: unfill 150ms ease-out backwards }
+  .row.leaving { animation: fadeout 150ms ease-out var(--tl, 0ms) forwards }
+  .row.arrive, .row.returning, .toast.in, .pop.in { animation: fadein 150ms ease-out }
+  .box:active { transform: none }
+}
+@keyframes fillin { from { background: transparent; border-color: var(--menu-dim) } }
+@keyframes fadein { from { opacity: 0 } }
+@keyframes fadeout { to { opacity: 0 } }
 
 /* The option switcher: the tool, not the design. The same in every project. */
 .switch { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px;
@@ -208,6 +218,8 @@ const mk = text => ({ id: ++seq, text, done: false });
 let tasks = (DATA[Q.get('data')] || DATA.base).map(mk);
 let opening = true, open = true, undos = [], toast = null, showDone = false, draft = '', fresh = {}, lastToast = null;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// how long a checked row stays in sight, and how long it takes to go; shorter with Reduce Motion, where it fades
+const HOLD = () => calm() ? 400 : 620, GONE = () => calm() ? 150 : 260;
 const mac = document.getElementById('mac'), layer = document.getElementById('layer'), slot = document.getElementById('extra-slot');
 if (Q.has('dark')) mac.classList.add('dark');
 if (Q.get('text')) document.documentElement.style.setProperty('--ts', Q.get('text'));
@@ -225,17 +237,17 @@ function add(text) { text = text.trim(); if (!text) return; draft = ''; snap(); 
 function toggle(id) {
   const t = tasks.find(t => t.id === id); if (!t || t.checking || t.removing) return;
   snap();
-  if (v !== 2 || t.done || calm()) { t.done = !t.done; toast = t.done ? t.text : null; bump = true; render(); return; }
+  if (v !== 2 || t.done) { t.done = !t.done; toast = t.done ? t.text : null; bump = true; render(); return; }
   // the popover: let the check be seen, then fold the row into Done
   t.checking = performance.now(); render();
-  setTimeout(() => { const r = layer.querySelector(`.row[data-id="${id}"]`); if (r) r.classList.add('leaving'); }, 620);
-  setTimeout(() => { if (!t.checking || !tasks.includes(t)) return; delete t.checking; t.done = true; toast = t.text; bump = true; render(); }, 880);
+  setTimeout(() => { const r = layer.querySelector(`.row[data-id="${id}"]`); if (r) r.classList.add('leaving'); }, HOLD());
+  setTimeout(() => { if (!t.checking || !tasks.includes(t)) return; delete t.checking; t.done = true; toast = t.text; bump = true; render(); }, HOLD() + GONE());
 }
 let bump = false;
 function remove(id) { const t = tasks.find(t => t.id === id); if (!t || t.removing) return; snap(); toast = null;
-  if (v !== 2 || calm()) { tasks = tasks.filter(x => x !== t); render(); return; }
+  if (v !== 2) { tasks = tasks.filter(x => x !== t); render(); return; }
   t.removing = performance.now(); render(); // the row folds away, then goes
-  setTimeout(() => { if (!tasks.includes(t)) return; tasks = tasks.filter(x => x !== t); render(); }, 260); }
+  setTimeout(() => { if (!tasks.includes(t)) return; tasks = tasks.filter(x => x !== t); render(); }, GONE()); }
 function clearDone() { snap(); tasks = left(); render(); }
 function toFront(id) { snap(); const t = tasks.find(t => t.id === id); tasks = [t, ...tasks.filter(x => x !== t)]; render(); }
 function focusField() { const i = layer.querySelector('input'); if (i) i.focus(); }
@@ -282,8 +294,8 @@ function menu3() {
 function pop2() {
   const L = left(), D = doneList();
   const row = t => { const el = t.checking ? performance.now() - t.checking : 0, rm = t.removing ? performance.now() - t.removing : -1;
-    const cls = [t.done && 'done', t.checking && 'checking', (el >= 620 || rm >= 0) && 'leaving', fresh[t.id]].filter(Boolean).join(' ');
-    const sty = t.checking ? ` style="--t:${-el}ms;--tl:${Math.min(0, 620 - el)}ms"` : rm >= 0 ? ` style="--tl:${-rm}ms"` : '';
+    const cls = [t.done && 'done', t.checking && 'checking', (el >= HOLD() || rm >= 0) && 'leaving', fresh[t.id]].filter(Boolean).join(' ');
+    const sty = t.checking ? ` style="--t:${-el}ms;--tl:${Math.min(0, HOLD() - el)}ms"` : rm >= 0 ? ` style="--tl:${-rm}ms"` : '';
     return `<div class="row ${cls}" data-id="${t.id}"${sty}><button class="box" data-toggle="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${t.done ? 'Mark not done' : 'Check off'}: ${esc(t.text)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></button><span class="t" dir="auto" title="${esc(t.text)}"><span class="tx">${esc(t.text)}</span></span><button class="x" data-remove="${t.id}" aria-label="Delete ${esc(t.text)}"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1l6 6M7 1L1 7"/></svg></button></div>`; };
   return `<div class="pop" role="dialog" aria-label="To-Do">
     <div class="hd"><b>To-Do</b><span>${L.length ? L.length + ' left' : D.length ? 'all done' : ''}</span></div>

@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://ladanjohari.com/assets/img/prototyping-skills/og-skills.jpg" />
   <meta property="og:image:width" content="2400" />
   <meta property="og:image:height" content="1260" />
-  <meta property="og:image:alt" content="Rapid UI Prototyping: Claude Code asks which of three options stays, and the kept one, a to-do popover in the Mac menu bar, open in Safari." />
+  <meta property="og:image:alt" content="Rapid UI Prototyping: Claude Code asks which of three options stays, and the picked one, a to-do popover in the Mac menu bar, open in Safari." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://ladanjohari.com/assets/img/prototyping-skills/og-skills.jpg" />
   <link rel="canonical" href="https://ladanjohari.com/projects/prototyping-skills.html" />
@@ -361,7 +361,7 @@
   <div class="cs-header">
     <h1 class="cs-title">Rapid UI Prototyping</h1>
     <p class="cs-descriptor">
-      Five Claude Code commands that take one sentence to three working prototypes to pick from, then test the one you keep, craft how it feels, and make a 30-second film and a page to share it.
+      Five Claude Code commands that take one sentence to three working prototypes to pick from, then test the one you pick, craft how it feels, and make a 30-second film and a page to share it.
     </p>
     <div class="cs-meta">
       <span>2026</span><span class="sep">/</span>
@@ -458,10 +458,10 @@
     <div class="cs-section">
       <p class="cs-label">The commands</p>
       <ul class="cmds">
-        <li><code>/prototype</code><span>Builds three working, high-fidelity options behind a picker, with no questions first. Name a platform and it builds inside that platform&rsquo;s own design rules. Keep one or riff on it, and say why: your taste is saved in your words.</span></li>
-        <li><code>/test</code><span>Tests the one you kept hard: worst-case data, every control in every state at 2x, keyboard, dark mode, the platform&rsquo;s rules. Fixes what fails and says what&rsquo;s left.</span></li>
+        <li><code>/prototype</code><span>Builds three working, high-fidelity options behind a picker, with no questions first. Name a platform and it builds inside that platform&rsquo;s own design rules. Pick one, or ask for more like it, and say why: your taste is saved in your words.</span></li>
+        <li><code>/test</code><span>Tests the one you picked, hard: 200% text, narrow windows, odd content, every control in every state at 2x, keyboard, dark mode, the platform&rsquo;s rules. Fixes what fails and says what&rsquo;s left.</span></li>
         <li><code>/craft</code><span>Makes the key moment felt: how it moves and responds, feedback on every press, Reduce Motion respected. Shows the motion as a strip of frames.</span></li>
-        <li><code>/video</code><span>Films the one you kept in 30 seconds, problem first.</span></li>
+        <li><code>/video</code><span>Films the one you picked in 30 seconds, problem first.</span></li>
         <li><code>/project-page</code><span>Puts the sentence, the film and the prototype to try on one short page, in the shape the project needs: a feature, a new product or a proposal.</span></li>
       </ul>
       <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and your taste in <code>proto/TASTE.md</code>, so the next idea starts from it. Each command reads what the last one left there, and ends by naming the next one to type.</p>
@@ -743,12 +743,12 @@ done</pre>
         await wait(1100, t);
         subIn('Check');
         focus(term);
-        await spin('Trying worst cases', 700, t);
+        await spin('Trying hard cases', 700, t);
         row('  ⎿  A long task, 18 tasks, text at 200%, dark: fixed what broke', 'sub');
         subOk();
         await wait(700, t);
         subIn('Pick');
-        row('<span class="chip">Pick</span> Which one stays?\n<span class="opt">  1. Menu</span>\n<span class="opt on">❯ 2. Popover</span>\n<span class="opt">  3. In the Bar</span>\n<span class="opt">  4. Riff on one</span>', 'ask');
+        row('<span class="chip">Pick</span> Which one stays?\n<span class="opt">  1. Menu</span>\n<span class="opt on">❯ 2. Popover</span>\n<span class="opt">  3. In the Bar</span>\n<span class="opt">  4. More like one</span>', 'ask');
         await wait(1200, t);
         row('&gt; 2, the popover is good', 'you');
         setV(2, true);

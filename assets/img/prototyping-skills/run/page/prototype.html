@@ -112,7 +112,7 @@ body:not(.full) .win { display: none } /* framed on the corner: the feature, not
 .row.checking .box { animation: pop 380ms var(--ease) }
 .row.checking .box svg { animation: draw 260ms 90ms ease-out backwards }
 .row.checking .t { color: var(--menu-dim); background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1px no-repeat; animation: strike 300ms 160ms ease-out backwards }
-.row.leaving { animation: fold 260ms ease-in forwards; overflow: hidden }
+.row.leaving { animation: fold 260ms var(--ease) forwards; overflow: hidden }
 @keyframes pop { 0% { transform: scale(.7) } 55% { transform: scale(1.18) } 100% { transform: scale(1) } }
 @keyframes draw { from { stroke-dashoffset: 14 } }
 @keyframes strike { from { background-size: 0 1px } }
