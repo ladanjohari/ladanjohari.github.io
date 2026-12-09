@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu Bar To-Do</title>
 <style>
-/* Tokens: the macOS menu bar and menus (see PLATFORM.md). /video and /project-page reuse them. */
+/* Tokens: the macOS menu bar and menus (see PLATFORM.md). /video and /page reuse them. */
 :root {
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   --bar-h: 24px; --bar-fs: 13px; --menu-fs: 13px; --ts: 1;
@@ -139,7 +139,7 @@ body:not(.full) .win { display: none } /* framed on the corner: the feature, not
 .switch button { all: unset; cursor: pointer; padding: 7px 12px; border-radius: 999px; color: #f5f5f7; opacity: .7; white-space: nowrap }
 .switch button[aria-pressed="true"] { background: rgba(255,255,255,.16); opacity: 1 }
 .switch button:focus-visible { outline: 2px solid var(--accent) }
-.switch .kept::after { content: " · kept"; opacity: .6 }
+.switch .kept::after { content: " · picked"; opacity: .6 }
 .bare .switch { display: none }
 </style>
 </head>

@@ -447,7 +447,7 @@
       <button class="step" data-s="2">/test</button>
       <button class="step" data-s="3">/craft</button>
       <button class="step" data-s="4">/video</button>
-      <button class="step" data-s="5">/project-page</button>
+      <button class="step" data-s="5">/page</button>
       <button class="pp" id="pause" aria-label="Pause the demo"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.6"/></svg></button>
     </div>
     <p class="demo-cap">Example: a to-do list in the Mac menu bar, from one sentence to a page to share it.</p>
@@ -462,7 +462,7 @@
         <li><code>/test</code><span>Tests the one you picked, hard: 200% text, narrow windows, odd content, every control in every state at 2x, keyboard, dark mode, the platform&rsquo;s rules. Fixes what fails and says what&rsquo;s left.</span></li>
         <li><code>/craft</code><span>Makes the key moment felt: how it moves and responds, feedback on every press, Reduce Motion respected. Shows the motion as a strip of frames.</span></li>
         <li><code>/video</code><span>Films the one you picked in 30 seconds, problem first.</span></li>
-        <li><code>/project-page</code><span>Puts the sentence, the film and the prototype to try on one short page, in the shape the project needs: a feature, a new product or a proposal.</span></li>
+        <li><code>/page</code><span>Puts the sentence, the film and the prototype to try on one short page, in the shape the project needs: a feature, a new product or a proposal.</span></li>
       </ul>
       <p class="text">Everything lands in one folder, <code>proto/&lt;idea&gt;/</code>, and your taste in <code>proto/TASTE.md</code>, so the next idea starts from it. Each command reads what the last one left there, and ends by naming the next one to type.</p>
     </div>
@@ -479,7 +479,7 @@
       <div class="codebox">
 <pre class="term" id="install-code">git clone https://github.com/ladanjohari/skills.git
 mkdir -p ~/.claude/skills
-for s in prototype test craft video project-page; do
+for s in prototype test craft video page; do
   cp -R skills/skills/$s ~/.claude/skills/
 done</pre>
         <button class="copy" type="button" aria-label="Copy the install commands" data-for="install-code"><svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg><svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg></button>
@@ -492,7 +492,7 @@ done</pre>
         <li>The prototype opens in your browser. Press 1, 2 or 3 there to switch between the three options.</li>
         <li>Back in Claude Code, pick the one to keep when it asks, and say why in a few words. Your reason is saved, so the next idea starts from your taste.</li>
         <li>In Claude Code, type <code>/test</code>, then <code>/craft</code>. Each one opens the updated prototype in your browser.</li>
-        <li>When you want to share it, type <code>/video</code>, then <code>/project-page</code>. The page opens in your browser, with the film on it.</li>
+        <li>When you want to share it, type <code>/video</code>, then <code>/page</code>. The page opens in your browser, with the film on it.</li>
       </ol>
     </div>
 
@@ -587,7 +587,7 @@ done</pre>
 
     /* Left: each step rises in under the last and stays. A turning ring while it works, a green check when done.
        subIn adds one of the current step's own steps under it (/prototype: Brief, Research, Build, Check, Pick). */
-    const STEPS = ['Install', '/prototype', '/test', '/craft', '/video', '/project-page'];
+    const STEPS = ['Install', '/prototype', '/test', '/craft', '/video', '/page'];
     const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1a7f37"/><path d="M4.6 8.3 7 10.6l4.4-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const item = (name) => {
       const li = document.createElement('li');
@@ -802,7 +802,7 @@ done</pre>
       async (t) => {
         stepIn(5);
         await wait(400, t);
-        await prompt('/project-page', t, 45);
+        await prompt('/page', t, 45);
         await spin('Making the page', 1300, t);
         tool('Write', 'proto/menu-bar-todo/page/index.html', 'The sentence, the film, how it works, try it');
         await wait(400, t);
