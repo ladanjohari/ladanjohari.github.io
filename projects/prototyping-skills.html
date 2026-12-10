@@ -458,7 +458,7 @@
     <div class="cs-section">
       <p class="cs-label">The commands</p>
       <ul class="cmds">
-        <li><code>/prototype</code><span>Builds three working, high-fidelity options behind a picker, with no questions first. Name a platform and it builds inside that platform&rsquo;s own design rules. Pick one, or ask for more like it, and say why: your taste is saved in your words.</span></li>
+        <li><code>/prototype</code><span>Builds three working, high-fidelity options behind a picker, with no questions first. Name a platform and it builds inside that platform&rsquo;s own design rules. Pick one, mix parts of two, or ask for more like one, and say why: your taste is saved in your words.</span></li>
         <li><code>/test</code><span>Tests the one you picked, hard: 200% text, narrow windows, odd content, every control in every state at 2x, keyboard, dark mode, the platform&rsquo;s rules. Fixes what fails and says what&rsquo;s left.</span></li>
         <li><code>/craft</code><span>Makes the key moment felt: how it moves and responds, feedback on every press, Reduce Motion respected. Shows the motion as a strip of frames.</span></li>
         <li><code>/video</code><span>Films the one you picked in 30 seconds, problem first.</span></li>
@@ -748,7 +748,7 @@ done</pre>
         subOk();
         await wait(700, t);
         subIn('Pick');
-        row('<span class="chip">Pick</span> Which one stays?\n<span class="opt">  1. Menu</span>\n<span class="opt on">❯ 2. Popover</span>\n<span class="opt">  3. In the Bar</span>\n<span class="opt">  4. More like one</span>', 'ask');
+        row('<span class="chip">Pick</span> Which one stays?\n<span class="opt">  1. Menu</span>\n<span class="opt on">❯ 2. Popover</span>\n<span class="opt">  3. In the Bar</span>\n<span class="opt">  4. Mix</span>\n<span class="opt">  5. More like one</span>', 'ask');
         await wait(1200, t);
         row('&gt; 2, the popover is good', 'you');
         setV(2, true);
