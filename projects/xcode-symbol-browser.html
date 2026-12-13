@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Xcode Symbol Browser. The printed postcard's QR code lands here, so the 2026 agent iteration leads
+     (a concept with a picture, not built), and the 2024 onboarding prototype follows as where it started. -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xcode Symbol Browser &mdash; Ladan Johari</title>
-  <meta name="description" content="Xcode Symbol Browser — a column-based interface for navigating large codebases by meaning, not by file location. Design case study by Ladan Johari." />
+  <title>Xcode Symbol Browser &middot; Ladan Johari</title>
+  <meta name="description" content="A concept for Xcode: see which symbols a coding agent touched, and what depends on them, before you open a file." />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)" />
@@ -12,6 +14,11 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <meta property="og:title" content="Xcode Symbol Browser &middot; Ladan Johari" />
+  <meta property="og:description" content="A concept for Xcode: see which symbols a coding agent touched, and what depends on them, before you open a file." />
+  <meta property="og:url" content="https://ladanjohari.com/projects/xcode-symbol-browser" />
+  <meta property="og:image" content="https://ladanjohari.com/assets/img/xcode-symbol-browser/agent-hero.jpg" />
+  <meta property="og:type" content="article" />
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <style>
@@ -90,25 +97,20 @@
       padding-bottom: 40px; border-bottom: 1px solid var(--rule);
       flex-wrap: wrap;
     }
+    .cs-rule { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
     .cs-meta .sep { color: var(--rule); }
     .cs-meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
     .cs-meta a:hover { text-decoration: underline; }
 
     /* ── Hero image ── */
-    .cs-hero-img {
-      max-width: 700px; margin: 0 auto;
-      padding: 40px 28px 0;
-    }
+    .cs-hero-img { margin-top: 28px; }
     .cs-hero-img img {
       width: 100%; border-radius: 10px;
       border: 1px solid var(--rule); display: block;
     }
 
     /* ── YouTube embed ── */
-    .cs-video {
-      max-width: 700px; margin: 0 auto;
-      padding: 32px 28px 0;
-    }
+    .cs-video { margin-top: 28px; }
     .cs-video-wrap {
       width: 100%; aspect-ratio: 16/9;
       border-radius: 10px; overflow: hidden;
@@ -121,6 +123,8 @@
       margin-top: 10px; font-size: 0.75rem;
       color: var(--mid); text-align: center;
     }
+    .cs-video-caption a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    @media (hover: hover) and (pointer: fine) { .cs-video-caption a:hover { text-decoration: underline; } }
 
     /* ── Body ── */
     .cs-body {
@@ -216,9 +220,9 @@
 
     /* ── Footer ── */
     .pf-footer {
-      max-width: 700px; margin: 0 auto;
+      width: calc(100% - 56px); max-width: 644px; margin: 0 auto;
       border-top: 1px solid var(--rule);
-      padding: 26px 28px 52px;
+      padding: 26px 0 52px;
       display: flex; align-items: center; justify-content: space-between;
     }
     .pf-footer-copy { font-size: 0.76rem; color: var(--mid); }
@@ -231,18 +235,60 @@
       .pf-footer-links a:hover { color: var(--accent); }
     }
 
+    .lead-claim {
+      font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em;
+      color: var(--ink); line-height: 1.5; max-width: 560px;
+    }
+
+    /* ── 2026: the agent iteration ── */
+    .xs { --card: #FFFFFF; --soft: #EEF4FF; --edge: rgba(0,102,255,.28); --ag: #EA580C; --ag-t: #C2410C; --plus: #1A7F37; --minus: #C0392B; }
+    @media (prefers-color-scheme: dark) { .xs { --card: #1F1F1F; --soft: #18243A; --edge: rgba(77,148,255,.35); --ag: #F97316; --ag-t: #FB923C; --plus: #3FB950; --minus: #F47067; } }
+    .xs-kind {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--mid);
+    }
+    .xs-kind i { width: 7px; height: 7px; border-radius: 50%; background: #147EFB; }
+    .xs-status { border: 1px solid var(--rule); border-radius: 11px; padding: 2px 9px; font-size: 11.5px; white-space: nowrap; }
+    .xs-hero { max-width: 700px; margin: 0 auto; padding: 40px 28px 0; }
+    .xs-pic { margin-top: 32px; }
+    .xs-pic img, .xs-hero img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); }
+    .xs-caption { margin-top: 12px; font-size: 0.75rem; color: var(--mid); text-align: center; }
+    .xs-src { margin-top: 12px; font-size: 0.8rem; line-height: 1.6; color: var(--mid); max-width: 560px; }
+    .xs-src a { color: var(--accent); text-decoration: none; }
+    @media (hover: hover) and (pointer: fine) { .xs-src a:hover { text-decoration: underline; } }
+
+    /* what the agent reports, next to what you see (the card back, drawn) */
+    .xs-cmp { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); gap: 12px; align-items: stretch; }
+    .xs-box { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 14px 16px 16px; }
+    .xs-box.see { border-color: var(--edge); background: var(--soft); }
+    .xs-lab { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 10px; }
+    .xs-box p { font-size: 0.875rem; line-height: 1.5; color: var(--ink); }
+    .xs-box p + p { margin-top: 4px; }
+    .xs-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.82rem; }
+    .xs-plus { color: var(--plus); } .xs-minus { color: var(--minus); }
+    .xs-arrow { display: flex; align-items: center; color: var(--mid); font-size: 1.1rem; }
+    .xs-row { display: flex; align-items: center; gap: 7px; font-size: 0.875rem; line-height: 1.4; color: var(--ink); padding-left: calc(var(--d, 0) * 18px); }
+    .xs-row + .xs-row { margin-top: 6px; }
+    .xs-bd { flex: none; width: 15px; height: 15px; border-radius: 3.5px; display: grid; place-items: center; font-size: 9.5px; font-weight: 700; color: #fff; }
+    .xs-bd.a { background: #8E8E8E; } .xs-bd.s { background: #AE52C2; } .xs-bd.m { background: #3E83D6; }
+    .xs-mk { display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; color: var(--ag-t); font-size: 0.82rem; }
+    .xs-mk::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ag); }
+    .xs-note { margin-top: 10px; font-size: 0.75rem; color: var(--mid); }
+    @media (max-width: 640px) {
+      .xs-cmp { grid-template-columns: 1fr; }
+      .xs-arrow { justify-content: center; transform: rotate(90deg); }
+    }
+
+    /* ── 2024: where it started ── */
+    .xs-then { margin-top: 88px; padding-top: 40px; border-top: 1px solid var(--rule); }
+    .xs-then h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); margin-bottom: 12px; }
+    .xs-then .cs-meta { padding-bottom: 0; border-bottom: 0; margin-top: 4px; }
     @media (max-width: 540px) {
-      .pf-nav, .cs-header, .cs-hero-img, .cs-video, .cs-body {
-        padding-left: 20px; padding-right: 20px;
-      }
+      .pf-nav, .cs-header, .xs-hero, .cs-body { padding-left: 20px; padding-right: 20px; }
       .pf-nav { padding-top: 28px; }
-      .pf-links { gap: 18px; }
       .context-grid, .decisions-grid { grid-template-columns: 1fr; }
-      .pf-footer {
-        flex-direction: column; gap: 14px;
-        align-items: flex-start;
-        padding-left: 20px; padding-right: 20px;
-      }
+      .pf-footer { width: calc(100% - 40px); flex-direction: column; gap: 14px; align-items: flex-start; }
     }
   </style>
 </head>
@@ -252,121 +298,79 @@
     <a class="pf-wordmark" href="/">Ladan Johari</a>
   </nav>
 
-  <div class="cs-header">
-    <p class="cs-eyebrow">Developer Tools &middot; Information Architecture &middot; macOS</p>
+  <!-- ── 2026: the postcard's own words ── -->
+  <div class="cs-header xs">
+    <p class="xs-kind"><i aria-hidden="true"></i>Xcode feature</p>
     <h1 class="cs-title">Xcode Symbol Browser</h1>
     <p class="cs-descriptor">
-      A column-based interface for navigating large Xcode codebases by meaning, not by file location.
-      Spatial structure for how developers actually think.
+      See which symbols the agent touched, and what depends on them, before you open a file.
     </p>
-    <div class="cs-meta">
-      <span>2024</span>
-      <span class="sep">/</span>
-      <span>Figma prototype &middot; macOS concept</span>
-      <span class="sep">/</span>
-      <a href="https://www.ladanjohari.com/xcode-symbol-browser" target="_blank" rel="noopener">Original case study &rarr;</a>
-    </div>
+    <div class="cs-rule" aria-hidden="true"></div>
   </div>
 
-  <div class="cs-video">
-    <div class="cs-video-wrap">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/b9VX6qipe84"
-        title="Xcode Symbol Browser prototype walkthrough"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-    </div>
-    <p class="cs-video-caption">Prototype walkthrough &mdash; Figma, with voiceover.</p>
-  </div>
 
-  <!-- Hero image — swap src for a real screenshot when available -->
-  <div class="cs-hero-img">
-    <img
-      src="/assets/thumbs/xcode-symbol-browser.jpg"
-      alt="Xcode Symbol Browser interface — column-based navigation"
-    />
-  </div>
-
-  <div class="cs-body">
+  <div class="cs-body xs">
 
     <div class="cs-section">
-      <p class="cs-label">The Gap</p>
-      <p class="cs-pullquote">&ldquo;The challenge wasn&rsquo;t understanding the logic &mdash; it was locating it.&rdquo;</p>
+      <p class="lead-claim">A column view of your code, organized by symbol instead of by file.</p>
       <p class="cs-body-text">
-        Xcode organizes code by file. But developers think in symbols &mdash;
-        functions, classes, protocols. When you join a new codebase,
-        the file tree tells you where things live, not what they do or how they connect.
+        Xcode shows a project as files. But developers think in symbols: classes, functions, protocols.
+        Xcode Symbol Browser lays them out in columns, like Finder&rsquo;s column view, so you see what a codebase holds and how it connects.
+        Hover a symbol to preview its definition without opening the file.
         <br><br>
-        <strong>The Xcode Symbol Browser reorganizes that surface.</strong>
-        Instead of a file hierarchy, you get a column-based view — inspired by Finder's Miller columns —
-        where symbols are grouped by type and browseable spatially.
-        You navigate by meaning. The architecture reveals itself as you explore.
+        I first designed it in 2024 to help developers find their way around a new codebase.
+        Now that agents edit code on their own, the same columns show what changed.
       </p>
 
-      <div class="context-grid">
-        <div class="context-card">
-          <p class="context-title">Massive codebases</p>
-          <p class="context-body">Repositories with thousands of files and symbols give no navigable overview of what exists.</p>
+      <div class="cs-video">
+        <div class="cs-video-wrap">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/b9VX6qipe84"
+            title="Xcode Symbol Browser prototype walkthrough"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
         </div>
-        <div class="context-card">
-          <p class="context-title">Unfamiliar territory</p>
-          <p class="context-body">Onboarding to a new project requires building a mental model with no spatial aid.</p>
-        </div>
-        <div class="context-card">
-          <p class="context-title">Flat tooling</p>
-          <p class="context-body">File trees and Quick Open offer access, not understanding. Linear tools for non-linear thinking.</p>
-        </div>
+        <p class="cs-video-caption">Prototype walkthrough</p>
       </div>
     </div>
 
     <div class="cs-section">
-      <p class="cs-label">Three Decisions</p>
-      <p class="cs-body-text" style="margin-bottom: 0;">
-        The interface is built on three structural choices, each one a
-        deliberate departure from how Xcode currently works.
-      </p>
-      <div class="decisions-grid">
-        <div class="decision-col">
-          <p class="dec-num">01</p>
-          <p class="dec-title">Miller columns, not a file tree</p>
-          <p class="dec-principle">&ldquo;Spatial structure for spatial thinking.&rdquo;</p>
-          <p class="dec-body">
-            Column-based navigation lets you move through symbol relationships
-            without losing context. Each column is a level of specificity.
-            You see where you came from while exploring where you&rsquo;re going.
-          </p>
-          <p class="dec-rejected"><strong>Rejected:</strong> List views and expandable trees collapse into single-column experiences that hide structure as you go deeper.</p>
-        </div>
-        <div class="decision-col">
-          <p class="dec-num">02</p>
-          <p class="dec-title">Organize by symbol type, not file</p>
-          <p class="dec-principle">&ldquo;Code relationships over folder hierarchy.&rdquo;</p>
-          <p class="dec-body">
-            Classes, protocols, functions, and enums are surfaced as first-class
-            categories. Smart filters let you narrow by type and scope instantly,
-            matching how developers search mentally.
-          </p>
-          <p class="dec-rejected"><strong>Rejected:</strong> File-based grouping reflects how code is stored, not how developers think when debugging or onboarding.</p>
-        </div>
-        <div class="decision-col">
-          <p class="dec-num">03</p>
-          <p class="dec-title">Hover previews, not file switches</p>
-          <p class="dec-principle">&ldquo;Context without interruption.&rdquo;</p>
-          <p class="dec-body">
-            Symbol definitions preview on hover. You can verify what something is
-            before committing to opening it. Reduces the cycle of opening,
-            reading, and closing files during exploration.
-          </p>
-          <p class="dec-rejected"><strong>Rejected:</strong> Opening a file to check a definition breaks flow entirely — you lose your place in the hierarchy.</p>
-        </div>
-      </div>
-
-      <div class="test-quote">
-        <p class="test-quote-text">&ldquo;It&rsquo;s like Finder, but for code. It shows you structure, not just files.&rdquo;</p>
-        <p class="test-quote-attr">User testing feedback &mdash; software engineer, Xcode user</p>
-      </div>
+      <p class="cs-label">Today</p>
+      <p class="lead-claim">Since Xcode 26.3, agents edit your project on their own. What comes back is a list of files.</p>
+      <p class="xs-src">Xcode 26.3 brought Claude and Codex agents into Xcode. <a href="https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/" target="_blank" rel="noopener">Apple Newsroom, 3 Feb 2026</a></p>
     </div>
+
+    <div class="cs-section">
+      <p class="cs-label">With Xcode Symbol Browser</p>
+      <p class="lead-claim">See which symbols the agent touched, and what depends on them, before you open a file.</p>
+
+      <div class="xs-cmp">
+        <div class="xs-box">
+          <p class="xs-lab">What the agent reports</p>
+          <p>Changed 2 files</p>
+          <p class="xs-mono">Tree.swift <span class="xs-plus">+6</span> <span class="xs-minus">&minus;2</span></p>
+          <p class="xs-mono">Hash.swift <span class="xs-plus">+1</span> <span class="xs-minus">&minus;1</span></p>
+        </div>
+        <div class="xs-arrow" aria-hidden="true">&rarr;</div>
+        <div class="xs-box see">
+          <p class="xs-lab">What you see</p>
+          <div class="xs-row"><span class="xs-bd a" aria-label="Module">A</span>SourceControl<span class="xs-mk">3</span></div>
+          <div class="xs-row" style="--d:1"><span class="xs-bd s" aria-label="Struct">S</span>Tree<span class="xs-mk">2</span></div>
+          <div class="xs-row" style="--d:2"><span class="xs-bd m" aria-label="Method">M</span>lookup(_:)<span class="xs-mk">edited &middot; used in 14 places</span></div>
+          <div class="xs-row" style="--d:2"><span class="xs-bd m" aria-label="Method">M</span>init(location:contents:)<span class="xs-mk">new</span></div>
+          <div class="xs-row" style="--d:1"><span class="xs-bd s" aria-label="Struct">S</span>Hash<span class="xs-mk">1</span></div>
+        </div>
+      </div>
+      <p class="xs-note">An example, drawn on the SwiftPM codebase. This is a design concept: nothing here is built or shipped.</p>
+    </div>
+
+    <div class="xs-pic">
+      <img src="/assets/img/xcode-symbol-browser/agent-hero.jpg" width="1400" height="852"
+      alt="Xcode with the symbol browser open in columns. The toolbar says the agent changed 3 symbols. SourceControl and Tree carry orange counts, and in the last column lookup(_:) is marked edited and init(location:contents:) is marked new." />
+    </div>
+
+
 
   </div>
 

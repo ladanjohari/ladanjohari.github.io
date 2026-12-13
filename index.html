@@ -449,7 +449,8 @@
     .lab .p-pf .ask em { font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--sub); opacity: 0; transition: opacity .2s ease; }
     .lab .pitch[data-s="b"] .p-pf .ask em { opacity: 1; transition: opacity .5s ease 1.1s; }
 
-    /* Xcode Symbol Browser: Today a file tree and a wall of code; with the browser, symbols in columns and a preview on hover */
+    /* Xcode Symbol Browser: Today a file tree, code, and the agent's report, a list of files; with the browser,
+       symbols in columns, the ones the agent changed marked, and what depends on the edited one below */
     .lab .p-xs .nav { position: absolute; left: 0; top: 0; bottom: 0; width: 34%; padding: 6px 0; background: var(--skl); border-right: 1px solid var(--rule); overflow: hidden; }
     .lab .p-xs .tree { display: grid; gap: 1px; }
     .lab .pitch[data-s="a"] .p-xs .tree { animation: hunt 3s cubic-bezier(.45,0,.4,1) both; }
@@ -468,6 +469,19 @@
     .lab .p-xs .col span.via { background: var(--skl); font-weight: 600; }
     .lab .p-xs .col span.on { background: var(--sub); color: #fff; font-weight: 600; }
     .lab .p-xs .col span.via::after, .lab .p-xs .col span.on::after { content: "\203A"; margin-left: auto; }
+    .lab .p-xs .rep { position: absolute; right: 10px; bottom: 10px; width: 46%; padding: 8px 9px; border-radius: 6px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); display: grid; gap: 3px; font-size: 9.5px; opacity: 0; transform: translateY(6px); }
+    .lab .pitch[data-s="a"] .p-xs .rep { opacity: 1; transform: none; transition: opacity .5s ease 1.4s, transform .6s cubic-bezier(.32,.72,0,1) 1.4s; }
+    .lab .p-xs .rep b { font-size: 8px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); }
+    .lab .p-xs .rep .fl { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 9px; }
+    .lab .p-xs .rep i { font-style: normal; } .lab .p-xs .rep .p { color: var(--ok-t); } .lab .p-xs .rep .m { color: var(--red); }
+    .lab .p-xs .col:last-child { flex: 1.45; }
+    .lab .p-xs .col:last-child span.on::after { content: none; }
+    .lab .p-xs .col .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
+    .lab .p-xs .col .mk { flex: none; margin-left: auto; padding-left: 4px; font-style: normal; font-size: 8.5px; font-weight: 600; color: var(--warn-t); display: inline-flex; align-items: center; gap: 3px; }
+    .lab .p-xs .col .mk::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--warn); }
+    .lab .p-xs .col span.on .mk { color: #fff; } .lab .p-xs .col span.on .mk::before { background: #fff; }
+    .lab .p-xs .col span:has(.mk)::after { margin-left: 4px; }
+    .lab .p-xs .src .use { color: var(--warn-t); font-family: Geist, system-ui, sans-serif; font-size: 9px; font-weight: 600; }
     .lab .p-xs .bd { width: 10px; height: 10px; border-radius: 2.5px; flex: none; display: grid; place-items: center; font-size: 7px; font-weight: 700; color: #fff; background: var(--bd); }
     .lab .p-xs .src { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; padding: 5px 0; display: grid; align-content: start; gap: 1px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 9px; opacity: 0; transition: opacity .2s ease; }
     .lab .pitch[data-s="b"] .p-xs .src { opacity: 1; transition: opacity .5s ease 1s; }
@@ -1063,9 +1077,10 @@
     "Prompted Find": { url: "/projects/promptedfind.html", kind: "more", also: ["Part of Smart Find", "/projects/smart-find.html"],
       title: "Ask a question about a video. Land on the moment that answers it.",
       text: "A document has headings and a table of contents. A video only has time, so finding one part of a 74 minute talk means dragging the scrubber and guessing. Prompted Find breaks a long video into labeled parts by meaning. Ask a question, and the parts that answer it light up on the timeline. One click jumps there." },
-    "Xcode Symbol Browser": { url: "https://youtu.be/b9VX6qipe84", kind: "demo",
-      title: "See what a codebase holds, not only where its files are.",
-      text: "When you join a new codebase, the file tree tells you where things live, not what they do or how they connect. Xcode Symbol Browser is a prototype for Xcode that lays out classes, structs, protocols and enums in columns, like Finder\u2019s column view. Hover a symbol to preview its definition without opening the file." },
+    "Xcode Symbol Browser": { url: "/projects/xcode-symbol-browser.html", kind: "more",
+      title: "See which symbols the agent touched, before you open a file.",
+      text: "Since Xcode 26.3, agents edit your project on their own. What comes back is a list of files. Xcode Symbol Browser is a concept for Xcode that marks the classes and functions the agent changed, and shows what depends on them. It grows out of a 2024 prototype for finding your way around a new codebase.",
+      src: ["Apple Newsroom, 3 Feb 2026", "https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/"] },
     "Trails": { url: "https://youtu.be/BYO3REaPhIc", kind: "demo",
       title: "Read a document and everything it cites, side by side.",
       text: "When a paper points to dozens of sources, checking each one means switching tabs and losing your place. Trails is a Safari feature that keeps your main document on the left and opens what it cites on the right, whether that is a web page, a PDF or a video. As you scroll, each source opens at the exact part being cited, joined to the line that cites it. Follow a source\u2019s own references, and they open in the next pane." }
@@ -1162,8 +1177,11 @@
   var PAGE = '<div class="pg"><span class="sk" style="width:46%;height:9px"></span><span class="sk" style="width:90%"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:86%"></span><span class="sk" style="width:58%"></span></div>';
   var FILES = [["Sources", 0, 1], ["App", 1, 1], ["AppDelegate.swift", 2], ["Models", 1, 1], ["Branch.swift", 2], ["Commit.swift", 2], ["GitRepository.swift", 2], ["Remote.swift", 2], ["Views", 1, 1], ["CommitList.swift", 2], ["DiffView.swift", 2], ["Sidebar.swift", 2], ["Utilities", 1, 1], ["Extensions.swift", 2], ["Shell.swift", 2]].reduce(function (h, f) { return h + '<div class="f' + (f[2] ? ' dir' : '') + '" style="--in:' + f[1] + '"><i></i>' + f[0] + '</div>'; }, '');
   var CODE = [40, 72, 64, 30, 0, 56, 80, 68, 44, 0, 62, 76, 38].reduce(function (h, w) { return h + (w ? '<span class="sk" style="width:' + w + '%"></span>' : '<span></span>'); }, '');
-  // Xcode Symbol Browser, after: a run of symbols of one kind, each with its letter badge; one may be picked
-  function sym(k, c, names, pick, how) { return names.reduce(function (h, n, i) { return h + '<span' + (i === pick ? ' class="' + how + '"' : '') + '><b class="bd" style="--bd:' + c + '">' + k + '</b>' + n + '</span>'; }, ''); }
+  // Xcode Symbol Browser, after: a run of symbols of one kind, each with its letter badge; one may be picked,
+  // and a symbol the agent changed carries an orange mark (a count, "edited" or "new")
+  function sym(k, c, names, pick, how, mk) { mk = mk || {}; return names.reduce(function (h, n, i) { return h + '<span' + (i === pick ? ' class="' + how + '"' : '') + '><b class="bd" style="--bd:' + c + '">' + k + '</b><s class="nm">' + n + '</s>' + (mk[n] ? '<em class="mk">' + mk[n] + '</em>' : '') + '</span>'; }, ''); }
+  // Xcode Symbol Browser, Today: what the agent hands back is a list of files
+  var REPORT = '<div class="rep"><b>Agent</b><span>Changed 2 files</span><span class="fl">Tree.swift <i class="p">+6</i> <i class="m">\u22122</i></span><span class="fl">Hash.swift <i class="p">+1</i> <i class="m">\u22121</i></span></div>';
   // Trails: two documents side by side, a heading and lines of text in each
   function doc(side, ws) { var l = ws.concat(ws).reduce(function (h, w) { return h + '<span class="sk" style="width:' + w + '%"></span>'; }, ''); return '<div class="doc ' + side + '"><div class="ls"><span class="sk h"></span>' + l + '</div></div>'; }
   var DOC_L = doc("l", [92, 86, 90, 70, 0, 88, 94, 84, 60, 0, 90, 82, 76]), DOC_R = doc("r", [88, 94, 72, 0, 90, 84, 92, 66, 0, 86, 90, 80, 58]);
@@ -1185,9 +1203,9 @@
       a: '<div class="vid"><i></i></div><div class="bar"><b class="ph"></b></div><div class="tm"><span>0:00</span><span>1:14:31</span></div>',
       bb: '<div class="vid"><i></i></div><div class="ask"><span>Where do they talk about landing?</span><em>Landing &middot; 29:48</em></div><div class="segs"><i style="--d:.3s"></i><i style="--d:.4s"></i><i class="hit" style="--d:.5s"></i><i style="--d:.6s"></i><b class="ph"></b></div><div class="lbls"><span>Mission</span><span>Heat shields</span><span class="hit">Landing</span><span>Q&amp;A</span></div>' },
     "Xcode Symbol Browser": { cls: "p-xs", b: "Symbol Browser",
-      a: '<div class="nav"><div class="tree">' + FILES + FILES + '</div></div><div class="code">' + CODE + '</div>',
-      bb: '<div class="cols"><div class="col" style="--d:.1s">' + sym("A", "#8E8E93", ["QueryEngine", "SourceControl", "SPMBuildCore", "SPMBuild", "SMPSQLite3"], 1, "via") + '</div><div class="col" style="--d:.4s">' + sym("C", "#AF52DE", ["GitRepository"]) + sym("S", "#FF2D55", ["Hash", "Commit", "Tree", "Entry"], 2, "on") + '</div><div class="col" style="--d:.7s">' + sym("P", "#34C759", ["location", "contents"], 1, "on") + sym("E", "#0A84FF", ["EntryType"]) + '</div></div>' +
-        '<div class="src"><span><em>346</em><span><i class="kw">public struct</i> <i class="ty">Tree</i> {</span></span><span><em>391</em><span><i class="kw">public let</i> location: <i class="ty">Location</i></span></span><span><em>393</em><i class="cm">/// The list of contents.</i></span><span class="on"><em>394</em><span><i class="kw">public let</i> contents: [<i class="ty">Entry</i>]</span></span></div>' },
+      a: '<div class="nav"><div class="tree">' + FILES + FILES + '</div></div><div class="code">' + CODE + '</div>' + REPORT,
+      bb: '<div class="cols"><div class="col" style="--d:.1s">' + sym("A", "#8E8E93", ["QueryEngine", "SourceControl", "SPMBuildCore", "SPMBuild", "SPMSQLite3"], 1, "via", { SourceControl: "3" }) + '</div><div class="col" style="--d:.4s">' + sym("C", "#AF52DE", ["GitRepository"]) + sym("S", "#AE52C2", ["Hash", "Commit", "Tree", "Entry"], 2, "on", { Hash: "1", Tree: "2" }) + '</div><div class="col" style="--d:.7s">' + sym("P", "#34C759", ["location", "contents"]) + sym("M", "#3E83D6", ["init(location:contents:)", "lookup(_:)"], 1, "on", { "init(location:contents:)": "new", "lookup(_:)": "edited" }) + '</div></div>' +
+        '<div class="src"><span><em>355</em><span><i class="kw">public func</i> lookup(_ name: <i class="ty">String</i>) -> <i class="ty">Entry</i>? {</span></span><span class="use"><em></em><span>Used in 14 places</span></span><span><em>350</em><span><i class="kw">public init</i>(location: <i class="ty">Location</i>, contents: [<i class="ty">Entry</i>])</span></span></div>' },
     "Trails": { cls: "p-tr", b: "Trails",
       a: '<div class="tabs">' + new Array(9).join('<i></i>') + '<b class="cur"></b></div><div class="pgx">' + DOC_L.replace('doc l', 'doc one') + '</div>',
       bb: DOC_L + '<div class="doc r v"><div class="vid2"><i></i></div><div class="ls">' + DOC_R.split('<div class="ls">')[1] + '<div class="hl" style="left:6%;width:39%;top:52%"></div>' +
