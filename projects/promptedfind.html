@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prompted Find · Ladan Johari</title>
-  <meta name="description" content="Prompted Find: ask a question about a video and land on the moment that answers it. Semantic decomposition applied to long-form video." />
+  <meta name="description" content="Prompted Find: search by what you mean, not the words you remember. A model finds the parts that match your prompt, in a PDF, a codebase, a podcast or a video." />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)" />
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <meta property="og:title" content="Prompted Find · Ladan Johari" />
-  <meta property="og:description" content="Ask a question about a video. Land on the moment that answers it." />
+  <meta property="og:description" content="Search by what you mean, not the words you remember." />
   <meta property="og:url" content="https://ladanjohari.com/projects/promptedfind.html" />
   <meta property="og:type" content="article" />
   <meta property="og:image" content="https://ladanjohari.com/assets/og-promptedfind.jpg" />
@@ -74,20 +74,9 @@
       font-size: 1rem; color: var(--mid);
       line-height: 1.65; margin-bottom: 20px; max-width: 520px;
     }
-    .cs-meta {
-      display: flex; align-items: center; gap: 14px;
-      font-size: 0.78rem; color: var(--mid);
-      padding-bottom: 40px; border-bottom: 1px solid var(--rule);
-      flex-wrap: wrap;
-    }
-    .cs-meta .sep { color: var(--rule); }
-    .cs-meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
-    @media (hover: hover) and (pointer: fine) {
-      .cs-meta a:hover { text-decoration: underline; }
-    }
 
     /* ── Video hero ── */
-    .video-hero { max-width: 700px; margin: 0 auto; padding: 40px 28px 0; }
+    .video-hero { max-width: 700px; margin: 0 auto; padding: 0 28px; }
     .video-caption {
       margin-top: 12px; font-size: 0.75rem;
       color: var(--mid); text-align: center; letter-spacing: 0.01em;
@@ -275,181 +264,374 @@
       .stepper-tab:last-child { border-bottom: none; border-bottom-left-radius: 9px; border-bottom-right-radius: 9px; }
       .pf-footer { flex-direction: column; gap: 14px; align-items: flex-start; padding-left: 20px; padding-right: 20px; }
     }
+
+    /* ── On Apple TV: her two concept films. The short one plays on its own, the explainer has controls. ── */
+    .tv-video { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 12px; border: 1px solid var(--rule); background: #000; }
+    .tv-caption { font-size: 13px; color: var(--mid); margin-top: 10px; }
+    .tv-beats { margin-top: 26px; }
+
+    /* ── Shared with Smart Find: hero stage, steps, chapters, rules, next. ── */
+    
+    .sf { --card: #FFFFFF; --soft: #EEEDE9; }
+    @media (prefers-color-scheme: dark) { .sf { --card: #1F1F1F; --soft: #2A2A2A; } }
+    /* ── Hero: one tool in three apps. Its icon opens the same panel: click the suggestion, or type. ── */
+    .sf-stage { position: relative; width: 100%; aspect-ratio: 480 / 300; border: 1px solid var(--rule); border-radius: 12px; background: var(--soft); overflow: hidden; }
+    .sf-canvas { --ease: cubic-bezier(0.23, 1, 0.32, 1); position: absolute; left: 0; top: 0; width: 480px; height: 300px; transform-origin: 0 0; font-size: 12px; color: var(--ink); }
+    .sf-canvas > * { position: absolute; box-sizing: border-box; transition: left .7s var(--ease), top .7s var(--ease), width .7s var(--ease), opacity .4s ease-out, background-color .3s ease-out, border-color .3s ease-out, color .3s ease-out, transform .15s ease-out; }
+    .sf-canvas.instant, .sf-canvas.instant * { transition: none !important; }
+    .sf-canvas .show { opacity: 1 !important; }
+    /* app chrome */
+    .sf-app { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); overflow: hidden; }
+    .sf-app .bar { height: 30px; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid var(--rule); background: var(--bg); }
+    .sf-app .bar i, .sf-win .bar i { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--rule); }
+    .sf-app .bar span { flex: 1; margin-right: 40px; text-align: center; font-size: 11px; color: var(--mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sf-side { border-right: 1px solid var(--rule); background: var(--bg); border-bottom-left-radius: 10px; padding-top: 8px; }
+    .sf-side div { font-size: 11px; padding: 4px 12px; white-space: nowrap; }
+    .sf-side .lab { font-size: 10px; font-weight: 600; color: var(--mid); }
+    .sf-side .sel { margin: 0 6px; padding: 4px 6px; border-radius: 5px; background: var(--soft); }
+    .sf-page .h { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 14px; }
+    .sf-page span { display: block; height: 5px; margin-bottom: 9px; border-radius: 2px; background: var(--soft); }
+    .sf-menubar { z-index: 21; display: flex; align-items: center; gap: 14px; padding: 0 12px; border-bottom: 1px solid var(--rule); background: var(--card); font-size: 11px; }
+    .sf-menubar b { font-weight: 600; }
+    /* the tool: one icon, one panel */
+    .sf-tool { z-index: 22; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); color: var(--accent); }
+    .sf-tool svg { display: block; }
+    .sf-tool.on { background: var(--accent-dim); border-color: var(--accent); }
+    .sf-tool.menu { border-color: transparent; background: transparent; }
+    .sf-panel { z-index: 25; padding: 10px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); opacity: 0; transform: scale(.96); transform-origin: top right; }
+    .sf-canvas .sf-panel { transition: opacity .25s ease-out, transform .25s var(--ease); }
+    .sf-panel.open { opacity: 1; transform: none; }
+    .sf-field { height: 30px; display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--rule); border-radius: 15px; background: var(--bg); font-size: 12px; white-space: nowrap; overflow: hidden; transition: border-color .2s ease-out; }
+    .sf-field .ph { color: var(--mid); }
+    .sf-panel.typing .ph { display: none; }
+    .sf-panel.sent .sf-field { border-color: var(--accent); }
+    .sf-sug { margin-top: 9px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--mid); }
+    .sf-sug b { font-weight: 500; color: var(--accent); border: 1px solid var(--accent); border-radius: 11px; padding: 3px 10px; transition: background-color .2s ease-out; }
+    .sf-sug b.press { background: var(--accent-dim); }
+    .sf-status { z-index: 21; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--rule); border-radius: 11px; background: var(--card); font-size: 11px; color: var(--mid); opacity: 0; }
+    .sf-status u { text-decoration: none; color: var(--accent); font-weight: 500; }
+    /* tabs */
+    .sf-row { display: flex; align-items: center; gap: 6px; font-size: 11px; white-space: nowrap; overflow: hidden; }
+    .sf-row i { flex: none; width: 13px; height: 13px; border-radius: 3px; background: var(--soft); display: grid; place-items: center; font-style: normal; font-size: 8.5px; font-weight: 600; color: var(--mid); }
+    .sf-row .a { color: var(--mid); }
+    .sf-row .b, .sf-row.open .a { display: none; }
+    .sf-row.open .b { display: inline; }
+    .sf-ghead { font-size: 11px; font-weight: 600; opacity: 0; }
+    /* screenshots */
+    .sf-thumb { display: flex; flex-direction: column; gap: 5px; padding: 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); overflow: hidden; }
+    .sf-thumb span, .sf-win .body span { display: block; height: 5px; border-radius: 2px; background: var(--soft); }
+    .sf-thumb.chart, .sf-win .body.chart { flex-direction: row; align-items: flex-end; gap: 5px; }
+    .sf-thumb.chart span, .sf-win .body.chart span { width: 10px; height: auto; }
+    .sf-fname { font-size: 10.5px; color: var(--mid); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .15s ease-out; }
+    .sf-fname.named { color: var(--ink); font-weight: 600; }
+    .sf-fname.swap { opacity: 0; }
+    /* windows */
+    .sf-win { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); overflow: hidden; }
+    .sf-win .bar { height: 20px; display: flex; align-items: center; gap: 4px; padding: 0 7px; border-bottom: 1px solid var(--rule); background: var(--bg); }
+    .sf-win .bar i { width: 6px; height: 6px; }
+    .sf-win .bar span { margin-left: 6px; font-size: 10.5px; color: var(--mid); }
+    .sf-win .body { height: 98px; display: flex; flex-direction: column; gap: 7px; padding: 12px; }
+    .sf-win.dim { opacity: .35; }
+    .sf-win.hit { border-color: var(--accent); }
+    .sf-reason { z-index: 20; display: flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--rule); border-radius: 11px; background: var(--card); font-size: 11px; color: var(--mid); opacity: 0; }
+    .sf-reason b { color: var(--ink); font-weight: 600; }
+    .sf-cursor { z-index: 30; width: 12px; height: 12px; border-radius: 6px; background: var(--accent); }
+    .sf-canvas .sf-cursor { transition: left .7s var(--ease), top .7s var(--ease), transform .15s ease-out, opacity .4s ease-out; }
+    .sf-cursor.down { transform: scale(.65); }
+    .sf-cursor.gone { opacity: 0; }
+    .sf-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; border-top: 1px solid var(--rule); }
+    .sf-steps button { appearance: none; background: none; border: 0; border-top: 2px solid transparent; margin-top: -1px; padding: 10px 8px 0 0; text-align: left; font: inherit; color: var(--mid); cursor: pointer; transition: color .15s ease-out, border-color .15s ease-out; }
+    .sf-steps button b { display: block; font-size: 13px; font-weight: 600; }
+    .sf-steps button span { font-size: 12px; }
+    .sf-steps button[aria-pressed="true"] { color: var(--ink); border-top-color: var(--ink); }
+    .sf-steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+    @media (hover: hover) and (pointer: fine) { .sf-steps button:hover { color: var(--ink); } }
+    @media (max-width: 540px) { .sf-steps button { padding-right: 4px; } .sf-steps button b { font-size: 12px; } .sf-steps button span { font-size: 11px; } }
+
+    /* ── The series: one chapter per pile ── */
+    .sf-chapter { margin-top: 40px; }
+    .sf-chapter:first-of-type { margin-top: 26px; }
+    .sf-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+    .sf-head h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .sf-head span { font-size: 0.925rem; color: var(--mid); }
+    .sf-ex { margin-top: 10px; font-size: 0.8rem; color: var(--mid); text-align: center; }
+    .sf-tag { margin-left: auto; font-size: 11.5px; font-weight: 500; color: var(--mid); border: 1px solid var(--rule); border-radius: 11px; padding: 2px 9px; white-space: nowrap; }
+    .sf-line { margin-top: 6px; font-size: 0.925rem; line-height: 1.7; color: var(--mid); max-width: 560px; }
+    .sf-video { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 12px; border: 1px solid var(--rule); background: var(--hover-row); }
+    /* Clips whose background is the page colour: no frame. Windows line up with the text column, their shadow sits outside it. */
+    .sf-video.sf-bare { border: 0; border-radius: 0; background: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent), linear-gradient(transparent, #000 1.5%, #000 98.5%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent), linear-gradient(transparent, #000 1.5%, #000 98.5%, transparent); mask-composite: intersect; }
+    .sf-video.sf-wide { width: 104%; max-width: none; margin-left: -2%; }
+    /* The header clip has empty page-coloured space at its sides: grow it so the cards fill the column on any screen, and clip the extra width at the window edge. */
+    html, body { overflow-x: clip; }
+    /* Header clip has a transparent background, so it sits on the page in light and dark with no frame. */
+    .sf-video.pf-hero { border: 0; border-radius: 0; background: none; position: relative; left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); max-width: none; margin: 8px 0 0; }
+    .sf-facts { margin-top: 14px; border-top: 1px solid var(--rule); }
+    .sf-facts > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .sf-facts dt { font-size: 13px; font-weight: 500; color: var(--mid); }
+    .sf-facts dd { font-size: 0.925rem; line-height: 1.6; color: var(--ink); }
+    .sf-more { display: inline-block; margin-top: 12px; font-size: 0.875rem; font-weight: 500; color: var(--accent); text-decoration: none; }
+    @media (hover: hover) and (pointer: fine) { .sf-more:hover { text-decoration: underline; } }
+    @media (max-width: 540px) { .sf-facts > div { grid-template-columns: 1fr; gap: 2px; } .sf-tag { margin-left: 0; } }
+
+    /* ── The same rules in all three ── */
+    .sf-rules { list-style: none; margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .sf-rules b { display: block; font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.45; color: var(--ink); }
+    .sf-rules span { display: block; margin-top: 4px; font-size: 0.925rem; line-height: 1.6; color: var(--mid); }
+    @media (max-width: 640px) { .sf-rules { grid-template-columns: 1fr; gap: 18px; } }
+
+    /* ── What could join the series ── */
+    .sf-next { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .sf-next > div { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 14px; }
+    .sf-next b { display: block; font-size: 0.925rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+    .sf-next i { display: block; font-style: normal; font-size: 11.5px; color: var(--mid); margin-top: 1px; }
+    .sf-next span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--mid); }
+    @media (max-width: 640px) { .sf-next { grid-template-columns: 1fr; } }
+
+
+    /* ── Prompted Find: four places, one panel. Built on the Smart Find classes above. ── */
+    .sf-steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sf-steps.four button { display: flex; flex-direction: column; justify-content: flex-start; }
+    .sf-rules.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 640px) { .sf-rules.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }
+    .sf-tv { width: 100%; }
+    .tv-video.in-chapter { margin-top: 16px; }
+
+    /* drawn parts shared by the four scenes */
+    .pf-field { z-index: 25; height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 15px; background: var(--card); font-size: 11.5px; white-space: nowrap; overflow: hidden; opacity: 0; transform: scale(.96); }
+    .sf-canvas .pf-field { transition: opacity .25s ease-out, transform .25s var(--ease), border-color .3s ease-out; }
+    .pf-field.open { opacity: 1; transform: none; }
+    .pf-field.sent { border-color: var(--accent); }
+    .pf-field svg { flex: none; color: var(--accent); }
+    .pf-field .ph { color: var(--mid); }
+    .pf-field.typing .ph { display: none; }
+    .pf-count { z-index: 25; font-size: 10.5px; color: var(--mid); opacity: 0; white-space: nowrap; }
+    .pf-count b { color: var(--accent); font-weight: 600; }
+    .pf-res { z-index: 25; display: flex; align-items: center; gap: 7px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 7px; background: var(--card); font-size: 10.5px; white-space: nowrap; overflow: hidden; opacity: 0; }
+    .pf-res u { text-decoration: none; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pf-res.on { border-color: var(--accent); background: var(--accent-dim); }
+    .pf-why { z-index: 26; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 11px; background: var(--card); font-size: 10.5px; color: var(--mid); white-space: nowrap; opacity: 0; }
+    .pf-why b { color: var(--ink); font-weight: 600; }
+    .pf-why code, .pf-code, .pf-step code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; }
+
+    /* video */
+    .pf-player { border-radius: 6px; background: var(--soft); overflow: hidden; }
+    .pf-player i { position: absolute; width: 2.5px; height: 2.5px; border-radius: 2px; background: var(--ink); opacity: .55; transition: left 1.2s var(--ease), top 1.2s var(--ease); }
+    .pf-time { z-index: 3; font-size: 10px; color: var(--mid); font-variant-numeric: tabular-nums; }
+    .pf-track { border-radius: 3px; background: var(--soft); }
+    .pf-seg { border-radius: 3px; background: var(--soft); border: 1px solid var(--rule); }
+    .pf-seg.hit { background: var(--accent); border-color: var(--accent); }
+    .pf-seg.near { background: var(--accent-dim); border-color: var(--accent-dim); }
+    .pf-seg.lab { display: flex; align-items: center; padding: 0 6px; font-size: 9.5px; color: var(--mid); white-space: nowrap; overflow: hidden; }
+    .pf-seg.lab.hit { color: #fff; font-weight: 600; }
+    .pf-head { z-index: 4; width: 2px; background: var(--ink); border-radius: 1px; }
+    .sf-canvas .pf-head { transition: left 1s var(--ease), opacity .3s ease-out; }
+
+    /* tv */
+    .pf-screen { border: 6px solid var(--ink); border-radius: 10px; background: var(--soft); overflow: hidden; }
+    .pf-shape { border-radius: 4px; background: var(--rule); }
+    .pf-shape.map { background: var(--card); border: 1px solid var(--rule); }
+    .pf-shape.map span { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--rule); }
+
+    /* xcode */
+    .pf-files div { font-size: 10.5px; padding: 3px 10px; white-space: nowrap; display: flex; justify-content: space-between; }
+    .pf-files .lab { font-size: 10px; font-weight: 600; color: var(--mid); }
+    .pf-files em { font-style: normal; font-size: 9.5px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 7px; padding: 0 5px; opacity: 0; transition: opacity .3s ease-out; }
+    .pf-files.found em { opacity: 1; }
+    .pf-files .sel { margin: 0 5px; padding: 3px 5px; border-radius: 5px; background: var(--soft); }
+    .pf-gutter { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 9.5px; line-height: 18px; color: var(--mid); text-align: right; }
+    .pf-line { height: 18px; display: flex; align-items: center; gap: 5px; padding-left: 6px; border-radius: 3px; }
+    .pf-line span { display: block; height: 5px; border-radius: 2px; background: var(--soft); }
+    .pf-line span.k { background: var(--rule); }
+    .pf-line.hit { background: var(--accent-dim); }
+    .pf-line.hit span.m { background: var(--accent); }
+    .pf-mini { border-left: 1px solid var(--rule); }
+    .pf-mini b { position: absolute; left: 3px; height: 2px; border-radius: 1px; background: var(--soft); }
+    .pf-mini b.hit { background: var(--accent); left: 1px; right: 1px; height: 3px; opacity: 0; transition: opacity .3s ease-out; }
+    .pf-mini.found b.hit { opacity: 1; }
+
+    /* agent run */
+    .pf-say { z-index: 2; display: flex; align-items: center; gap: 7px; padding: 0 10px; border-radius: 8px; background: var(--soft); font-size: 11px; white-space: nowrap; }
+    .pf-say b { font-weight: 600; }
+    .pf-step { display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 5px; font-size: 10.5px; white-space: nowrap; overflow: hidden; }
+    .pf-step i { flex: none; width: 20px; font-style: normal; font-variant-numeric: tabular-nums; color: var(--mid); text-align: right; }
+    .pf-step.hit { background: var(--accent-dim); }
+    .pf-step.hit i { color: var(--accent); font-weight: 600; }
+    .pf-diff { z-index: 3; white-space: nowrap; overflow: hidden; padding: 6px 10px; border-left: 2px solid var(--accent); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10px; line-height: 16px; color: var(--mid); opacity: 0; }
+    .pf-diff .rm { color: #D70015; }
+    @media (prefers-color-scheme: dark) { .pf-diff .rm { color: #FF6961; } }
+    .pf-ticks b { position: absolute; left: 0; width: 8px; height: 2px; border-radius: 1px; background: var(--soft); }
+    .pf-ticks b.hit { background: var(--accent); width: 12px; height: 3px; opacity: 0; transition: opacity .3s ease-out; }
+    .pf-ticks.found b.hit { opacity: 1; }
+
+    /* the answer shape */
+    .pf-anchor { margin-top: 18px; border-top: 1px solid var(--rule); }
+    .pf-anchor > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .pf-anchor dt { font-size: 13px; font-weight: 500; color: var(--mid); }
+    .pf-anchor dd { font-size: 0.925rem; line-height: 1.6; color: var(--ink); }
+    .pf-anchor code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12.5px; color: var(--mid); margin-left: 8px; }
+    @media (max-width: 540px) { .pf-anchor > div { grid-template-columns: 1fr; gap: 2px; } .pf-anchor code { display: block; margin: 2px 0 0; } }
+    /* ── The idea: one paragraph, two searches ── */
+    .pf-idea { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+    .pf-pane { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px 16px; background: color-mix(in srgb, var(--bg) 60%, #fff); }
+    @media (prefers-color-scheme: dark) { .pf-pane { background: #202020; } }
+    .pf-q { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--hover-row); color: var(--mid); font-size: 0.8rem; }
+    .pf-q span { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pf-kind { margin-top: 12px; font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .pf-kind span { font-weight: 400; color: var(--mid); }
+    .pf-text { margin-top: 8px; font-size: 0.875rem; line-height: 1.7; color: var(--mid); }
+    .pf-text mark { background: #FBE96B; color: #111; border-radius: 3px; padding: 1px 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .pf-after { margin-top: 18px; }
+    @media (max-width: 600px) { .pf-idea { grid-template-columns: 1fr; } }
+    .pf-ph { width: 100%; aspect-ratio: 16 / 10; margin-top: 16px; border: 1.5px dashed var(--rule); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .pf-ph span { font-size: 0.8rem; color: var(--mid); }
+    .pf-steps { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .step { font: 500 12px var(--sans, inherit); color: var(--mid); cursor: pointer; padding: 6px 14px; border-radius: 999px; background: transparent; border: 1px solid var(--rule);
+      transition: color .15s ease-out, border-color .15s ease-out, background .15s ease-out, transform .16s ease-out; }
+    .step:active { transform: scale(0.97); }
+    .step.on { color: var(--ink); border-color: var(--ink); }
+    .step:focus-visible, .pp:focus-visible, .pf-seg2 button:focus-visible, .pf-nav2 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pp { width: 30px; height: 30px; margin-left: 10px; display: grid; place-items: center; cursor: pointer; border-radius: 50%; border: 1px solid var(--rule); background: transparent; color: var(--mid);
+      transition: color .15s ease-out, background .15s ease-out, transform .16s ease-out; }
+    .pp svg { width: 12px; height: 12px; fill: currentColor; }
+    .pp:active { transform: scale(0.94); }
+    @media (hover: hover) and (pointer: fine) { .step:hover, .pp:hover { color: var(--ink); background: var(--hover-row); } }
+
+    /* The idea: a switch on the page (Find or Prompted Find) drives one find bar over one paragraph */
+    .pf-seg2 { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+    .pf-seg2-in { position: relative; display: flex; padding: 3px; border-radius: 999px; border: 1px solid var(--rule); }
+    .pf-seg2 button { position: relative; z-index: 1; border: 0; background: none; font: inherit; font-size: 0.85rem; font-weight: 500; color: var(--mid); padding: 6px 16px; border-radius: 999px; cursor: pointer; transition: color .2s ease-out; }
+    .pf-seg2 button[aria-checked="true"] { color: var(--bg); }
+    .pf-seg2 i { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 999px; background: var(--ink); transition: left .32s cubic-bezier(.3,.7,.2,1), width .32s cubic-bezier(.3,.7,.2,1); }
+    @media (hover: hover) and (pointer: fine) { .pf-seg2 button[aria-checked="false"]:hover { color: var(--ink); } }
+    .pf-try { margin-top: 12px; border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px 20px; background: color-mix(in srgb, var(--bg) 60%, #fff); }
+    @media (prefers-color-scheme: dark) { .pf-try { background: #202020; } }
+    .pf-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pf-try .pf-q { flex: 1; min-width: 220px; height: 34px; }
+    .pf-try .pf-q .pf-mode { position: relative; display: flex; align-items: center; gap: 3px; overflow: visible; flex: none; }
+    .pf-try .pf-mode .pf-n { top: -16px; left: -10px; right: auto; }
+    .pf-try .pf-q .pf-typed { flex: 1; }
+    .pf-kind2 { font-style: normal; font-size: 0.72rem; color: var(--mid); white-space: nowrap; }
+    .pf-nav2 { position: relative; display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--mid); font-variant-numeric: tabular-nums; }
+    .pf-nav2 .pf-cnt { min-width: 48px; text-align: right; margin-right: 4px; }
+    .pf-nav2 button { width: 24px; height: 24px; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--ink); font-size: 15px; line-height: 1; cursor: pointer; }
+    .pf-try .pf-text { margin-top: 16px; font-size: 0.95rem; }
+    .pf-try mark { position: relative; background: transparent; color: inherit; border-radius: 3px; padding: 1px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .35s ease-out; }
+    .pf-try:not(.on) mark.w { background: #FFC93C; color: #111; }
+    .pf-try.on mark[data-k] { background: #FBE96B; color: #111; }
+    .pf-try.on mark.cur { background: #FFC93C; }
+    .pf-try.on mark[data-k="1"] { transition-delay: .14s; }
+    .pf-n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 10.5px; font-weight: 600; font-style: normal; line-height: 1; }
+    .pf-try .pf-n { position: absolute; top: -12px; right: -12px; opacity: 0; transform: scale(.6); transition: opacity .25s ease-out, transform .25s ease-out; pointer-events: none; }
+    .pf-try.on .pf-n { opacity: 1; transform: none; transition-delay: .35s; }
+    .pf-try mark .pf-n { position: static; display: inline-grid; margin-left: 5px; vertical-align: 1px; width: 16px; height: 16px; font-size: 10px; }
+    .pf-try:not(.on) mark .pf-n { display: none; }
+    .step:focus-visible, .pp:focus-visible, .pf-seg2 button:focus-visible, .pf-nav2 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pf-why3 { list-style: none; margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pf-why3 li { display: flex; gap: 10px; font-size: 0.875rem; line-height: 1.6; color: var(--mid); }
+    .pf-why3 li .pf-n { flex: none; margin-top: 2px; }
+    .pf-why3 strong { display: block; color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) { .pf-why3 { grid-template-columns: 1fr; gap: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .pf-try *, .pf-try mark { transition: none !important; } }
   </style>
 </head>
 <body>
-
   <nav class="pf-nav">
     <a class="pf-wordmark" href="/">Ladan Johari</a>
   </nav>
 
+  <!-- ── Header: the idea in one sentence. ── -->
   <div class="cs-header">
     <h1 class="cs-title">Prompted Find</h1>
     <p class="cs-descriptor">
-      Ask a question about a video. Land on the moment that answers it.
+      Ask in your own words, and the app takes you to the exact spot: the line, the passage or the moment.
+      It lives inside the Find you already use, and it shows the real content, not a generated answer.
     </p>
-    <div class="cs-meta">
-      <span>2025</span>
-      <span class="sep">/</span>
-      <span>Coded prototype &middot; HTML and JS</span>
-      <span class="sep">/</span>
-      <a href="https://youtu.be/EwIPnpXuITw" target="_blank" rel="noopener">Watch the demo &rarr;</a>
-      <span class="sep">/</span>
-      <a href="https://github.com/ladanjohari/PromptedFind" target="_blank" rel="noopener">GitHub &rarr;</a>
-    </div>
   </div>
 
+  <!-- ── Hero: one field, five kinds of content, no real app ── -->
   <div class="video-hero">
-    <div class="stepper" id="stepper">
-      <div class="stepper-frame">
-        <img src="../assets/img/pf/step-01.jpg" alt="Ask panel open beside the playing video; the timeline below shows labeled semantic segments" class="is-active" data-step="0" />
-        <img src="../assets/img/pf/step-02.jpg" alt="A timeline segment hovered with its label tooltip; the AI summary for the playing range shown in the panel" data-step="1" />
-        <img src="../assets/img/pf/step-03.jpg" alt="Video jumped to the chosen moment; the AI summary stays open beside it" data-step="2" />
-        <svg class="stepper-spotlight" viewBox="0 0 1424 880" preserveAspectRatio="none">
-          <defs>
-            <mask id="spot-mask">
-              <rect width="1424" height="880" fill="white" />
-              <rect id="spot-window" x="1006" y="20" width="414" height="180" rx="14" fill="black" />
-            </mask>
-          </defs>
-          <rect width="1424" height="880" fill="rgba(0,0,0,0.45)" mask="url(#spot-mask)" />
-          <rect id="spot-border" x="1006" y="20" width="414" height="180" rx="14"
-            fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
-        </svg>
-      </div>
-      <div class="stepper-nav">
-        <button class="stepper-tab is-active" data-step="0">
-          <span class="stepper-tab-num">01</span>
-          <span class="stepper-tab-title">Ask</span>
-          <span class="stepper-tab-desc">The panel opens beside the video. The video keeps playing.</span>
-        </button>
-        <button class="stepper-tab" data-step="1">
-          <span class="stepper-tab-num">02</span>
-          <span class="stepper-tab-title">Aim</span>
-          <span class="stepper-tab-desc">Ask, and the ranges holding the answer light up as labeled segments.</span>
-        </button>
-        <button class="stepper-tab" data-step="2">
-          <span class="stepper-tab-num">03</span>
-          <span class="stepper-tab-title">Land</span>
-          <span class="stepper-tab-desc">Click one. The video jumps there and the summary stays beside it.</span>
-        </button>
-      </div>
+    <video class="sf-video pf-hero" muted loop playsinline preload="auto" poster="/assets/img/pf/hero.png?v=17" width="1200" height="934" aria-label="One search field stays in place while the content under it changes. In a video, when the cake falls jumps to the cake tipping over. By voice, go to where it starts raining jumps to the rain. In code, what if the card is declined finds the line that asks for another card. In a podcast, the story about her first job finds the words I was sixteen, selling ice cream at the pool. In a research paper, what are the limits of this study finds the line our sample was small and mostly students.">
+          <source src="/assets/video/pf-hero.mov?v=17" type='video/quicktime; codecs="hvc1"' />
+          <source src="/assets/video/pf-hero.webm?v=17" type="video/webm" />
+    </video>
+    <div class="pf-steps" role="group" aria-label="Jump to a place">
+      <button class="step" data-i="0">Video</button><button class="step" data-i="1">Voice</button><button class="step" data-i="2">Code</button><button class="step" data-i="3">Podcast</button><button class="step" data-i="4">PDF</button>
+      <button class="pp" aria-label="Pause the video"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.6"/></svg></button>
     </div>
-    <p class="video-caption">A working prototype of the interaction inside YouTube, on a 74&nbsp;minute talk about how a flock decides. Click a step.</p>
   </div>
 
-  <div class="cs-body">
+  <div class="cs-body sf">
 
-    <div class="cs-section">
-      <p class="cs-label">Why it matters</p>
-      <p class="lead-claim">A document has headings, paragraphs, a table of contents. Video only has time.</p>
-      <p class="cs-body-text">
-        So when the thing you need is somewhere inside 74 minutes, your only tool is the scrubber.
-        You drag, you guess, you overshoot, you drag back. Prompted Find replaces that with a question.
-        <br><br>
-        <strong>It&rsquo;s for anyone who has to pull information out of recorded talks:</strong>
-        students, researchers, and anyone catching up on a meeting they missed.
-      </p>
-    </div>
-
+    <!-- ── The idea: the same text, the same question, two kinds of search. ── -->
     <div class="cs-section">
       <p class="cs-label">The idea</p>
-      <p class="cs-body-text">
-        <strong>Semantic decomposition.</strong> Break long content into labeled units of meaning,
-        so a question can return a location instead of a summary.
-      </p>
-
-      <figure class="decomp">
-        <div class="decomp-scroll">
-        <svg class="decomp-svg" viewBox="0 0 640 250" role="img"
-             aria-label="Above, a 74 minute video as one unbroken scrubber with a playhead and only a start and end time. Below, the same span decomposed into four labeled segments with time ranges, a playhead resting inside the segment about spacing.">
-
-          <!-- BEFORE: time only -->
-          <text class="decomp-tag" x="0" y="10">Before &middot; one unbroken span</text>
-          <!-- Same scrubber, same playhead position as the decomposed timeline
-               below, so the only difference the reader sees is the structure. -->
-          <rect x="0" y="26" width="640" height="6" rx="3" class="decomp-track" />
-          <rect x="0" y="26" width="212" height="6" rx="3" class="decomp-progress" />
-          <circle class="decomp-knob" cx="212" cy="29" r="5" />
-          <text class="decomp-time" x="0" y="56">0:00</text>
-          <text class="decomp-time decomp-time-end" x="640" y="56">1:14:31</text>
-
-          <!-- AFTER: decomposed timeline -->
-          <text class="decomp-tag" x="0" y="104">After &middot; decomposed by meaning</text>
-
-          <!-- hairline ruler -->
-          <g class="decomp-ruler">
-            <text x="0"   y="124">0:00</text>
-            <text x="152" y="124">14:54</text>
-            <text x="314" y="124">29:48</text>
-            <text class="decomp-time-end" x="640" y="124">1:14:31</text>
-            <line x1="0" y1="132" x2="640" y2="132" />
-          </g>
-
-          <!-- segment pills -->
-          <g class="decomp-pill">
-            <rect x="0"   y="142" width="140" height="16" rx="8" />
-            <rect x="152" y="142" width="150" height="16" rx="8" class="is-match" />
-            <rect x="314" y="142" width="140" height="16" rx="8" />
-            <rect x="466" y="142" width="174" height="16" rx="8" />
-          </g>
-
-          <!-- labeled cards -->
-          <g class="decomp-card">
-            <rect x="0"   y="172" width="140" height="44" rx="8" />
-            <rect x="152" y="172" width="150" height="44" rx="8" class="is-match" />
-            <rect x="314" y="172" width="140" height="44" rx="8" />
-            <rect x="466" y="172" width="174" height="44" rx="8" />
-          </g>
-          <g class="decomp-card-title">
-            <text x="12"  y="192">No leader</text>
-            <text x="164" y="192" class="is-match">Spacing</text>
-            <text x="326" y="192">Falcon attack</text>
-            <text x="478" y="192">Roost &amp; models</text>
-          </g>
-          <g class="decomp-card-range">
-            <text x="12"  y="207">0:00 &ndash; 14:54</text>
-            <text x="164" y="207" class="is-match">14:54 &ndash; 29:48</text>
-            <text x="326" y="207">29:48 &ndash; 52:10</text>
-            <text x="478" y="207">52:10 &ndash; 1:14:31</text>
-          </g>
-
-          <!-- playhead, resting inside the matched segment -->
-          <g class="decomp-playhead">
-            <line x1="212" y1="136" x2="212" y2="166" />
-            <circle cx="212" cy="136" r="4" />
-          </g>
-
-          <!-- progress -->
-          <rect x="0" y="234" width="640" height="6" rx="3" class="decomp-track" />
-          <rect x="0" y="234" width="212" height="6" rx="3" class="decomp-progress" />
-        </svg>
+      <p class="cs-body-text">Prompted Find is grounded search built into the app&rsquo;s own Find. It retrieves the real passage instead of generating an answer.</p>
+      <div class="pf-seg2" role="radiogroup" aria-label="Try it: kind of search">
+        <div class="pf-seg2-in"><button role="radio" aria-checked="true" data-m="find">Find</button><button role="radio" aria-checked="false" data-m="pf">Prompted Find</button><i></i></div>
+      </div>
+      <figure class="pf-try" id="pfTry" aria-label="A paragraph with a find bar. With Find, the word back is matched once, in a sentence about the rope, which is not the answer. With Prompted Find, the question when did they decide to turn back lights up the two sentences that answer it, and you step between them.">
+        <div class="pf-bar">
+          <div class="pf-q"><span class="pf-mode"><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><circle cx="6.3" cy="6.3" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.8 9.8l3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="chev" width="7" height="5" viewBox="0 0 7 5" aria-hidden="true"><path d="M.8 1l2.7 2.6L6.2 1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><b class="pf-n">2</b></span><span class="pf-typed">back</span></div>
+          <div class="pf-nav2"><span class="pf-cnt">1 of 1</span><button aria-label="Previous match">&#8249;</button><button aria-label="Next match">&#8250;</button><b class="pf-n">3</b></div>
         </div>
-        <p class="decomp-hint">Scroll to see the full span &rarr;</p>
-        <figcaption class="decomp-caption">Same 74 minutes. Now it has addresses.</figcaption>
+        <p class="pf-text">By noon the wind had doubled. Mara glanced <mark class="w">back</mark> at the rope, already icing over. <mark data-k="0">Teo asked twice if they should head down.</mark> Mara looked up at the ridge for a long minute, <mark data-k="1">then said the summit could wait another year.<b class="pf-n">1</b></mark> Nobody argued. They reached the tent before dark.</p>
       </figure>
-
-      <p class="cs-body-text" style="margin-top:26px;">
-        A transcript gives you every word and no shape. A summary gives you shape and takes away the source.
-        Labeled segments give you both, and they give you somewhere to point.
-      </p>
+      <ol class="pf-why3">
+        <li><b class="pf-n">1</b><div><strong>Real, not generated.</strong> Lights up the passage that is already there.</div></li>
+        <li><b class="pf-n">2</b><div><strong>A familiar place.</strong> Lives in the search field you already use.</div></li>
+        <li><b class="pf-n">3</b><div><strong>You always decide.</strong> Shows every close match, and you pick one.</div></li>
+      </ol>
     </div>
 
+    <!-- ── Where it works: one clip per place, each built to match the real app. ── -->
     <div class="cs-section">
-      <p class="cs-label">Where else it works</p>
-      <p class="cs-body-text">
-        Anything long with no structure: podcasts, recorded meetings, interviews, legal proceedings.
-        The medium changes. The interaction stays the same.
-      </p>
-    </div>
+      <p class="cs-label">Applications</p>
 
-    <div class="cs-section">
-      <p class="cs-label">What&rsquo;s next</p>
-      <ul class="reflection-list">
-        <li><strong>Confidence on the timeline.</strong> Not every match is equally strong, and the timeline should show which are worth your time.</li>
-        <li><strong>Across a whole series.</strong> Ask once, search every video in a lecture series.</li>
-        <li><strong>Real embeddings.</strong> The interface is finished code. The understanding layer is simulated and drops out for real embeddings without changing a single interaction.</li>
-      </ul>
+      <div class="sf-chapter">
+        <div class="sf-head"><h2>Search inside a video</h2></div>
+        <p class="sf-line">Finds the moments that match your prompt, marks them on the timeline, and jumps to the one you pick.</p>
+        <video class="sf-video" data-clip="web" muted loop playsinline preload="none" poster="/assets/img/pf/web-light.jpg?v=16" width="1600" height="1000" aria-label="A YouTube page playing a talk about how flocks decide, with the transcript open beside it. In the transcript search field, Prompted Find is chosen instead of Exact words. The question how do they escape a predator is typed. Three lines from the transcript light up, none of them using those words, and three marks appear on the progress bar. Clicking the last one jumps the video to 34:05, where a hole opens in the flock around a falcon.">
+          <source src="/assets/video/pf-web-light.mp4?v=16" type="video/mp4" />
+        </video>
+        <p class="sf-ex">YouTube</p>
+      </div>
+
+      <div class="sf-chapter">
+        <div class="sf-head"><h2>Ask by voice</h2></div>
+        <p class="sf-line">Say what you are looking for. The matching scenes are marked on the timeline, and playback goes there.</p>
+        <video class="sf-video" muted loop playsinline preload="none" poster="/assets/img/pf/tv.jpg?v=4" width="1600" height="900" aria-label="A video playing in the Apple TV app, two roped climbers on a snow ridge in a storm. Siri hears: go back to when they find the map. The playback controls appear, two moments are marked in yellow on the timeline, and the playhead glides back from 1:12:30 to 41:12 with a preview of the scene above it. The video cuts to a contour map on a wooden table, lit by a lantern, with a compass and a red pencil.">
+          <source src="/assets/video/pf-tv.mp4?v=4" type="video/mp4" />
+        </video>
+        <p class="sf-ex">Apple TV</p>
+      </div>
+
+      <div class="sf-chapter">
+        <div class="sf-head"><h2>Search code by what it does</h2></div>
+        <p class="sf-line">Finds the code that does what you describe, across every file, even when the names give no hint.</p>
+        <video class="sf-video sf-bare sf-wide" data-clip="xcode" muted loop playsinline preload="none" poster="/assets/img/pf/xcode-light.jpg?v=16" width="1600" height="1000" aria-label="Xcode with a project open. Shift, Command and F are pressed, and the Find navigator opens with Prompted Find ready in the search field. The question where do failed uploads retry is typed. The results show 3 results in 2 files. Clicking the second result opens UploadQueue.swift at line 88, where the retry function is selected.">
+          <source src="/assets/video/pf-xcode-light.mp4?v=16" type="video/mp4" />
+        </video>
+        <p class="sf-ex">Xcode</p>
+      </div>
+
+      <div class="sf-chapter">
+        <div class="sf-head"><h2>Search what was said</h2></div>
+        <p class="sf-line">Finds the part of an episode you remember, even when you do not remember the words.</p>
+        <video class="sf-video sf-bare" data-clip="podcasts" muted loop playsinline preload="none" poster="/assets/img/pf/podcasts-light.jpg?v=16" width="1600" height="1000" aria-label="An episode playing in Podcasts on iPhone. Tapping the transcript button opens the transcript. Tapping search opens the find bar and keyboard. In the search options menu, Prompted Find is chosen next to Match Case and Whole Words. The question the part about magnets in their eyes is typed. Two passages are highlighted, about a protein in the retina and about covering the right eye, and the count reads 1 of 2, then 2 of 2.">
+          <source src="/assets/video/pf-podcasts-light.mp4?v=16" type="video/mp4" />
+        </video>
+        <p class="sf-ex">Podcasts on iPhone</p>
+      </div>
+
+      <div class="sf-chapter">
+        <div class="sf-head"><h2>Search a document</h2></div>
+        <p class="sf-line">Finds the sentences that answer your question, even when they use different words.</p>
+        <video class="sf-video sf-bare sf-wide" data-clip="preview" muted loop playsinline preload="none" poster="/assets/img/pf/preview-light.jpg?v=16" width="1600" height="1000" aria-label="Preview on a Mac with a research paper open. In the search field's menu, Prompted Find is chosen. The question how long did people sleep is typed. The sidebar shows two results, on pages 3 and 5, and the paper jumps to page 3, where the sentence about averaging 6.4 hours a night is highlighted. Clicking the second result shows page 5, where the sentence about resting less than six hours is highlighted.">
+          <source src="/assets/video/pf-preview-light.mp4?v=16" type="video/mp4" />
+        </video>
+        <p class="sf-ex">Preview</p>
+      </div>
+
     </div>
 
   </div>
@@ -471,96 +653,75 @@
   </footer>
 
   <script>
+    /* Clips come in a light and a dark version. Pick the one that matches, and follow the system if it changes. */
     (() => {
-      const stepper = document.getElementById('stepper');
-      if (!stepper) return;
-      const imgs = stepper.querySelectorAll('.stepper-frame img');
-      const tabs = stepper.querySelectorAll('.stepper-tab');
-      const spotWindow = document.getElementById('spot-window');
-      const spotBorder = document.getElementById('spot-border');
-      let current = 0;
-      let timer = null;
-      let hovered = false;
-
-      /* Measured from the live prototype at capture time, in the
-         stills' own 1424x880 space, so each frame lands on its subject. */
-      const spots = [
-        { x: 1006, y: 20,  w: 414,  h: 180, rx: 14 },
-        { x: 0,    y: 582, w: 1000, h: 112, rx: 12 },
-        { x: 1006, y: 20,  w: 414,  h: 430, rx: 14 }
-      ];
-
-      let anim = null;
-      let cur = { ...spots[0] };
-
-      function lerp(a, b, t) { return a + (b - a) * t; }
-
-      function setSpot(s) {
-        [spotWindow, spotBorder].forEach(el => {
-          el.setAttribute('x', s.x);
-          el.setAttribute('y', s.y);
-          el.setAttribute('width', s.w);
-          el.setAttribute('height', s.h);
-          el.setAttribute('rx', s.rx);
-        });
-      }
-
-      function animateTo(target) {
-        if (anim) cancelAnimationFrame(anim);
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          cur = { ...target }; setSpot(cur); return;
-        }
-        const from = { ...cur };
-        const start = performance.now();
-        const dur = 400;
-        function tick(now) {
-          const t = Math.min((now - start) / dur, 1);
-          const ease = 1 - Math.pow(1 - t, 4);
-          cur = {
-            x: lerp(from.x, target.x, ease),
-            y: lerp(from.y, target.y, ease),
-            w: lerp(from.w, target.w, ease),
-            h: lerp(from.h, target.h, ease),
-            rx: lerp(from.rx, target.rx, ease)
-          };
-          setSpot(cur);
-          if (t < 1) anim = requestAnimationFrame(tick);
-        }
-        anim = requestAnimationFrame(tick);
-      }
-
-      function goTo(i) {
-        current = i;
-        imgs.forEach((img, idx) => img.classList.toggle('is-active', idx === i));
-        tabs.forEach((tab, idx) => tab.classList.toggle('is-active', idx === i));
-        animateTo(spots[i]);
-      }
-
-      function advance() { goTo((current + 1) % imgs.length); }
-      function startTimer() {
-        stopTimer();
-        if (hovered) return;
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          timer = setInterval(advance, 3500);
-        }
-      }
-      function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
-
-      /* Pause while the reader is studying the stepper */
-      stepper.addEventListener('mouseenter', () => { hovered = true; stopTimer(); });
-      stepper.addEventListener('mouseleave', () => { hovered = false; startTimer(); });
-      stepper.addEventListener('focusin', () => { hovered = true; stopTimer(); });
-      stepper.addEventListener('focusout', () => { hovered = false; startTimer(); });
-
-      tabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => { goTo(idx); startTimer(); });
+      const mq = window.matchMedia('(prefers-color-scheme: dark)'), clips = [...document.querySelectorAll('video[data-clip]')];
+      const set = () => clips.forEach(v => {
+        const n = v.dataset.clip + (mq.matches ? '-dark' : '-light'), src = '/assets/video/pf-' + n + '.mp4?v=16'; if (v.dataset.on === n) return;
+        const first = !v.dataset.on, playing = !v.paused, t = v.currentTime; v.dataset.on = n; if (first && !mq.matches) return;
+        v.poster = '/assets/img/pf/' + n + '.jpg?v=16'; v.removeAttribute('src'); v.querySelector('source').src = src; v.load();
+        if (t > 0) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, { once: true }); if (playing) v.play().catch(() => {});
       });
+      set(); mq.addEventListener('change', set);
+    })();
 
-      new IntersectionObserver((entries) => {
-        entries.forEach(e => e.isIntersecting ? startTimer() : stopTimer());
-      }, { threshold: 0.3 }).observe(stepper);
+    /* Each chapter's clip plays while it is on screen and rests when it is not,
+       so only one moves at a time. With reduced motion, they wait and show controls. */
+    (() => {
+      const videos = [...document.querySelectorAll('.sf-video')];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        videos.forEach(v => { v.controls = true; });
+        return;
+      }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); });
+      }, { threshold: 0.55 });
+      videos.forEach(v => io.observe(v));
+    })();
 
-      setSpot(spots[0]);
+    /* Hero pills follow the montage and jump to a place when clicked: Video, Voice, Code, Podcast, PDF */
+    (() => {
+      const v = document.querySelector('.pf-hero'); if (!v) return;
+      const at = [0, 5, 10, 15, 20], s = [...document.querySelectorAll('.pf-steps .step')], pp = document.querySelector('.pf-steps .pp');
+      const PAUSE = pp.innerHTML, PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z"/></svg>';
+      const sync = () => { let i = 0; at.forEach((t, j) => { if (v.currentTime >= t - .2) i = j; }); s.forEach((e, j) => e.classList.toggle('on', j === i)); };
+      const icon = () => { pp.innerHTML = v.paused ? PLAY : PAUSE; pp.setAttribute('aria-label', v.paused ? 'Play the video' : 'Pause the video'); };
+      v.addEventListener('timeupdate', sync); v.addEventListener('play', icon); v.addEventListener('pause', icon);
+      let local = '';
+      const go = (t) => { v.currentTime = t; sync(); v.play().catch(() => {});
+        /* If the server ignores range requests the seek is dropped: load the file once into memory and seek there. */
+        setTimeout(async () => { if (local === v.dataset.on || Math.abs(v.currentTime - t) < 1) return; local = v.dataset.on;
+          const blob = await (await fetch(v.currentSrc)).blob(); v.src = URL.createObjectURL(blob);
+          v.addEventListener('loadedmetadata', () => { v.currentTime = t; v.play().catch(() => {}); }, { once: true }); }, 300); };
+      s.forEach((b, j) => b.addEventListener('click', () => go(at[j] + .05)));
+      pp.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+    })();
+
+    /* The idea: the switch on the page picks Find or Prompted Find. Find matches the word "back", in the wrong sentence.
+       Prompted Find takes the question and lights up the two sentences that answer it. It switches itself once when first seen. */
+    (() => {
+      const f = document.getElementById('pfTry'); if (!f) return;
+      const btn = [...document.querySelectorAll('.pf-seg2 button')], pill = document.querySelector('.pf-seg2 i');
+      const cnt = f.querySelector('.pf-cnt'), typed = f.querySelector('.pf-typed'), kind = { set textContent(v) {} };
+      const [prev, next] = f.querySelectorAll('.pf-nav2 button'), marks = [...f.querySelectorAll('mark[data-k]')];
+      const Q = 'when did they decide to turn back?', still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let on = false, cur = 1, touched = false, timer;
+      const type = (txt) => { clearInterval(timer); if (still) { typed.textContent = txt; return; } let i = 0; typed.textContent = ''; timer = setInterval(() => { typed.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(timer); }, 28); };
+      const draw = (animate) => {
+        const b = btn[on ? 1 : 0]; pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+        btn.forEach((x, j) => x.setAttribute('aria-checked', String(j === (on ? 1 : 0))));
+        f.classList.toggle('on', on); kind.textContent = on ? 'Prompted Find' : 'Find';
+        marks.forEach((m, j) => m.classList.toggle('cur', on && j === cur));
+        cnt.textContent = on ? (cur + 1) + ' of 2' : '1 of 1';
+        if (animate) type(on ? Q : 'back'); else typed.textContent = on ? Q : 'back';
+      };
+      btn.forEach((b, j) => b.addEventListener('click', () => { touched = true; if (on !== (j === 1)) { on = j === 1; draw(true); } }));
+      const step = () => { if (on) { cur = (cur + 1) % 2; draw(false); } };
+      prev.addEventListener('click', step); next.addEventListener('click', step);
+      draw(false); addEventListener('resize', () => draw(false));
+      if (still || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => { if (!touched) { on = true; draw(true); } }, 1200); } }, { threshold: .7 });
+      io.observe(f);
     })();
   </script>
 </body>
