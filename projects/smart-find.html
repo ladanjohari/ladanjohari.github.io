@@ -273,6 +273,19 @@
   </footer>
 
   <script>
+    /* The header video has a light and a dark version; it follows the system setting, also when it changes. */
+    (() => {
+      const v = document.querySelector('.pf-hero'); if (!v) return;
+      const mq = window.matchMedia('(prefers-color-scheme: dark)'), [mov, webm] = v.querySelectorAll('source');
+      const set = () => {
+        const d = mq.matches ? '-dark' : '', on = d || 'light'; if (v.dataset.on === on) return;
+        const first = !v.dataset.on; v.dataset.on = on; if (first && !d) return;
+        const playing = !v.paused; v.poster = '/assets/img/smart-find/hero' + d + '.png?v=5';
+        mov.src = '/assets/video/sf-hero' + d + '.mov?v=5'; webm.src = '/assets/video/sf-hero' + d + '.webm?v=5'; v.load();
+        if (playing || first) v.play().catch(() => {});
+      };
+      set(); mq.addEventListener('change', set);
+    })();
     /* Each video plays while it is on screen and rests when it is not, so only one moves at a time.
        A small button on each lets the reader pause or play it; once they pause one, scrolling does not restart it.
        With reduced motion, nothing starts on its own. */
