@@ -74,17 +74,6 @@
       font-size: 1rem; color: var(--mid);
       line-height: 1.65; margin-bottom: 20px; max-width: 520px;
     }
-    .cs-meta {
-      display: flex; align-items: center; gap: 14px;
-      font-size: 0.78rem; color: var(--mid);
-      padding-bottom: 40px; border-bottom: 1px solid var(--rule);
-      flex-wrap: wrap;
-    }
-    .cs-meta .sep { color: var(--rule); }
-    .cs-meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
-    @media (hover: hover) and (pointer: fine) {
-      .cs-meta a:hover { text-decoration: underline; }
-    }
 
     /* ── Hero media ── */
     .video-hero { max-width: 700px; margin: 0 auto; padding: 40px 28px 0; }
@@ -155,20 +144,8 @@
       .pf-footer { flex-direction: column; gap: 14px; align-items: flex-start; padding-left: 20px; padding-right: 20px; }
     }
 
-    /* ── Hero: the idea in one picture. What the Mac calls a thing, and what it is. ── */
     .sf { --card: #FFFFFF; --soft: #EEEDE9; }
     @media (prefers-color-scheme: dark) { .sf { --card: #1F1F1F; --soft: #2A2A2A; } }
-    .sf-names { border: 1px solid var(--rule); border-radius: 12px; background: var(--card); overflow: hidden; }
-    .sf-names > div { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 13px 18px; }
-    .sf-names > div + div { border-top: 1px solid var(--rule); }
-    .sf-names .top { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); padding-top: 12px; padding-bottom: 11px; background: var(--bg); }
-    .sf-names em { font-style: normal; font-size: 13px; color: var(--mid); }
-    .sf-names s { text-decoration: none; font-size: 13px; color: var(--mid); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sf-names b { font-size: 0.925rem; font-weight: 600; color: var(--ink); }
-    @media (max-width: 540px) {
-      .sf-names > div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 14px; }
-      .sf-names .top { display: none; }
-    }
 
     /* ── The series: one chapter per pile ── */
     .sf-chapter { margin-top: 40px; }
@@ -176,31 +153,32 @@
     .sf-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
     .sf-head h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
     .sf-head span { font-size: 0.925rem; color: var(--mid); }
-    .sf-tag { margin-left: auto; font-size: 11.5px; font-weight: 500; color: var(--mid); border: 1px solid var(--rule); border-radius: 11px; padding: 2px 9px; white-space: nowrap; }
     .sf-line { margin-top: 6px; font-size: 0.925rem; line-height: 1.7; color: var(--mid); max-width: 560px; }
     .sf-video { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 12px; border: 1px solid var(--rule); background: var(--hover-row); }
-    .sf-facts { margin-top: 14px; border-top: 1px solid var(--rule); }
-    .sf-facts > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-    .sf-facts dt { font-size: 13px; font-weight: 500; color: var(--mid); }
-    .sf-facts dd { font-size: 0.925rem; line-height: 1.6; color: var(--ink); }
     .sf-more { display: inline-block; margin-top: 12px; font-size: 0.875rem; font-weight: 500; color: var(--accent); text-decoration: none; }
     @media (hover: hover) and (pointer: fine) { .sf-more:hover { text-decoration: underline; } }
-    @media (max-width: 540px) { .sf-facts > div { grid-template-columns: 1fr; gap: 2px; } .sf-tag { margin-left: 0; } }
 
-    /* ── The same rules in all three ── */
-    .sf-rules { list-style: none; margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .sf-rules b { display: block; font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.45; color: var(--ink); }
-    .sf-rules span { display: block; margin-top: 4px; font-size: 0.925rem; line-height: 1.6; color: var(--mid); }
-    @media (max-width: 640px) { .sf-rules { grid-template-columns: 1fr; gap: 18px; } }
 
-    /* ── What could join the series ── */
-    .sf-next { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .sf-next > div { border: 1px solid var(--rule); border-radius: 10px; background: var(--card); padding: 14px; }
-    .sf-next b { display: block; font-size: 0.925rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
-    .sf-next i { display: block; font-style: normal; font-size: 11.5px; color: var(--mid); margin-top: 1px; }
-    .sf-next span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--mid); }
-    @media (max-width: 640px) { .sf-next { grid-template-columns: 1fr; } }
 
+    .sf-ex { margin-top: 10px; font-size: 0.8rem; color: var(--mid); text-align: center; }
+    .pf-n { flex: none; min-width: 14px; font-size: 0.875rem; font-weight: 600; font-style: normal; line-height: 1.6; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .pf-why3 { list-style: none; margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pf-why3 li { display: flex; gap: 10px; font-size: 0.875rem; line-height: 1.6; color: var(--mid); }
+    .pf-why3 li .pf-n { margin-top: 0; }
+    .pf-why3 strong { display: block; color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) { .pf-why3 { grid-template-columns: 1fr; gap: 12px; } }
+    html, body { overflow-x: clip; }
+    .sf-video.pf-hero { border: 0; border-radius: 0; background: none; position: relative; left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); max-width: none; margin: 8px 0 0; }
+    .sf-vwrap { position: relative; margin-top: 16px; }
+    .sf-vwrap > .sf-video { margin-top: 0; }
+    .sf-vwrap.is-hero { left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); margin: 8px 0 0; }
+    .sf-vwrap.is-hero > .pf-hero { left: 0; transform: none; width: 100%; margin: 0; }
+    .sf-pp { position: absolute; right: 12px; bottom: 12px; width: 30px; height: 30px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+      color: #fff; background: rgba(17,17,17,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: .85; transition: opacity .2s ease, transform .15s ease; }
+    .sf-vwrap.is-hero .sf-pp { right: 4.5%; bottom: 5%; }
+    .sf-pp:active { transform: scale(.92); }
+    .sf-pp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) { .sf-pp:hover { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -213,24 +191,16 @@
   <div class="cs-header">
     <h1 class="cs-title">Smart Find</h1>
     <p class="cs-descriptor">
-      The Mac can now read what things are. So it can sort them, name them and find them for you.
+      Sort anything on your Mac with just one click.
     </p>
-    <div class="cs-meta">
-      <span>2026</span>
-      <span class="sep">/</span>
-      <span>A series &middot; Three explorations for macOS</span>
-    </div>
   </div>
 
   <!-- ── Hero: the idea in one picture. ── -->
   <div class="video-hero sf">
-    <div class="sf-names" role="table" aria-label="What the Mac calls four things, and what each one is">
-      <div class="top" role="row"><span role="columnheader"></span><span role="columnheader">What the Mac calls it</span><span role="columnheader">What it is</span></div>
-      <div role="row"><em role="cell">A window</em><s role="cell">Untitled 3</s><b role="cell">A chart of hours slept</b></div>
-      <div role="row"><em role="cell">A screenshot</em><s role="cell">Screenshot 2026-09-18 at 10.02.31</s><b role="cell">Dentist invoice</b></div>
-      <div role="row"><em role="cell">Five tabs</em><s role="cell">Wikipedia, Wikipedia, Wikipedia&hellip;</s><b role="cell">Lisbon travel</b></div>
-      <div role="row"><em role="cell">A moment in a video</em><s role="cell">01:42:10</s><b role="cell">The part about landing on Mars</b></div>
-    </div>
+    <video class="sf-video pf-hero" muted loop playsinline preload="auto" poster="/assets/img/smart-find/hero.png?v=5" width="1380" height="940" aria-label="Three things with the names a Mac gives them: a window called Untitled 3, a screenshot named by its date, and five tabs all called Wikipedia. Sort is clicked, and each gets the name of what it is: A chart of hours slept, Dentist invoice, Lisbon travel.">
+      <source src="/assets/video/sf-hero.mov?v=5" type='video/quicktime; codecs="hvc1"' />
+      <source src="/assets/video/sf-hero.webm?v=5" type="video/webm" />
+    </video>
   </div>
 
   <div class="cs-body sf">
@@ -238,10 +208,12 @@
     <!-- ── The idea ── -->
     <div class="cs-section">
       <p class="cs-label">The idea</p>
-      <p class="lead-claim">Computers name things by rule: a date, a counter, the word Untitled.</p>
-      <p class="cs-body-text">
-        That made sense when a computer could not tell what a thing was. Now it can read a page, a picture or a window, so sorting and finding can be its job. The three pieces below are one idea in three places.
-      </p>
+      <p class="cs-body-text">Your Mac names things by rule: a date, a number, or just Untitled. Now it can read what is inside, so it can sort and name things for you. Here is the same idea in three places.</p>
+      <ol class="pf-why3">
+        <li><b class="pf-n">1</b><div><strong>Where things are.</strong> Works in the browser, Finder and Spotlight.</div></li>
+        <li><b class="pf-n">2</b><div><strong>One action only.</strong> A press, a click or a few words.</div></li>
+        <li><b class="pf-n">3</b><div><strong>Yours stays yours.</strong> Only changes names and groups a machine made.</div></li>
+      </ol>
     </div>
 
     <!-- ── The series: three chapters, each with the one design decision that shapes it. ── -->
@@ -249,72 +221,39 @@
       <p class="cs-label">The series</p>
 
       <div class="sf-chapter">
-        <div class="sf-head"><h2>Tabs</h2><span>in Starling, a browser</span><span class="sf-tag">Coded prototype</span></div>
+        <div class="sf-head"><h2>Tabs</h2></div>
         <p class="sf-line">Too many tabs? One press, and they sort into named groups.</p>
-        <video class="sf-video" muted loop playsinline preload="none" poster="/assets/img/smart-find/tabs.jpg" width="1600" height="1004" aria-label="A browser with 16 unsorted tabs. Organize is pressed and the tabs move into five named groups.">
-          <source src="/assets/video/starling-demo.mp4" type="video/mp4" />
+        <video class="sf-video" muted loop playsinline preload="none" poster="/assets/img/smart-find/tabs-desktop.jpg?v=2" width="1600" height="1000" aria-label="A browser window on a Mac desktop with 16 unsorted tabs. Organize is pressed and the tabs move into five named groups. One group is renamed, and pressing Organize again keeps that name.">
+          <source src="/assets/video/starling-desktop.mp4?v=5" type="video/mp4" />
         </video>
-        <dl class="sf-facts">
-          <div><dt>Design decision</dt><dd>Groups you name stay yours. Pressing again only re-sorts the groups it made.</dd></div>
-        </dl>
+        <p class="sf-ex">Starling, a browser</p>
         <a class="sf-more" href="/projects/starling.html">Read the full case study &rarr;</a>
       </div>
 
 
       <div class="sf-chapter">
-        <div class="sf-head"><h2>Screenshots</h2><span>in Finder</span><span class="sf-tag">Coded prototype</span></div>
+        <div class="sf-head"><h2>Screenshots</h2></div>
         <p class="sf-line">Too many screenshots? One click, and each one gets a real name.</p>
         <video class="sf-video" muted loop playsinline preload="none" poster="/assets/img/smart-find/screenshots.jpg" width="1600" height="1000" aria-label="A Finder window full of files called Screenshot and a date. One click, and each gets a real name. Then they sort into groups.">
-          <source src="/assets/video/magpie-demo.mp4" type="video/mp4" />
+          <source src="/assets/video/magpie-demo.mp4?v=5" type="video/mp4" />
         </video>
-        <dl class="sf-facts">
-          <div><dt>Design decision</dt><dd>It is one button in the bar Finder already has. There is no new app to open.</dd></div>
-        </dl>
+        <p class="sf-ex">Finder</p>
       </div>
 
 
       <div class="sf-chapter">
-        <div class="sf-head"><h2>Windows</h2><span>in Spotlight</span><span class="sf-tag">Concept</span></div>
+        <div class="sf-head"><h2>Windows</h2></div>
         <p class="sf-line">Too many windows? Type what you remember, and the right one comes to the front.</p>
         <video class="sf-video" muted loop playsinline preload="none" poster="/assets/img/smart-find/windows.jpg" width="1600" height="982" aria-label="A desktop with many overlapping windows. A search panel opens, a few words are typed, and the matching window comes to the front.">
-          <source src="/assets/video/kestrel-demo.mp4" type="video/mp4" />
+          <source src="/assets/video/kestrel-demo.mp4?v=5" type="video/mp4" />
         </video>
-        <dl class="sf-facts">
-          <div><dt>Design decision</dt><dd>Each match says why it was picked, because a title like IMG_2291.pdf cannot.</dd></div>
-        </dl>
+        <p class="sf-ex">Spotlight</p>
       </div>
 
     </div>
 
-    <!-- ── The same rules in all three ── -->
-    <div class="cs-section">
-      <p class="cs-label">The same rules in all three</p>
-      <ul class="sf-rules">
-        <li><b>It lives where the things already are.</b><span>The browser, Finder, Spotlight. Nobody opens a separate app to tidy up.</span></li>
-        <li><b>One action, then it gets out of the way.</b><span>A press, a click or a few words. No settings to learn first.</span></li>
-        <li><b>What you named stays yours.</b><span>It only touches the names and groups a machine made.</span></li>
-      </ul>
-    </div>
 
-    <!-- ── What could join the series: one to sort, one to name, one to find. Not built, so it says "could". ── -->
-    <div class="cs-section">
-      <p class="cs-label">What could join the series</p>
-      <p class="lead-claim">The same idea could work on any pile that gets a name nobody chose.</p>
-      <div class="sf-next">
-        <div><b>Downloads</b><i>in Finder</i><span>A folder nobody cleans. Sort it by what the files are about, like invoices or fonts.</span></div>
-        <div><b>Notes</b><i>in Notes</i><span>Dozens of notes called New Note. Give each a title that says what is inside.</span></div>
-        <div><b>Messages</b><i>in Messages</i><span>Find the message where someone sent an address, without knowing a word from it.</span></div>
-      </div>
-    </div>
 
-    <!-- ── Where it started ── -->
-    <div class="cs-section">
-      <p class="cs-label">Where it started</p>
-      <p class="cs-body-text">
-        The first version of this idea was for video. PromptedFind finds a moment in a long talk by what you remember about it, not by its timestamp.
-      </p>
-      <a class="sf-more" href="/projects/promptedfind.html">See PromptedFind &rarr;</a>
-    </div>
 
   </div>
 
@@ -334,16 +273,28 @@
   </footer>
 
   <script>
-    /* Each chapter's video plays while it is on screen and rests when it is not,
-       so only one moves at a time. With reduced motion, they wait and show controls. */
+    /* Each video plays while it is on screen and rests when it is not, so only one moves at a time.
+       A small button on each lets the reader pause or play it; once they pause one, scrolling does not restart it.
+       With reduced motion, nothing starts on its own. */
     (() => {
       const videos = [...document.querySelectorAll('.sf-video')];
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-        videos.forEach(v => { v.controls = true; });
-        return;
-      }
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+      const PLAY = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.2 6z" fill="currentColor"/></svg>';
+      const PAUSE = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.5h2.3v9H2.6zM7.1 1.5h2.3v9H7.1z" fill="currentColor"/></svg>';
+      videos.forEach(v => {
+        const wrap = document.createElement('div');
+        wrap.className = 'sf-vwrap' + (v.classList.contains('pf-hero') ? ' is-hero' : '');
+        v.before(wrap); wrap.appendChild(v);
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sf-pp';
+        const show = () => { const on = !v.paused; b.innerHTML = on ? PAUSE : PLAY; b.setAttribute('aria-label', on ? 'Pause video' : 'Play video'); };
+        b.addEventListener('click', () => { if (v.paused) { v.dataset.user = ''; v.play().catch(() => {}); } else { v.dataset.user = 'paused'; v.pause(); } });
+        v.addEventListener('play', show); v.addEventListener('pause', show);
+        wrap.appendChild(b); show();
+      });
+      if (still) return;
       const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); });
+        entries.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.dataset.user !== 'paused') v.play().catch(() => {}); } else v.pause(); });
       }, { threshold: 0.55 });
       videos.forEach(v => io.observe(v));
     })();
