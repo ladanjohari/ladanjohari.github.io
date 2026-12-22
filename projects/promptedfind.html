@@ -665,6 +665,21 @@
       set(); mq.addEventListener('change', set);
     })();
 
+    /* The header video has a light and a dark version too; it follows the system setting, also when it changes. */
+    (() => {
+      const v = document.querySelector('.pf-hero'); if (!v) return;
+      const mq = window.matchMedia('(prefers-color-scheme: dark)'), [mov, webm] = v.querySelectorAll('source');
+      const set = () => {
+        const d = mq.matches ? '-dark' : '', on = d || 'light'; if (v.dataset.on === on) return;
+        const first = !v.dataset.on; v.dataset.on = on; if (first && !d) return;
+        const playing = !v.paused, t = v.currentTime; v.poster = '/assets/img/pf/hero' + d + '.png?v=17';
+        v.removeAttribute('src'); mov.src = '/assets/video/pf-hero' + d + '.mov?v=17'; webm.src = '/assets/video/pf-hero' + d + '.webm?v=17'; v.load();
+        if (t > 0) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, { once: true });
+        if (playing || first) v.play().catch(() => {});
+      };
+      set(); mq.addEventListener('change', set);
+    })();
+
     /* Each chapter's clip plays while it is on screen and rests when it is not,
        so only one moves at a time. With reduced motion, they wait and show controls. */
     (() => {

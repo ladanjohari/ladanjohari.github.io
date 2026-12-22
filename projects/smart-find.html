@@ -197,9 +197,9 @@
 
   <!-- ── Hero: the idea in one picture. ── -->
   <div class="video-hero sf">
-    <video class="sf-video pf-hero" muted loop playsinline preload="auto" poster="/assets/img/smart-find/hero.png?v=5" width="1380" height="940" aria-label="Three things with the names a Mac gives them: a window called Untitled 3, a screenshot named by its date, and five tabs all called Wikipedia. Sort is clicked, and each gets the name of what it is: A chart of hours slept, Dentist invoice, Lisbon travel.">
-      <source src="/assets/video/sf-hero.mov?v=5" type='video/quicktime; codecs="hvc1"' />
-      <source src="/assets/video/sf-hero.webm?v=5" type="video/webm" />
+    <video class="sf-video pf-hero" muted loop playsinline preload="auto" poster="/assets/img/smart-find/hero.png?v=6" width="1380" height="940" aria-label="Three things with the names a Mac gives them: a window called Untitled 3, a screenshot named by its date, and five tabs all called Wikipedia. Sort is clicked, and each gets the name of what it is: A chart of hours slept, Dentist invoice, Lisbon travel.">
+      <source src="/assets/video/sf-hero.mov?v=6" type='video/quicktime; codecs="hvc1"' />
+      <source src="/assets/video/sf-hero.webm?v=6" type="video/webm" />
     </video>
   </div>
 
@@ -273,17 +273,19 @@
   </footer>
 
   <script>
-    /* The header video has a light and a dark version; it follows the system setting, also when it changes. */
+    /* Every video has a light and a dark version (file-dark.mp4 next to file.mp4, the same for posters),
+       recorded with each app in dark mode. They follow the system setting, also when it changes. */
     (() => {
-      const v = document.querySelector('.pf-hero'); if (!v) return;
-      const mq = window.matchMedia('(prefers-color-scheme: dark)'), [mov, webm] = v.querySelectorAll('source');
-      const set = () => {
-        const d = mq.matches ? '-dark' : '', on = d || 'light'; if (v.dataset.on === on) return;
+      const mq = window.matchMedia('(prefers-color-scheme: dark)'), dark = u => u.replace(/(\.\w+)(\?|$)/, '-dark$1$2');
+      const vids = [...document.querySelectorAll('.sf-video')].map(v => ({ v, poster: v.getAttribute('poster'), srcs: [...v.querySelectorAll('source')].map(e => [e, e.getAttribute('src')]) }));
+      const set = () => vids.forEach(({ v, poster, srcs }) => {
+        const d = mq.matches, on = d ? 'dark' : 'light'; if (v.dataset.on === on) return;
         const first = !v.dataset.on; v.dataset.on = on; if (first && !d) return;
-        const playing = !v.paused; v.poster = '/assets/img/smart-find/hero' + d + '.png?v=5';
-        mov.src = '/assets/video/sf-hero' + d + '.mov?v=5'; webm.src = '/assets/video/sf-hero' + d + '.webm?v=5'; v.load();
-        if (playing || first) v.play().catch(() => {});
-      };
+        const playing = !v.paused, t = v.currentTime;
+        v.poster = d ? dark(poster) : poster; srcs.forEach(([e, u]) => { e.src = d ? dark(u) : u; }); v.load();
+        if (t > 0) v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(t, v.duration - .1); }, { once: true });
+        if (playing) v.play().catch(() => {});
+      });
       set(); mq.addEventListener('change', set);
     })();
     /* Each video plays while it is on screen and rests when it is not, so only one moves at a time.
