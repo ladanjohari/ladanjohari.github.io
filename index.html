@@ -69,7 +69,7 @@
     .hero-desc.hero-line { animation-delay: 0.1s; }
         @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
 
-    .section-label { font-size: 0.68rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+    .section-label { font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
 
     /* ── Selected Work: one row of pictures, one row of names, one number that moves both ── */
     .sw { container-type: inline-size; margin: 24px 0 80px; }
@@ -94,7 +94,7 @@
     .sw-all:active { transform: scale(.97); }
     .sw-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) { .sw-all:hover { background: var(--ink); color: var(--bg); } }
-    @media (max-width: 640px) { .sw { margin-bottom: 64px; } .sw-line { min-height: 62px; } .sw-stage { --pk: 24px; --gp: 8px; } .sw-go svg { width: 18px; height: 18px; } }
+    @media (max-width: 640px) { .sw { margin-bottom: 64px; } .sw-line { min-height: 62px; } .sw-stage { --pk: 24px; --gp: 8px; } .sw-go svg { width: 18px; height: 18px; } .sw-go { width: 44px; } .sw-go.p { padding-right: 12px; } .sw-go.n { padding-left: 12px; } }
     @media (prefers-reduced-motion: reduce) { .sw-card img, .sw-go svg, .sw-all { transition: none; } }
 
     .wf-step:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
@@ -102,6 +102,15 @@
       outline: none; border-radius: 3px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
     }
 
+
+    /* Small text links get a bigger area to tap; nothing moves */
+    .nav-name, .elsewhere-text a, .about-strip .about-tease a { position: relative; }
+    .nav-name::after, .elsewhere-text a::after, .about-strip .about-tease a::after { content: ""; position: absolute; inset: -13px -10px; }
+    .elsewhere-text a::after { inset: -6px -10px; }
+    .lab .sheet .src a { padding: 6px 0; }
+    /* Increase Contrast, in the system settings: darker grey and regular weight */
+    @media (prefers-contrast: more) { :root { --mid: #3D3D3D; --rule: #8A8A86; } body, .nav-name, .hero-desc strong, .lab .mini .w, .lab .wall h2 { font-weight: 400; } .sw-card img { opacity: .5; } }
+    @media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root { --mid: #D0D0D0; --rule: #7A7A7A; } }
 
     .workflow-section { margin-top: 40px; }
     .wf-track { display: flex; margin-top: 18px; border: 1px solid var(--rule); border-radius: 8px 8px 0 0; overflow: hidden; }
@@ -1220,7 +1229,7 @@
     else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
   });
   function fromHash() { var h = location.hash.indexOf("#lab-") === 0 ? location.hash.slice(5) : ""; for (var i = 0; i < ALL.length; i++) if (key(ALL[i][0]) === h) return ALL[i]; return null; }
-  window.addEventListener("popstate", function () { var pc = fromHash(); pushed = false; if (pc) openPop(pc, home(pc), false); else if (!pop.hidden) hide(); });
+  window.addEventListener("popstate", function () { var pc = fromHash(); pushed = false; if (pc) openPop(pc, home(pc), false); else { if (!pop.hidden) hide(); if (location.hash === "#all-work") { if (wall.hidden) openWall(false); wallPushed = true; } else if (!wall.hidden) { wallPushed = false; closeWall(); } } });
 
   // the pill takes the card colour, or its accent when the card colour would vanish on a dark page
   var dark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -1302,12 +1311,15 @@
   }
   function drawWall() { grid.innerHTML = ""; tiles = ALL.map(tile); tiles.forEach(function (t) { grid.appendChild(t); }); fit(); }
   function fit() { if (tiles[0] && tiles[0].offsetWidth) grid.style.setProperty("--k", tiles[0].offsetWidth / 228); }
+  var wallPushed = false;
+  function openWall(push) { wall.hidden = false; document.documentElement.classList.add("walled"); drawWall(); if (push) { history.pushState({ wall: 1 }, "", "#all-work"); wallPushed = true; } wall.querySelector(".cl").focus({ preventScroll: true }); }
+  function leaveWall() { if (wallPushed) { wallPushed = false; closeWall(); history.back(); } else { closeWall(); if (location.hash === "#all-work") history.replaceState(null, "", location.pathname); } }
   function closeWall() { wall.hidden = true; document.documentElement.classList.remove("walled"); allBtn.focus({ preventScroll: true }); }
-  if (allBtn) allBtn.addEventListener("click", function () { wall.hidden = false; document.documentElement.classList.add("walled"); drawWall(); wall.querySelector(".cl").focus({ preventScroll: true }); });
-  wall.querySelector(".cl").addEventListener("click", closeWall);
+  if (allBtn) allBtn.addEventListener("click", function () { openWall(true); });
+  wall.querySelector(".cl").addEventListener("click", leaveWall);
   document.addEventListener("keydown", function (e) {
     if (wall.hidden || !pop.hidden || e.defaultPrevented) return;
-    if (e.key === "Escape") { closeWall(); return; } if (e.key !== "Tab") return;
+    if (e.key === "Escape") { leaveWall(); return; } if (e.key !== "Tab") return;
     var a = wall.querySelector(".cl"), z = tiles[tiles.length - 1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
@@ -1319,7 +1331,7 @@
   }
   build();
   if (dark.addEventListener) dark.addEventListener("change", function () { var c = row.cur; build(); row.go(c, true); if (!wall.hidden && pop.hidden) drawWall(); });
-  var start = fromHash(); if (start) openPop(start, home(start), false);
+  var start = fromHash(); if (start) openPop(start, home(start), false); else if (location.hash === "#all-work") openWall(false);
   var lw = window.innerWidth, rt; window.addEventListener("resize", function () { fit(); if (window.innerWidth === lw) return; lw = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { var c = row.cur; build(); row.go(c, true); }, 200); });
     })();
   </script>
