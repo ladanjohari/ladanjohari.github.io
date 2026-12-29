@@ -253,7 +253,12 @@
     @keyframes scrimIn { from { opacity: 0; } }
     @keyframes sheetIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
     /* the open card turns over into the pop-up: .ff is its front, the sheet is its back */
-    .lab .pop { perspective: 2200px; }
+    .lab .pop { perspective: 2200px; overflow: hidden; overflow: clip; }
+    /* the piece you just left, sliding out; the shelf behind stays still meanwhile */
+    .lab .gh { position: absolute; pointer-events: none; }
+    .lab .gh .sheet { width: 100%; height: 100%; max-height: none; }
+    .lab .gh * { animation: none !important; transition: none !important; }
+    .lab .shelf.still .spine, .lab .shelf.still .spine * { transition: none !important; }
     .lab .fw { position: relative; width: min(540px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; }
     .lab .fw .sheet { width: 100%; min-height: 0; }
     .lab .pop.flip .sheet { animation: none !important; }
@@ -266,7 +271,7 @@
     /* back and next: in the grey on each side, or in the header when there is no grey */
     .lab .step { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
     .lab .step svg { width: 18px; height: 18px; }
-    .lab .step.side { position: absolute; top: 50%; margin-top: -24px; left: calc(50% - 270px - 76px); box-shadow: 0 0 0 1px var(--rule); }
+    .lab .step.side { position: absolute; z-index: 2; top: 50%; margin-top: -24px; left: calc(50% - 270px - 76px); box-shadow: 0 0 0 1px var(--rule); }
     .lab .step.side[data-step="1"] { left: auto; right: calc(50% - 270px - 76px); }
     .lab .step.in { display: none; flex: none; width: 40px; height: 44px; margin: 0 -6px; background: transparent; }
     .lab .step:active { transform: scale(.94); }
@@ -1316,6 +1321,7 @@
     turning.onfinish = function () { turning = null; flat(); };
   }
   function unflip() {
+    clear();
     pop.classList.add("closing"); front(flipB); pop.animate([{ backgroundColor: getComputedStyle(pop).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: 520 });
     turning = fw.animate([{ transform: "none" }, { transform: pose(flipB) + " rotateY(-180deg)" }], { duration: 520, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" });
     turning.onfinish = finish;
@@ -1324,14 +1330,31 @@
   function step(d) {
     if (pop.hidden || pop.classList.contains("closing")) return;
     if (turning) { turning.onfinish = null; turning.cancel(); turning = null; flat(); }
-    var focus = document.activeElement, i = (row.cur + d + N) % N, b = row.items[i];
-    row.go(i, true); if (flipB) { flipB.classList.remove("away"); flipB = b; b.classList.add("away"); }
+    var focus = document.activeElement, i = (row.cur + d + N) % N, b = row.items[i], move = !reduce && fw.animate, old = move && leave(), shelf = b.parentNode;
+    shelf.classList.add("still"); row.go(i, true); b._s.stop(); if (flipB) { flipB.classList.remove("away"); flipB = b; b.classList.add("away"); }
+    void shelf.offsetWidth; shelf.classList.remove("still");
     pop.classList.add("flip"); openPop(PIECES[i], b, false); history.replaceState({ lab: key(PIECES[i][0]) }, "", "#lab-" + key(PIECES[i][0]));
     if (focus && focus.matches && focus.matches(".step")) focus.focus({ preventScroll: true });
-    if (!reduce && fw.animate) fw.animate([{ opacity: 0, transform: "translate3d(" + d * 36 + "px,0,0)" }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.22,1,.36,1)" });
+    if (move) pass(d, old);
+  }
+  // one card slides out while the next slides in, both on the same curve; a quick second click starts from where they are
+  var passing = null;
+  function clear() { if (passing) { passing.cancel(); passing = null; } pop.querySelectorAll(".gh").forEach(function (x) { x.remove(); }); }
+  function leave() {
+    var now = getComputedStyle(fw), m = new DOMMatrix(now.transform === "none" ? "" : now.transform), o = +now.opacity, w = fw.offsetWidth, h = fw.offsetHeight, top = fw.offsetTop, left = fw.offsetLeft, y = document.getElementById("labPopB").scrollTop;
+    clear(); var g = document.createElement("div"), c = sheet.cloneNode(true); g.className = "gh"; g.setAttribute("aria-hidden", "true"); g.inert = true;
+    c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(function (x) { x.removeAttribute("id"); });
+    g.style.cssText = "left:" + left + "px;top:" + top + "px;width:" + w + "px;height:" + h + "px"; g.appendChild(c); pop.insertBefore(g, fw); c.querySelector(".scroll").scrollTop = y;
+    return { el: g, x: m.m41, o: o, w: w };
+  }
+  function pass(d, old) {
+    var far = old.w + 40, t = { duration: 480, easing: "cubic-bezier(.3,.7,.1,1)", fill: "both" };
+    old.el.animate([{ transform: "translate3d(" + old.x + "px,0,0)", opacity: old.o }, { opacity: old.o, offset: .6 }, { transform: "translate3d(" + -d * far + "px,0,0)", opacity: 0 }], t);
+    passing = fw.animate([{ transform: "translate3d(" + (d * far + old.x) + "px,0,0)", opacity: 0 }, { opacity: 1, offset: .3 }, { transform: "none", opacity: 1 }], t);
+    passing.onfinish = clear;
   }
   pop.querySelectorAll(".step").forEach(function (b) { b.addEventListener("click", function () { step(+b.dataset.step); }); });
-  function settle() { if (turning) { turning.onfinish = null; turning.cancel(); turning = null; } flat(); if (flipB) flipB.classList.remove("away"); flipB = null; pop.classList.remove("flip", "closing"); }
+  function settle() { clear(); if (turning) { turning.onfinish = null; turning.cancel(); turning = null; } flat(); if (flipB) flipB.classList.remove("away"); flipB = null; pop.classList.remove("flip", "closing"); }
   function hide() { clearTimeout(ptimer); pop.hidden = true; document.documentElement.style.overflow = ""; document.getElementById("labPopB").innerHTML = ""; settle(); if (last) last.focus({ preventScroll: true }); }
   function closePop() {
     if (pop.hidden) return;
@@ -1343,14 +1366,14 @@
     else if (location.hash.indexOf("#lab-") === 0) history.replaceState(null, "", location.pathname);
   }
   document.getElementById("labPopX").addEventListener("click", closePop);
-  pop.addEventListener("click", function (e) { if (!sheet.contains(e.target) && !e.target.closest(".step")) closePop(); });
+  pop.addEventListener("click", function (e) { if (!passing && !sheet.contains(e.target) && !e.target.closest(".step")) closePop(); });
   document.addEventListener("keydown", function (e) {
     if (pop.hidden) return;
     if (e.key === "Escape") { closePop(); return; }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); return; }
     if (e.key !== "Tab") return;
     // keep focus inside the pop-up
-    var f = [].slice.call(pop.querySelectorAll("button, a[href]")).filter(function (x) { return x.getClientRects().length && !ff.contains(x); }); if (!f.length) return;
+    var f = [].slice.call(pop.querySelectorAll("button, a[href]")).filter(function (x) { return x.getClientRects().length && !ff.contains(x) && !x.closest(".gh"); }); if (!f.length) return;
     var first = f[0], end = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
     else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
