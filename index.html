@@ -548,7 +548,7 @@
     .lab .pitch[data-s="b"] .p-tr .beam path { opacity: 1; transition: opacity .5s ease 1.1s; }
     @media (prefers-reduced-motion: reduce) { .lab .p-pf .segs i, .lab .p-pf .ph, .lab .p-pf .ask, .lab .p-pf .ask em, .lab .p-pf .lbls span, .lab .p-xs .tree, .lab .p-xs .col, .lab .p-xs .src, .lab .p-xs .src .on, .lab .p-tr .tabs .cur, .lab .p-tr .pgx, .lab .p-tr .vid2, .lab .p-tr .rail, .lab .p-tr .hl, .lab .p-tr .beam path { transition: none !important; animation: none !important; } }
 
-    /* See all projects: every piece on the same card */
+    /* See all work: every piece on the same card */
     .lab .wall { position: fixed; inset: 0; z-index: 45; background: var(--bg); overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; animation: wall-in .3s ease; }
     .lab .wall[hidden] { display: none; }
     @keyframes wall-in { from { opacity: 0; } }
@@ -680,7 +680,7 @@
       </div>
       <div class="sw-names" role="group" aria-label="Projects"></div>
       <div class="sw-line" aria-live="polite"></div>
-      <button class="sw-all" type="button" aria-haspopup="dialog">See all projects <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      <button class="sw-all" type="button" aria-haspopup="dialog">See all work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
     </div>
     <!-- Light Cube row: parked 9 Dec 2026 (the page stays live at /light-cube/). The old row's markup is in git at df6f973. -->
   </section>
@@ -688,7 +688,7 @@
   <section class="lab" id="lab" aria-label="Lab">
     <h2 class="section-label reveal">Lab</h2>
     <div class="lab-in reveal"><div data-lab-row></div></div>
-    <div class="wall" id="labWall" hidden role="dialog" aria-modal="true" aria-labelledby="labWallT"><header><h2 id="labWallT">All projects</h2>
+    <div class="wall" id="labWall" hidden role="dialog" aria-modal="true" aria-labelledby="labWallT"><header><h2 id="labWallT">All work</h2>
       <button type="button" class="cl" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></header><div class="grid"></div></div>
     <div class="pop" id="labPop" hidden role="dialog" aria-modal="true" aria-labelledby="labPopT">
       <button class="step side" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1286,7 +1286,7 @@
   }
 
 
-  /* See all projects: the Lab pieces and the selected ones together. The selected ones have a drawing in the Lab's style, and their pop-up shows their picture. */
+  /* See all work: the Lab pieces and the selected ones together. The selected ones have a drawing in the Lab's style, and their pop-up shows their picture. */
   var MORE = [["Rapid UI Prototyping", "", false, "make", "#D77757", "#FFFFFF"], ["Session Indicator", "", false, "pill", "#FF9500", "#FFFFFF"], ["Smart Find", "", false, "name", "#3B7BF6", "#FFFFFF"], ["Xcode Symbol Browser", "", false, "cols", "#2B57A3", "#6FA0FF"]], PIC = {};
   ACTS.make = { n: 5, cls: ["", "cu", "pn", "pn hl", "pn"], d: [0, 0, .5, .62, .74],
     a: [[8, 33, 4, 4], [14, 31.5, 1.2, 7], [8, 88, 25, 0], [37.5, 88, 25, 0], [67, 88, 25, 0]], b: [[8, 33, 62, 4], [72, 31.5, 1.2, 7], [8, 50, 25, 38], [37.5, 50, 25, 38], [67, 50, 25, 38]] };
