@@ -263,6 +263,18 @@
     .lab .fw.turn .sheet, .lab .fw.turn .ff { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
     .lab .fw.turn .ff { display: block; }
     .lab .spine.away { visibility: hidden; }
+    /* back and next: in the grey on each side, or in the header when there is no grey */
+    .lab .step { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
+    .lab .step svg { width: 18px; height: 18px; }
+    .lab .step.side { position: absolute; top: 50%; margin-top: -24px; left: calc(50% - 270px - 76px); box-shadow: 0 0 0 1px var(--rule); }
+    .lab .step.side[data-step="1"] { left: auto; right: calc(50% - 270px - 76px); }
+    .lab .step.in { display: none; flex: none; width: 40px; height: 44px; margin: 0 -6px; background: transparent; }
+    .lab .step:active { transform: scale(.94); }
+    .lab .step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lab .pop.closing .step.side { opacity: 0; }
+    @media (hover: hover) and (pointer: fine) { .lab .step.side:hover { transform: scale(1.06); } }
+    @media (max-width: 719px) { .lab .step.side { display: none; } .lab .step.in { display: grid; } }
+    @media (prefers-reduced-motion: reduce) { .lab .step { transition: none; } }
     .lab .sheet { --r: 20px; background: var(--bg); border-radius: var(--r); width: min(540px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
     .lab .sheet .bar { flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 20px; background: var(--c); color: var(--t); }
     .lab .sheet .bar b { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -799,9 +811,12 @@
     <h2 class="section-label reveal">Lab</h2>
     <div class="lab-in reveal"><div data-lab-row></div></div>
     <div class="pop" id="labPop" hidden role="dialog" aria-modal="true" aria-labelledby="labPopT">
-      <div class="fw" id="labTurn"><div class="sheet" id="labSheet"><div class="bar"><b id="labPopT"></b>
+      <button class="step side" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="fw" id="labTurn"><div class="sheet" id="labSheet"><div class="bar"><b id="labPopT" aria-live="polite"></b>
+        <button class="step in" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="step in" type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="x" type="button" id="labPopX" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
         <div class="scroll" id="labPopB"></div></div><div class="ff" aria-hidden="true"></div></div>
+      <button class="step side" type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
 
@@ -1301,11 +1316,22 @@
     turning.onfinish = function () { turning = null; flat(); };
   }
   function unflip() {
-    front(flipB); pop.animate([{ backgroundColor: getComputedStyle(pop).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: 520 });
+    pop.classList.add("closing"); front(flipB); pop.animate([{ backgroundColor: getComputedStyle(pop).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: 520 });
     turning = fw.animate([{ transform: "none" }, { transform: pose(flipB) + " rotateY(-180deg)" }], { duration: 520, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" });
     turning.onfinish = finish;
   }
-  function settle() { if (turning) { turning.onfinish = null; turning.cancel(); turning = null; } flat(); if (flipB) flipB.classList.remove("away"); flipB = null; pop.classList.remove("flip"); }
+  // back and next: the same pop-up takes the next piece, and the shelf follows, so closing turns into that card
+  function step(d) {
+    if (pop.hidden || pop.classList.contains("closing")) return;
+    if (turning) { turning.onfinish = null; turning.cancel(); turning = null; flat(); }
+    var focus = document.activeElement, i = (row.cur + d + N) % N, b = row.items[i];
+    row.go(i, true); if (flipB) { flipB.classList.remove("away"); flipB = b; b.classList.add("away"); }
+    pop.classList.add("flip"); openPop(PIECES[i], b, false); history.replaceState({ lab: key(PIECES[i][0]) }, "", "#lab-" + key(PIECES[i][0]));
+    if (focus && focus.matches && focus.matches(".step")) focus.focus({ preventScroll: true });
+    if (!reduce && fw.animate) fw.animate([{ opacity: 0, transform: "translate3d(" + d * 36 + "px,0,0)" }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
+  pop.querySelectorAll(".step").forEach(function (b) { b.addEventListener("click", function () { step(+b.dataset.step); }); });
+  function settle() { if (turning) { turning.onfinish = null; turning.cancel(); turning = null; } flat(); if (flipB) flipB.classList.remove("away"); flipB = null; pop.classList.remove("flip", "closing"); }
   function hide() { clearTimeout(ptimer); pop.hidden = true; document.documentElement.style.overflow = ""; document.getElementById("labPopB").innerHTML = ""; settle(); if (last) last.focus({ preventScroll: true }); }
   function closePop() {
     if (pop.hidden) return;
@@ -1317,13 +1343,14 @@
     else if (location.hash.indexOf("#lab-") === 0) history.replaceState(null, "", location.pathname);
   }
   document.getElementById("labPopX").addEventListener("click", closePop);
-  pop.addEventListener("click", function (e) { if (!sheet.contains(e.target)) closePop(); });
+  pop.addEventListener("click", function (e) { if (!sheet.contains(e.target) && !e.target.closest(".step")) closePop(); });
   document.addEventListener("keydown", function (e) {
     if (pop.hidden) return;
     if (e.key === "Escape") { closePop(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); return; }
     if (e.key !== "Tab") return;
     // keep focus inside the pop-up
-    var f = [].slice.call(sheet.querySelectorAll("button, a[href]")); if (!f.length) return;
+    var f = [].slice.call(pop.querySelectorAll("button, a[href]")).filter(function (x) { return x.getClientRects().length && !ff.contains(x); }); if (!f.length) return;
     var first = f[0], end = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
     else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
