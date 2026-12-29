@@ -180,7 +180,7 @@
     /* centred while the shelf is short; once it outgrows the column it fills it and scrolls */
     .lab-in { width: max-content; max-width: 100%; margin: 20px auto 0; }
     .lab button { font: inherit; }
-    .lab .spine:focus-visible, .lab .cd:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .lab .spine:focus-visible, .lab .dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     /* the shelf: one line of spines, .lab the open one is current */
     .lab .stage { position: relative; }
     .lab .track { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding: 10px 0 4px; }
@@ -191,24 +191,24 @@
     .lab .spine:active { transform: scale(.97); }
     .lab .spine { box-shadow: inset 0 0 0 .5px rgba(0,0,0,.07); }
     @media (prefers-color-scheme: dark) { .lab .spine { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.07); } }
-    .lab .spine .sd { position: absolute; left: 50%; top: 14px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; transition: opacity .1s ease; }
+    .lab .spine .sd { position: absolute; left: 50%; bottom: 14px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; transition: opacity .1s ease; }
     .lab .spine.cur .sd { opacity: 0; }
     .lab .od { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
     .lab .sheet .bar .od { width: 9px; height: 9px; margin-right: 9px; }
-    .lab .spine .name { position: absolute; left: 11px; bottom: 12px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: opacity .2s ease .22s; }
-    .lab .spine .open { position: absolute; inset: 14px; width: 192px; opacity: 0; transition: opacity .12s ease; }
-    .lab .spine .open b { position: absolute; left: 0; bottom: 0; font-size: 13px; font-weight: 500; opacity: .9; }
+    .lab .spine .name { position: absolute; left: 11px; bottom: 29px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: opacity .2s ease .22s; }
+    .lab .spine .open { position: absolute; inset: 25px 14px 3px; width: 192px; opacity: 0; transition: opacity .12s ease; }
     .lab .spine.cur { flex-basis: 220px; }
     .lab .spine.cur .name { opacity: 0; transition: opacity .1s ease; }
     .lab .spine.cur .open { opacity: 1; transition: opacity .45s ease .2s; }
     .lab .mini { position: absolute; inset: 0 0 26px; }
-    .lab .mini .w { position: absolute; left: 0; right: 0; top: 4%; text-align: center; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; opacity: 0; transform: translateY(8px); filter: blur(4px); transition: opacity .2s ease, transform .2s ease, filter .2s ease; }
-    .lab .mini.on .w { opacity: 1; transform: none; filter: none; transition: opacity .9s ease-out, transform 1.1s cubic-bezier(.22,1,.36,1), filter .9s ease-out; transition-delay: var(--wd, .8s); }
+    /* the name lands on top of the open card, after its dot */
+    .lab .mini .w { position: absolute; left: -14px; right: -14px; top: 4%; text-align: center; white-space: nowrap; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; opacity: 0; transform: translateY(8px); filter: blur(4px); transition: opacity .2s ease, transform .2s ease, filter .2s ease; }
+    .lab .mini .w i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; vertical-align: 2px; }
+    .lab .mini.on .w { opacity: 1; transform: none; filter: none; transition: opacity .5s ease-out .15s, transform .6s cubic-bezier(.22,1,.36,1) .15s, filter .5s ease-out .15s; }
     .lab .mini.nt, .lab .mini.nt * { transition: none !important; }
     .lab .mini .p { position: absolute; border-radius: 999px; background: var(--a); transition: left .6s cubic-bezier(.32,.72,0,1), top .6s cubic-bezier(.32,.72,0,1), width .6s cubic-bezier(.32,.72,0,1), height .6s cubic-bezier(.32,.72,0,1), opacity .4s ease; transition-delay: var(--d, 0s); }
 
     /* Substrate: a plan that branches. The goal lands first, then where you start, then the paths and steps between */
-    .lab .k-plan { --wd: 3.2s; }
     .lab .k-tree .tree { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     .lab .k-tree .tree path { fill: none; stroke: var(--a); stroke-width: 1.25; opacity: .6; stroke-dasharray: 100; stroke-dashoffset: 100; }
     .lab .k-tree.on .tree path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--l, .5s) cubic-bezier(.45,0,.25,1) var(--d, 0s); }
@@ -222,7 +222,7 @@
     .lab .k-tag .p { background: var(--t); opacity: .9; }
     .lab .k-tag .p.sent { background: var(--a); opacity: 1; }
     .lab .k-tag.on .p:not(.tagged) { opacity: .28; transition: opacity .8s ease 1.2s; }
-    .lab .k-tag { --tg: #FFCC00; --wd: 1.7s; }
+    .lab .k-tag { --tg: #FFCC00; }
     .lab .k-tag .chip { position: absolute; left: -4px; bottom: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--tg); box-shadow: 0 0 0 2px var(--c); transform: scale(0); transition: transform .2s ease; }
     .lab .k-tag.on .p.tagged { animation: press .6s cubic-bezier(.45,0,.25,1) .3s both; }
     @keyframes press { 50% { transform: scale(.93); } }
@@ -233,21 +233,18 @@
     .lab .k-hold.on .fl { width: 100%; transition: width 1.2s linear .4s; }
     .lab .k-hold .ck { position: absolute; left: 50%; top: 50%; width: 18px; height: 9px; margin: -7px 0 0 -9px; border-left: 2.5px solid var(--c); border-bottom: 2.5px solid var(--c); transform: rotate(-45deg) scale(0); transition: transform .15s ease; }
     .lab .k-hold.on .ck { transform: rotate(-45deg) scale(1); transition: transform .45s cubic-bezier(.34,1.4,.64,1) 1.65s; }
-    .lab .k-hold { --wd: 1.9s; }
     /* Starling: tabs in a mixed list slide into two groups */
-    .lab .k-sort { --wd: 1.3s; }
     .lab .k-sort .p { border-radius: 3px; }
     .lab .k-sort .p.i1, .lab .k-sort .p.i3, .lab .k-sort .p.i4 { background: var(--t); }
     .lab .ind { padding-top: 14px; }
-    .lab .cbar { display: flex; justify-content: center; }
-    .lab .cwin { --slot: 30px; --cw: 84px; --pw: 56px; --ph: 12px; --dd: 10px; position: relative; width: calc(var(--slot) * 2 + var(--cw)); height: 44px; overflow: hidden; }
-    @media (max-width: 540px) { .lab .cwin { --slot: 24px; --cw: 60px; --pw: 40px; --ph: 10px; --dd: 8px; } }
-    .lab .cstrip { position: absolute; left: 0; top: 0; height: 44px; display: flex; transition: transform .45s cubic-bezier(.22,1,.36,1); }
-    .lab .cd { width: var(--slot); height: 44px; border: 0; padding: 0; background: none; cursor: pointer; position: relative; flex: none; transition: width .45s cubic-bezier(.22,1,.36,1), opacity .3s ease; }
-    .lab .cd::before { content: ""; position: absolute; top: 50%; left: 50%; width: var(--dd); height: var(--dd); transform: translate(-50%, -50%); border-radius: 999px; background: var(--dot); transition: width .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1), background .3s ease; }
-    .lab .cd.cur { width: var(--cw); }
-    .lab .cd.cur::before { width: var(--pw); height: var(--ph); background: var(--pc); }
-    .lab .cd.far { opacity: 0; pointer-events: none; }
+    /* a dot for every piece; the open one is the long pill in its colour */
+    .lab .dots { display: flex; justify-content: center; }
+    .lab .dots button { width: 24px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; transition: width .45s cubic-bezier(.22,1,.36,1); }
+    .lab .dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 999px; background: var(--dot); transform: translate(-50%, -50%); transition: width .45s cubic-bezier(.22,1,.36,1), background .3s ease; }
+    .lab .dots button.cur { width: 70px; }
+    .lab .dots button.cur::before { width: 56px; background: var(--pc); }
+    @media (hover: hover) and (pointer: fine) { .lab .dots button:not(.cur):hover::before { background: var(--pc); } }
+    @media (prefers-reduced-motion: reduce) { .lab .dots button, .lab .dots button::before { transition: none; } }
     .lab .pop { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: grid; place-items: center;
       padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
     .lab .pop[hidden] { display: none; }
@@ -255,6 +252,17 @@
     .lab .pop:not([hidden]) .sheet { animation: sheetIn .28s cubic-bezier(.32,.72,0,1); }
     @keyframes scrimIn { from { opacity: 0; } }
     @keyframes sheetIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+    /* the open card turns over into the pop-up: .ff is its front, the sheet is its back */
+    .lab .pop { perspective: 2200px; }
+    .lab .fw { position: relative; width: min(540px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; }
+    .lab .fw .sheet { width: 100%; min-height: 0; }
+    .lab .pop.flip .sheet { animation: none !important; }
+    .lab .ff { display: none; position: absolute; inset: 0; transform: rotateY(180deg); pointer-events: none; }
+    .lab .ff .spine { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: none; }
+    .lab .fw.turn { transform-style: preserve-3d; }
+    .lab .fw.turn .sheet, .lab .fw.turn .ff { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .lab .fw.turn .ff { display: block; }
+    .lab .spine.away { visibility: hidden; }
     .lab .sheet { --r: 20px; background: var(--bg); border-radius: var(--r); width: min(540px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
     .lab .sheet .bar { flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 20px; background: var(--c); color: var(--t); }
     .lab .sheet .bar b { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -386,7 +394,6 @@
 
 
     /* Prompted Find, after its clip: moments on a timeline, one is picked, the playhead jumps to it and progress follows */
-    .lab .k-find { --wd: 1.6s; }
     .lab .k-find .p { border-radius: 999px; background: var(--t); opacity: .4; }
     .lab .k-find .p.card { border-radius: 4px; opacity: .22; }
     .lab .k-find.on .p.hl { opacity: .95; }
@@ -395,12 +402,10 @@
     .lab .k-find .p.track { opacity: .22; }
     .lab .k-find .p.fill { opacity: .95; }
     /* Xcode Symbol Browser, after its clip: one column, then the next opens beside it, a pick in each, and its line in the code below */
-    .lab .k-cols { --wd: 1.7s; }
     .lab .k-cols .p { border-radius: 2px; background: var(--t); opacity: .4; }
     .lab .k-cols .p.sel { border-radius: 4px; opacity: .3; }
     .lab .k-cols.on .p.sel, .lab .k-cols.on .p.hl { opacity: .95; }
     /* Trails, after its clip: two pages and a rail of markers; the marked passage in each lights up, joined across the rail */
-    .lab .k-link { --wd: 1.9s; }
     .lab .k-link svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     .lab .k-link .pg, .lab .k-link .rl { fill: #FFFFFF; opacity: .55; }
     .lab .k-link .ln { fill: var(--t); opacity: .3; }
@@ -429,6 +434,7 @@
     .lab .p-pf .st.b .vid { right: 40%; }
     .lab .p-pf .vid i { position: absolute; left: 50%; top: 50%; margin: -7px 0 0 -4px; border-left: 12px solid rgba(255,255,255,.55); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
     .lab .p-pf .bar, .lab .p-pf .segs { position: absolute; left: 8%; right: 8%; top: calc(52% + 24px); height: 4px; }
+    .lab .p-pf .bar { min-height: 0; padding: 0; } /* the pop-up header is .bar too */
     .lab .p-pf .bar { border-radius: 2px; background: var(--sk); }
     .lab .p-pf .ph { position: absolute; top: 50%; left: 6%; width: 2px; height: 16px; margin: -8px 0 0 -1px; border-radius: 1px; background: var(--red); }
     .lab .pitch[data-s="a"] .p-pf .bar .ph { animation: scrub 3.2s cubic-bezier(.45,0,.4,1) both; }
@@ -793,9 +799,9 @@
     <h2 class="section-label reveal">Lab</h2>
     <div class="lab-in reveal"><div data-lab-row></div></div>
     <div class="pop" id="labPop" hidden role="dialog" aria-modal="true" aria-labelledby="labPopT">
-      <div class="sheet" id="labSheet"><div class="bar"><b id="labPopT"></b>
+      <div class="fw" id="labTurn"><div class="sheet" id="labSheet"><div class="bar"><b id="labPopT"></b>
         <button class="x" type="button" id="labPopX" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
-        <div class="scroll" id="labPopB"></div></div>
+        <div class="scroll" id="labPopB"></div></div><div class="ff" aria-hidden="true"></div></div>
     </div>
   </section>
 
@@ -1085,7 +1091,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var touch = window.matchMedia("(hover: none)").matches;
   var host = document.querySelector("[data-lab-row]"); if (!host) return;
-  // [name, word on the card, is a package, scene, card colour, accent on the card]
+  // [name, its word (not shown now, the name is on the card), is a package, scene, card colour, accent on the card]
   var PIECES = [
     ["Starling", "Sorted.", false, "sort", "#FFCC00", "#FFFFFF"],
     ["Prompted Find", "Found.", false, "find", "#5856D6", "#FF453A"],
@@ -1130,7 +1136,7 @@
   function dotc(pc) { return dark.matches && 1.05 / (lum(pc[4]) + .05) > 12 && pc[5] !== "#FFFFFF" ? pc[5] : pc[4]; }
   function colours() { return PIECES.map(function (pc, i) { var c = paper(i); return { c: c, t: ink(c), a: pc[5] === "#FFFFFF" ? pc[4] : pc[5], d: pc[4] }; }); }
 
-  // each piece acts out what it does on its open card, then its word lands in the centre
+  // each piece acts out what it does on its open card, with its name on top
   var ACTS = {
     // the goal appears first, then where you start, then the steps that lead from one to the other
     plan: { n: 0, a: [], b: [], tree: {
@@ -1188,7 +1194,7 @@
   function scene(pc) {
     var act = ACTS[pc[3]] || ACTS.plan;
     var m = document.createElement("div"); m.className = "mini k-" + (pc[3] || "plan") + (act.tree ? " k-tree" : "");
-    var w = document.createElement("span"); w.className = "w"; w.textContent = pc[1]; m.appendChild(w);
+    var w = document.createElement("span"); w.className = "w"; w.innerHTML = '<i style="background:' + dotc(pc) + '"></i>' + pc[0]; m.appendChild(w);
     if (act.tree) m.insertAdjacentHTML("beforeend", tree(act.tree));
     if (act.svg) m.insertAdjacentHTML("beforeend", act.svg);
     var ps = []; for (var i = 0; i < act.n; i++) { var p = document.createElement("span"); p.className = "p i" + i; if (act.sent && act.sent.indexOf(i) >= 0) p.classList.add("sent"); if (act.cls && act.cls[i]) p.className += " " + act.cls[i]; if (act.chips && act.chips.indexOf(i) >= 0) { p.classList.add("tagged"); p.innerHTML = '<i class="chip"></i>'; } if (act.fill) p.innerHTML = '<i class="fl"></i><i class="ck"></i>'; m.appendChild(p); ps.push(p); }
@@ -1279,9 +1285,34 @@
     if (pop.hidden) { pop.hidden = false; document.documentElement.style.overflow = "hidden"; }
     document.getElementById("labPopX").focus({ preventScroll: true });
   }
-  function hide() { clearTimeout(ptimer); pop.hidden = true; document.documentElement.style.overflow = ""; document.getElementById("labPopB").innerHTML = ""; if (last) last.focus({ preventScroll: true }); }
+  // turning over: the open card leaves its place, grows and turns; the pop-up is its back
+  var fw = document.getElementById("labTurn"), ff = fw.querySelector(".ff"), flipB = null, turning = null;
+  function front(b) {
+    var c = b.cloneNode(true); c.className = "spine cur"; c.tabIndex = -1; c.removeAttribute("aria-label");
+    c.style.width = OPEN + "px"; c.style.height = b.offsetHeight + "px"; c.style.transform = "scale(" + fw.offsetWidth / OPEN + "," + fw.offsetHeight / b.offsetHeight + ")";
+    ff.innerHTML = ""; ff.appendChild(c); fw.classList.add("turn");
+  }
+  function pose(b) { var r = b.getBoundingClientRect(), h = fw.getBoundingClientRect(); return "translate3d(" + (r.left + r.width / 2 - h.left - h.width / 2) + "px," + (r.top + r.height / 2 - h.top - h.height / 2) + "px,0) scale(" + b.offsetWidth / fw.offsetWidth + "," + b.offsetHeight / fw.offsetHeight + ")"; }
+  function flat() { fw.classList.remove("turn"); ff.innerHTML = ""; }
+  function flip(pc, b) {
+    openPop(pc, b, true); if (reduce || !fw.animate) return;
+    flipB = b; pop.classList.add("flip"); front(b); var s = pose(b); b.classList.add("away");
+    turning = fw.animate([{ transform: s + " rotateY(-180deg)" }, { transform: "translate3d(0,-10px,0) scale(1.02) rotateY(-50deg)", offset: .68 }, { transform: "none" }], { duration: 820, easing: "cubic-bezier(.45,.05,.2,1)" });
+    turning.onfinish = function () { turning = null; flat(); };
+  }
+  function unflip() {
+    front(flipB); pop.animate([{ backgroundColor: getComputedStyle(pop).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: 520 });
+    turning = fw.animate([{ transform: "none" }, { transform: pose(flipB) + " rotateY(-180deg)" }], { duration: 520, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" });
+    turning.onfinish = finish;
+  }
+  function settle() { if (turning) { turning.onfinish = null; turning.cancel(); turning = null; } flat(); if (flipB) flipB.classList.remove("away"); flipB = null; pop.classList.remove("flip"); }
+  function hide() { clearTimeout(ptimer); pop.hidden = true; document.documentElement.style.overflow = ""; document.getElementById("labPopB").innerHTML = ""; settle(); if (last) last.focus({ preventScroll: true }); }
   function closePop() {
-    if (pop.hidden) return; hide();
+    if (pop.hidden) return;
+    if (flipB && !turning && flipB.isConnected) unflip(); else finish();
+  }
+  function finish() {
+    hide();
     if (pushed) { pushed = false; history.back(); }
     else if (location.hash.indexOf("#lab-") === 0) history.replaceState(null, "", location.pathname);
   }
@@ -1312,11 +1343,11 @@
     var items = PIECES.map(function (pc, i) {
       var b = document.createElement("button"); b.type = "button"; b.className = "spine"; b.setAttribute("aria-label", pc[0]);
       if (K[i]) { b.style.setProperty("--c", K[i].c); b.style.setProperty("--t", K[i].t); b.style.setProperty("--a", K[i].a); }
-      var pk = pc[2] ? ' class="pkg"' : ''; b.innerHTML = '<span class="name' + (pc[2] ? ' pkg' : '') + '">' + pc[0] + '</span><i class="sd" style="background:' + dotc(pc) + '"></i>';
-      var o = document.createElement("div"); o.className = "open"; var s = scene(pc); o.appendChild(s.el); o.insertAdjacentHTML("beforeend", "<b" + pk + "><i class=\"od\" style=\"background:" + dotc(pc) + "\"></i>" + pc[0] + "</b>"); b.appendChild(o); b._s = s;
+      b.innerHTML = '<span class="name' + (pc[2] ? ' pkg' : '') + '">' + pc[0] + '</span><i class="sd" style="background:' + dotc(pc) + '"></i>';
+      var o = document.createElement("div"); o.className = "open"; var s = scene(pc); o.appendChild(s.el); b.appendChild(o); b._s = s;
       shelf.appendChild(b);
       if (!touch) { b.addEventListener("mouseenter", function () { clearTimeout(ht); ht = setTimeout(function () { set(i); }, 90); }); b.addEventListener("mouseleave", function () { clearTimeout(ht); }); }
-      b.addEventListener("click", function () { if (row.cur !== i) { row.go(i); return; } openPop(pc, b, true); });
+      b.addEventListener("click", function () { if (row.cur !== i) { row.go(i); return; } flip(pc, b); });
       b.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); row.go(row.cur + (e.key === "ArrowRight" ? 1 : -1)); items[row.cur].focus(); } });
       return b;
     });
@@ -1342,29 +1373,22 @@
     return row;
   }
 
-  // centred pill: the open piece is the coloured pill in the middle, one dot each side
-  function centred(host, row) {
-    var bar = document.createElement("div"); bar.className = "cbar";
-    var win = document.createElement("div"); win.className = "cwin"; win.setAttribute("role", "tablist"); win.setAttribute("aria-label", "Lab pieces");
-    var strip = document.createElement("div"); strip.className = "cstrip"; win.appendChild(strip); bar.appendChild(win); host.appendChild(bar);
-    var cs = getComputedStyle(win), slot = parseFloat(cs.getPropertyValue("--slot")), cw = parseFloat(cs.getPropertyValue("--cw")), ww = slot * 2 + cw;
+  // a dot for every piece; the open one is the long pill
+  function dots(host, row) {
+    var bar = document.createElement("div"); bar.className = "dots"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Lab pieces"); host.appendChild(bar);
     var ds = PIECES.map(function (pc, i) {
-      var d = document.createElement("button"); d.type = "button"; d.className = "cd"; d.setAttribute("role", "tab"); d.setAttribute("aria-label", pc[0]);
+      var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", pc[0]); d.style.setProperty("--pc", pill(row.K[i]));
       d.addEventListener("click", function () { row.go(i); });
       d.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); row.go(row.cur + (e.key === "ArrowRight" ? 1 : -1)); ds[row.cur].focus(); } });
-      strip.appendChild(d); return d;
+      bar.appendChild(d); return d;
     });
-    row.on(function (c) {
-      ds.forEach(function (d, i) { var k = Math.abs(i - c); d.classList.toggle("cur", k === 0); d.classList.toggle("far", k > 1); d.setAttribute("aria-selected", k === 0 ? "true" : "false"); d.tabIndex = k === 0 ? 0 : -1; });
-      win.style.setProperty("--pc", pill(row.K[c]));
-      strip.style.transform = "translateX(" + (ww / 2 - (c * slot + cw / 2)) + "px)";
-    });
+    row.on(function (c) { ds.forEach(function (d, i) { d.classList.toggle("cur", i === c); if (i === c) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); }); });
   }
 
   var row = null;
   function build() {
     host.innerHTML = ""; row = makeRow(host, {}); var ind = document.createElement("div"); ind.className = "ind"; host.appendChild(ind);
-    centred(ind, row); row.go(0, true); row.ends();
+    dots(ind, row); row.go(0, true); row.ends();
   }
   build();
   if (dark.addEventListener) dark.addEventListener("change", function () { var c = row.cur; build(); row.go(c, true); });
