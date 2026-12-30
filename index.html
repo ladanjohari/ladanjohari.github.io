@@ -84,9 +84,10 @@
     .sw-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
     .sw-go { position: absolute; z-index: 2; top: 7%; height: 86%; width: var(--pk); min-width: 32px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
     .sw-go.p { left: 0; } .sw-go.n { right: 0; }
+    .sw-go[aria-disabled="true"] { cursor: default; opacity: .22; }
     .sw-go svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
     .sw-go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
-    @media (hover: hover) and (pointer: fine) { .sw-go.p:hover svg { transform: translateX(-3px); } .sw-go.n:hover svg { transform: translateX(3px); } }
+    @media (hover: hover) and (pointer: fine) { .sw-go.p:not([aria-disabled="true"]):hover svg { transform: translateX(-3px); } .sw-go.n:not([aria-disabled="true"]):hover svg { transform: translateX(3px); } }
     .sw-names { position: relative; height: 44px; margin-top: 10px; overflow: hidden; touch-action: pan-y; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
     .sw-names button { position: absolute; left: 50%; top: 0; height: 44px; padding: 0 18px; border: 0; background: none; font: inherit; font-size: 21px; letter-spacing: -.02em; white-space: nowrap; color: var(--mid); cursor: pointer; will-change: transform; }
     .sw-names button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 8px; }
@@ -112,7 +113,7 @@
     .elsewhere-text a::after { inset: -6px -10px; }
     .lab .sheet .src a { padding: 6px 0; }
     /* Increase Contrast, in the system settings: darker grey and regular weight */
-    @media (prefers-contrast: more) { :root { --mid: #3D3D3D; --rule: #8A8A86; } body, .nav-name, .hero-desc strong, .lab .mini .w, .lab .wall h2 { font-weight: 400; } .sw-card .sw-pic { opacity: .5; } }
+    @media (prefers-contrast: more) { :root { --mid: #3D3D3D; --rule: #8A8A86; } body, .nav-name, .hero-desc strong, .lab .sheet, .lab .mini .w, .lab .wall h2 { font-weight: 400; } .sw-card .sw-pic { opacity: .5; } }
     @media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root { --mid: #D0D0D0; --rule: #7A7A7A; } }
 
     .workflow-section { margin-top: 40px; }
@@ -254,14 +255,14 @@
     @keyframes scrimIn { from { opacity: 0; } }
     @keyframes sheetIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
     /* the open card turns over into the pop-up: .ff is its front, the sheet is its back */
-    .lab .pop { perspective: 2200px; overflow: hidden; overflow: clip; }
+    .lab .pop { grid-template-columns: minmax(0, 1fr); perspective: 2200px; overflow: hidden; overflow: clip; }
     /* the piece you just left, sliding out; the shelf behind stays still meanwhile */
     .lab .gh { position: absolute; pointer-events: none; }
     .lab .gh .sheet { width: 100%; height: 100%; max-height: none; }
     .lab .gh * { animation: none !important; transition: none !important; }
     .lab .shelf.still .spine, .lab .shelf.still .spine * { transition: none !important; }
-    .lab .fw { position: relative; width: min(540px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; }
-    .lab .fw .sheet { width: 100%; min-height: 0; }
+    .lab .fw { position: relative; width: min(840px, 100%); height: min(560px, 100%); min-height: 0; display: flex; flex-direction: column; }
+    .lab .fw .sheet { width: 100%; height: 100%; min-height: 0; }
     .lab .pop.flip .sheet { animation: none !important; }
     .lab .ff { display: none; position: absolute; inset: 0; transform: rotateY(180deg); pointer-events: none; }
     .lab .ff .spine { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: none; }
@@ -272,48 +273,51 @@
     /* back and next: in the grey on each side, or in the header when there is no grey */
     .lab .step { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
     .lab .step svg { width: 18px; height: 18px; }
-    .lab .step.side { position: absolute; z-index: 2; top: 50%; margin-top: -24px; left: calc(50% - 270px - 76px); box-shadow: 0 0 0 1px var(--rule); }
-    .lab .step.side[data-step="1"] { left: auto; right: calc(50% - 270px - 76px); }
+    .lab .step.side { position: absolute; z-index: 2; top: 50%; margin-top: -24px; left: calc(50% - 420px - 68px); box-shadow: 0 0 0 1px var(--rule); }
+    .lab .step.side[data-step="1"] { left: auto; right: calc(50% - 420px - 68px); }
     .lab .step.in { display: none; flex: none; width: 40px; height: 44px; margin: 0 -6px; background: transparent; }
-    .lab .step:active { transform: scale(.94); }
+    .lab .step[aria-disabled="true"] { cursor: default; color: color-mix(in srgb, var(--ink) 28%, transparent); } .lab .step.side[aria-disabled="true"] { opacity: .45; }
+    .lab .step:not([aria-disabled="true"]):active { transform: scale(.94); }
     .lab .step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .lab .pop.closing .step.side { opacity: 0; }
-    @media (hover: hover) and (pointer: fine) { .lab .step.side:hover { transform: scale(1.06); } }
-    @media (max-width: 719px) { .lab .step.side { display: none; } .lab .step.in { display: grid; } }
+    @media (hover: hover) and (pointer: fine) { .lab .step.side:not([aria-disabled="true"]):hover { transform: scale(1.06); } }
+    @media (max-width: 999px) { .lab .step.side { display: none; } .lab .step.in { display: grid; } }
     @media (prefers-reduced-motion: reduce) { .lab .step { transition: none; } }
-    .lab .sheet { --r: 20px; background: var(--bg); border-radius: var(--r); width: min(540px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
-    .lab .sheet .bar { flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 20px; background: var(--c); color: var(--t); }
-    .lab .sheet .bar b { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lab .sheet { --r: 16px; --msg: 332px; position: relative; background: var(--c); border-radius: var(--r); width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+    .lab .sheet .bar { flex: none; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 10px 0 28px; color: var(--ink); }
+    /* the back of a 6 by 4 postcard: the message on the left, a thin line, the picture on the right */
+    .lab .sheet::before { content: ""; position: absolute; left: calc(var(--msg) + 28px); top: 28px; bottom: 28px; width: 1px; background: var(--rule); }
+    .lab .sheet .bar b { flex: 1; min-width: 0; font-size: 21px; font-weight: inherit; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* a package keeps its name in code type, with npm beside it in the pop-up */
     .lab .pkg { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: -0.02em; }
-    .lab .sheet .bar b.pkg { font-size: 16px; }
-    .lab .sheet .bar .npmtag { margin-left: 4px; padding: 0 7px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; font-family: "Geist", system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 18px; vertical-align: 2px; letter-spacing: 0; }
+    .lab .sheet .bar b.pkg { font-size: 18px; }
+    .lab .sheet .bar .npmtag { margin-left: 4px; padding: 0 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; font-family: "Geist", system-ui, sans-serif; font-size: 11px; font-weight: 400; line-height: 18px; vertical-align: 2px; letter-spacing: 0; }
     .lab .sheet .x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; }
     .lab .sheet .x:hover { background: rgba(127,127,127,.18); }
     .lab .sheet .x svg { width: 14px; height: 14px; }
-    .lab .sheet .scroll { overflow: auto; overscroll-behavior: contain; padding: 12px; display: grid; gap: 16px; }
-    .lab .sheet .about { padding: 4px 8px 0; display: grid; gap: 8px; }
-    .lab .sheet .about h3 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
-    .lab .sheet .about p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+    .lab .sheet .scroll { overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 0 28px 28px; display: grid; grid-template: 1fr auto / calc(var(--msg) - 28px) 1fr; column-gap: 56px; row-gap: 16px; }
+    .lab .sheet .about { padding-top: 14px; display: grid; gap: 12px; align-content: start; }
+    .lab .sheet .about h3 { margin: 0; font-size: 17px; line-height: 1.45; font-weight: inherit; letter-spacing: -.01em; color: var(--ink); text-wrap: pretty; }
+    .lab .sheet .about p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--mid); text-wrap: pretty; }
     .lab .sheet .about .nw { white-space: nowrap; }
     .lab .sheet .about .src { font-size: 12.5px; line-height: 1.4; color: var(--mid); }
     .lab .sheet .about .src a { color: inherit; text-underline-offset: 2px; }
     .lab .sheet .about .src a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-    .lab .sheet .foot { padding: 4px 8px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lab .sheet .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .lab .sheet .npm { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background .2s ease; }
     .lab .sheet .npm span { color: var(--mid); font-size: 13px; }
     @media (hover: hover) and (pointer: fine) { .lab .sheet .npm:hover { background: var(--panel); } }
     .lab .sheet .npm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .lab .sheet .go svg { width: 12px; height: 12px; flex: none; }
-    .lab .sheet .go { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; font-size: 14px; }
+    .lab .sheet .go { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 400; font-size: 14px; }
     .lab .sheet .go:hover { opacity: .88; }
     .lab .sheet .also { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; color: var(--mid); font-size: 14px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) { .lab .sheet .also:hover { color: var(--ink); } }
     .lab .sheet .also:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .lab .sheet .x:focus-visible, .lab .sheet .go:focus-visible, .lab .seg2 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* the pitch frame: concentric with the sheet (20 = 12 + 8) */
-    .lab .pitch { background: var(--panel); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+    /* the picture side: it sits straight on the card */
+    .lab .pitch { grid-column: 2; grid-row: 1 / 3; min-width: 0; display: grid; gap: 16px; align-content: center; margin-top: -36px; }
     .lab .ptop { display: flex; justify-content: center; }
     .lab .seg2 { flex: none; display: flex; padding: 2px; border-radius: 999px; background: var(--seg); }
     .lab .seg2 button { position: relative; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mid); font: inherit; font-size: 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
@@ -473,8 +477,8 @@
     .lab .p-pf .ask em { font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--sub); opacity: 0; transition: opacity .2s ease; }
     .lab .pitch[data-s="b"] .p-pf .ask em { opacity: 1; transition: opacity .5s ease 1.1s; }
 
-    /* Xcode Symbol Browser: Today a file tree, code, and the agent's report, a list of files; with the browser,
-       symbols in columns, the ones the agent changed marked, and what depends on the edited one below */
+    /* Xcode Symbol Browser: Today a file tree and code; with the browser,
+       symbols in columns, and the code of the picked one below */
     .lab .p-xs .nav { position: absolute; left: 0; top: 0; bottom: 0; width: 34%; padding: 6px 0; background: var(--skl); border-right: 1px solid var(--rule); overflow: hidden; }
     .lab .p-xs .tree { display: grid; gap: 1px; }
     .lab .pitch[data-s="a"] .p-xs .tree { animation: hunt 3s cubic-bezier(.45,0,.4,1) both; }
@@ -493,19 +497,9 @@
     .lab .p-xs .col span.via { background: var(--skl); font-weight: 600; }
     .lab .p-xs .col span.on { background: var(--sub); color: #fff; font-weight: 600; }
     .lab .p-xs .col span.via::after, .lab .p-xs .col span.on::after { content: "\203A"; margin-left: auto; }
-    .lab .p-xs .rep { position: absolute; right: 10px; bottom: 10px; width: 46%; padding: 8px 9px; border-radius: 6px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); display: grid; gap: 3px; font-size: 9.5px; opacity: 0; transform: translateY(6px); }
-    .lab .pitch[data-s="a"] .p-xs .rep { opacity: 1; transform: none; transition: opacity .5s ease 1.4s, transform .6s cubic-bezier(.32,.72,0,1) 1.4s; }
-    .lab .p-xs .rep b { font-size: 8px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); }
-    .lab .p-xs .rep .fl { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 9px; }
-    .lab .p-xs .rep i { font-style: normal; } .lab .p-xs .rep .p { color: var(--ok-t); } .lab .p-xs .rep .m { color: var(--red); }
     .lab .p-xs .col:last-child { flex: 1.45; }
     .lab .p-xs .col:last-child span.on::after { content: none; }
     .lab .p-xs .col .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
-    .lab .p-xs .col .mk { flex: none; margin-left: auto; padding-left: 4px; font-style: normal; font-size: 8.5px; font-weight: 600; color: var(--warn-t); display: inline-flex; align-items: center; gap: 3px; }
-    .lab .p-xs .col .mk::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--warn); }
-    .lab .p-xs .col span.on .mk { color: #fff; } .lab .p-xs .col span.on .mk::before { background: #fff; }
-    .lab .p-xs .col span:has(.mk)::after { margin-left: 4px; }
-    .lab .p-xs .src .use { color: var(--warn-t); font-family: Geist, system-ui, sans-serif; font-size: 9px; font-weight: 600; }
     .lab .p-xs .bd { width: 10px; height: 10px; border-radius: 2.5px; flex: none; display: grid; place-items: center; font-size: 7px; font-weight: 700; color: #fff; background: var(--bd); }
     .lab .p-xs .src { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; padding: 5px 0; display: grid; align-content: start; gap: 1px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 9px; opacity: 0; transition: opacity .2s ease; }
     .lab .pitch[data-s="b"] .p-xs .src { opacity: 1; transition: opacity .5s ease 1s; }
@@ -574,8 +568,11 @@
     @media (prefers-reduced-motion: reduce) { .lab .wall { animation: none; } .lab .t { transition: none; } }
     .lab .k-pill .p { background: var(--t); opacity: .28; } .lab .k-pill .p.pl { opacity: .12; } .lab .k-pill .p.po { opacity: .1; border-radius: 9px; } .lab .k-pill .p.ln { border-radius: 3px; opacity: .35; } .lab .k-pill .p.hot { background: var(--a); opacity: 1; }
     .lab .k-name .p { background: var(--t); opacity: .3; border-radius: 3px; } .lab .k-name .p.ic { border-radius: 5px; opacity: .16; } .lab .k-name.on .p.hl { background: var(--a); opacity: .95; }
-    .lab .k-make .p { background: var(--t); opacity: .5; border-radius: 3px; } .lab .k-make .p.pn { border-radius: 6px; opacity: .2; } .lab .k-make .p.pn.hl { background: var(--a); opacity: 1; } .lab .k-make .p.cu { background: var(--a); opacity: 1; border-radius: 1px; }
-    .lab .pitch.pic { aspect-ratio: 2 / 1; padding: 16px; } .lab .pitch.pic .sw-pic { display: block; width: 100%; height: 100%; min-height: 0; }
+    .lab .k-make .p { background: var(--t); opacity: .45; border-radius: 2px; } .lab .k-make .p.bd { opacity: .2; border-radius: 11px; } .lab .k-make .p.ft { opacity: .3; border-radius: 0 0 5px 5px; } .lab .k-make .p.sc { background: var(--c); opacity: 1; border-radius: 6px; } .lab .k-make .p.sl { opacity: .3; } .lab .k-make .p.ty { opacity: .8; } .lab .k-make .p.cu { background: var(--a); opacity: 1; border-radius: 1px; } .lab .k-make .p.hl { background: var(--a); opacity: .9; border-radius: 3px; }
+    .lab .pitch.pic .sw-pic { display: block; width: 100%; aspect-ratio: 433 / 280; min-height: 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.16)) drop-shadow(5px 9px 11px rgba(0,0,0,.15)); }
+    /* on a phone the same card stands up: picture on top, message below */
+    @media (max-width: 759px) { .lab .fw { height: min(620px, 100%); } .lab .sheet::before { display: none; } .lab .sheet .bar { min-height: 56px; padding: 6px 6px 0 20px; gap: 5px; } .lab .sheet .bar b { font-size: 17.5px; }
+      .lab .sheet .scroll { padding: 4px 20px 0; grid-template: auto 1fr auto / minmax(0, 1fr); row-gap: 14px; } .lab .pitch { grid-column: 1; grid-row: 1; margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--rule); gap: 12px; } .lab .sheet .foot { position: sticky; bottom: 0; background: var(--c); padding: 10px 0 20px; } .lab .win.p-aa, .lab .win.p-sub, .lab .win.p-st { zoom: .82; } .lab .sheet .bar b.pkg { font-size: 16px; } .lab .sheet .npmtag { display: none; } .lab .sheet .foot { flex-wrap: nowrap; } .lab .sheet .go { padding: 0 14px; white-space: nowrap; } .lab .sheet .npm { padding: 0 8px; gap: 6px; font-size: 12.5px; white-space: nowrap; } .lab .sheet .npm span { font-size: 12.5px; } .lab .sheet .about { padding: 0; gap: 8px; } .lab .sheet .about h3 { font-size: 16px; } .lab .sheet .about p { font-size: 14px; line-height: 1.55; } }
 
     /* ── AboutStrip: the art band ── */
     .about-strip {
@@ -906,15 +903,14 @@
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches, cards = [].slice.call(st.querySelectorAll(".sw-card")), N = cards.length, cs = [];
   var WORK = cards.map(function (c) { return { name: c.dataset.name, line: c.dataset.line }; }), under = $(".sw-line");
   var at = 0, goal = 0, v = 0, raf = 0, t0 = 0, g = null, SPEED = 9.5;
-  function mod(n) { return (n % N + N) % N; }
   cards.forEach(function (c, i) { cs[i] = { el: c, im: c.firstChild, pic: workPic(c.firstChild, c.dataset.id), wide: c.dataset.id === "rapid" ? .607 : 1, lean: 0 }; });
-  var strip = $(".sw-names"), ns = WORK.map(function (p, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = p.name; b.onclick = function () { var d = mod(i - goal); to(goal + (d > N / 2 ? d - N : d)); }; b.onkeydown = function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); to(goal + k); ns[mod(goal)].el.focus({ preventScroll: true }); }; strip.appendChild(b); return { el: b }; }), C = [], T = 0;
-  function place(u) { var k = Math.floor(u), f = u - k, at0 = function (j) { return C[mod(j)] + Math.floor(j / N) * T; }; return at0(k) + (at0(k + 1) - at0(k)) * f; }
+  var strip = $(".sw-names"), ns = WORK.map(function (p, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = p.name; b.onclick = function () { to(i); }; b.onkeydown = function (e) { var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; e.preventDefault(); to(goal + k); ns[goal].el.focus({ preventScroll: true }); }; strip.appendChild(b); return { el: b }; }), C = [], T = 0;
+  function place(u) { var k = Math.max(0, Math.min(N - 2, Math.floor(u))); return C[k] + (C[k + 1] - C[k]) * (u - k); }
   function names() {
     if (!T) return; var here = place(at);
-    var D = ns.map(function (n, i) { var d = mod(i - at); return d > N / 2 ? d - N : d; }), on = D.map(function (d) { return Math.max(0, 1 - Math.abs(d)); });
+    var D = ns.map(function (n, i) { return i - at; }), on = D.map(function (d) { return Math.max(0, 1 - Math.abs(d)); });
     ns.forEach(function (n, i) {
-      var d = D[i], x = place(at + d) - here; ns.forEach(function (m, j) { if (j !== i && on[j]) x += (d > D[j] ? 1 : -1) * on[j] * m.more / 2; });
+      var d = D[i], x = C[i] - here; ns.forEach(function (m, j) { if (j !== i && on[j]) x += (d > D[j] ? 1 : -1) * on[j] * m.more / 2; });
       n.el.style.transform = "translate3d(" + (x - n.el.offsetWidth / 2) + "px,0,0)" + " scale(" + (SMALL + (1 - SMALL) * on[i]) + ")";
       n.el.style.color = "color-mix(in srgb, var(--ink) " + Math.round(100 * on[i]) + "%, var(--mid))"; n.el.style.opacity = Math.max(0, Math.min(1, (2.5 - Math.abs(d)) * 2.5));
     });
@@ -930,7 +926,7 @@
   function draw() {
     names();
     cs.forEach(function (k, i) {
-      var d = mod(i - at); if (d > N / 2) d -= N; var a = Math.abs(d), n = Math.min(a, 1), way = d < 0 ? -1 : 1;
+      var d = i - at, a = Math.abs(d), n = Math.min(a, 1), way = d < 0 ? -1 : 1;
       k.el.style.transform = "translate3d(" + way * (n * g.one + Math.max(0, a - 1) * g.far) + "px,0,0) scale(" + (1 - (1 - g.s) * n) + ")";
       k.im.style.transform = "translate3d(" + -way * n * k.lean + "px,0,0)";
     });
@@ -938,24 +934,25 @@
   function tick(t) {
     var dt = Math.min(.032, (t - t0) / 1000); t0 = t;
     var x = at - goal, e = Math.exp(-SPEED * dt), q = (v + SPEED * x) * dt; at = goal + (x + q) * e; v = (v - SPEED * q) * e;
-    if (Math.abs(at - goal) < .0004 && Math.abs(v) < .004) { at = goal = mod(goal); v = 0; raf = 0; draw(); return; }
+    if (Math.abs(at - goal) < .0004 && Math.abs(v) < .004) { at = goal; v = 0; raf = 0; draw(); return; }
     draw(); raf = requestAnimationFrame(tick);
   }
-  function run() { if (still) { at = goal = mod(goal); v = 0; draw(); return; } if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
-  function label() { var c = mod(goal); ns.forEach(function (n, i) { if (i === c) n.el.setAttribute("aria-current", "true"); else n.el.removeAttribute("aria-current"); }); cs.forEach(function (k, i) { k.el.classList.toggle("on", i === c); k.el.tabIndex = i === c ? 0 : -1; k.el.setAttribute("aria-hidden", i !== c); }); under.innerHTML = '<span>' + WORK[c].name + ". </span>" + WORK[c].line; ns.forEach(function (n, i) { n.el.tabIndex = i === c ? 0 : -1; }); }
+  function run() { if (still) { at = goal; v = 0; draw(); return; } if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
+  function label() { var c = goal; $(".sw-go.p").setAttribute("aria-disabled", c === 0); $(".sw-go.n").setAttribute("aria-disabled", c === N - 1); ns.forEach(function (n, i) { if (i === c) n.el.setAttribute("aria-current", "true"); else n.el.removeAttribute("aria-current"); }); cs.forEach(function (k, i) { k.el.classList.toggle("on", i === c); k.el.tabIndex = i === c ? 0 : -1; k.el.setAttribute("aria-hidden", i !== c); }); under.innerHTML = '<span>' + WORK[c].name + ". </span>" + WORK[c].line; ns.forEach(function (n, i) { n.el.tabIndex = i === c ? 0 : -1; }); }
   // only the picture in the middle plays, once, after it has arrived; the others rest on their last frame
   var mid = -1, wait = 0, seen = false;
-  function show(ms) { var c = mod(goal); if (c === mid || !seen || still) return; clearTimeout(wait); if (mid >= 0) cs[mid].pic.rest(); mid = c; cs[c].pic.first(); wait = setTimeout(cs[c].pic.play, ms); }
+  function show(ms) { var c = goal; if (c === mid || !seen || still) return; clearTimeout(wait); if (mid >= 0) cs[mid].pic.rest(); mid = c; cs[c].pic.first(); wait = setTimeout(cs[c].pic.play, ms); }
   if (!still) cs[0].pic.first();
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; show(500); }, { threshold: .6 }).observe(st);
-  function to(n) { goal = n; label(); show(420); run(); }
+  // the row stops at its first and last picture
+  function to(n) { goal = Math.max(0, Math.min(N - 1, n)); label(); show(420); run(); }
   $(".sw-go.p").onclick = function () { to(goal - 1); }; $(".sw-go.n").onclick = function () { to(goal + 1); };
   // a finger holds the row directly, and lets go into the same spring
   var f = null;
   st.addEventListener("touchstart", function (e) { var p = e.touches[0]; f = { x: p.clientX, y: p.clientY, at: at, on: false, lx: p.clientX, lt: e.timeStamp, sp: 0 }; }, { passive: true });
   st.addEventListener("touchmove", function (e) {
     if (!f) return; var p = e.touches[0], dx = p.clientX - f.x; if (!f.on) { if (Math.abs(dx) < 8) return; if (Math.abs(p.clientY - f.y) > Math.abs(dx)) { f = null; run(); return; } f.on = true; f.x = p.clientX; dx = 0; f.at = at; cancelAnimationFrame(raf); raf = 0; }
-    var ms = e.timeStamp - f.lt; if (ms > 0) f.sp = -(p.clientX - f.lx) / g.one / ms * 1000; f.lx = p.clientX; f.lt = e.timeStamp; at = f.at - dx / g.one; draw();
+    var ms = e.timeStamp - f.lt; if (ms > 0) f.sp = -(p.clientX - f.lx) / g.one / ms * 1000; f.lx = p.clientX; f.lt = e.timeStamp; at = f.at - dx / g.one; if (at < 0) at *= .3; else if (at > N - 1) at = N - 1 + (at - N + 1) * .3; draw();
   }, { passive: true });
   function drop(e) { if (!f) return; var h = f; f = null; if (!h.on) return; if (e.cancelable) e.preventDefault(); var base = Math.round(h.at), n = Math.round(at + Math.max(-1, Math.min(1, h.sp * .18))); v = Math.max(-6, Math.min(6, h.sp)); to(Math.max(base - 1, Math.min(base + 1, n))); }
   st.addEventListener("touchend", drop); st.addEventListener("touchcancel", drop);
@@ -997,9 +994,8 @@
       title: "Ask a question about a video. Land on the moment that answers it.",
       text: "A document has headings and a table of contents. A video only has time, so finding one part of a 74 minute talk means dragging the scrubber and guessing. Prompted Find breaks a long video into labeled parts by meaning. Ask a question, and the parts that answer it light up on the timeline. One click jumps there." },
     "Xcode Symbol Browser": { url: "/projects/xcode-symbol-browser.html", kind: "more",
-      title: "See which symbols the agent touched, before you open a file.",
-      text: "Since Xcode 26.3, agents edit your project on their own. What comes back is a list of files. Xcode Symbol Browser is a concept for Xcode that marks the classes and functions the agent changed, and shows what depends on them. It grows out of a 2024 prototype for finding your way around a new codebase.",
-      src: ["Apple Newsroom, 3 Feb 2026", "https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/"] },
+      title: "Browse a codebase by its symbols, and see the code without opening a file.",
+      text: "In a codebase you don\u2019t know, finding one function means guessing which file it is in. Xcode Symbol Browser is a concept for Xcode that shows what is in the code, not where it is kept: modules, then types, then members, side by side in columns. Pick one, and its code opens right below. It began as a 2024 prototype for finding your way around a new codebase." },
     "Trails": { url: "https://youtu.be/BYO3REaPhIc", kind: "demo",
       title: "Read a document and everything it cites, side by side.",
       text: "When a paper points to dozens of sources, checking each one means switching tabs and losing your place. Trails is a Safari feature that keeps your main document on the left and opens what it cites on the right, whether that is a web page, a PDF or a video. As you scroll, each source opens at the exact part being cited, joined to the line that cites it. Follow a source\u2019s own references, and they open in the next pane." }
@@ -1096,11 +1092,8 @@
   var PAGE = '<div class="pg"><span class="sk" style="width:46%;height:9px"></span><span class="sk" style="width:90%"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:86%"></span><span class="sk" style="width:58%"></span></div>';
   var FILES = [["Sources", 0, 1], ["App", 1, 1], ["AppDelegate.swift", 2], ["Models", 1, 1], ["Branch.swift", 2], ["Commit.swift", 2], ["GitRepository.swift", 2], ["Remote.swift", 2], ["Views", 1, 1], ["CommitList.swift", 2], ["DiffView.swift", 2], ["Sidebar.swift", 2], ["Utilities", 1, 1], ["Extensions.swift", 2], ["Shell.swift", 2]].reduce(function (h, f) { return h + '<div class="f' + (f[2] ? ' dir' : '') + '" style="--in:' + f[1] + '"><i></i>' + f[0] + '</div>'; }, '');
   var CODE = [40, 72, 64, 30, 0, 56, 80, 68, 44, 0, 62, 76, 38].reduce(function (h, w) { return h + (w ? '<span class="sk" style="width:' + w + '%"></span>' : '<span></span>'); }, '');
-  // Xcode Symbol Browser, after: a run of symbols of one kind, each with its letter badge; one may be picked,
-  // and a symbol the agent changed carries an orange mark (a count, "edited" or "new")
-  function sym(k, c, names, pick, how, mk) { mk = mk || {}; return names.reduce(function (h, n, i) { return h + '<span' + (i === pick ? ' class="' + how + '"' : '') + '><b class="bd" style="--bd:' + c + '">' + k + '</b><s class="nm">' + n + '</s>' + (mk[n] ? '<em class="mk">' + mk[n] + '</em>' : '') + '</span>'; }, ''); }
-  // Xcode Symbol Browser, Today: what the agent hands back is a list of files
-  var REPORT = '<div class="rep"><b>Agent</b><span>Changed 2 files</span><span class="fl">Tree.swift <i class="p">+6</i> <i class="m">\u22122</i></span><span class="fl">Hash.swift <i class="p">+1</i> <i class="m">\u22121</i></span></div>';
+  // Xcode Symbol Browser, after: a run of symbols of one kind, each with its letter badge; one may be picked
+  function sym(k, c, names, pick, how) { return names.reduce(function (h, n, i) { return h + '<span' + (i === pick ? ' class="' + how + '"' : '') + '><b class="bd" style="--bd:' + c + '">' + k + '</b><s class="nm">' + n + '</s></span>'; }, ''); }
   // Trails: two documents side by side, a heading and lines of text in each
   function doc(side, ws) { var l = ws.concat(ws).reduce(function (h, w) { return h + '<span class="sk" style="width:' + w + '%"></span>'; }, ''); return '<div class="doc ' + side + '"><div class="ls"><span class="sk h"></span>' + l + '</div></div>'; }
   var DOC_L = doc("l", [92, 86, 90, 70, 0, 88, 94, 84, 60, 0, 90, 82, 76]), DOC_R = doc("r", [88, 94, 72, 0, 90, 84, 92, 66, 0, 86, 90, 80, 58]);
@@ -1122,9 +1115,9 @@
       a: '<div class="vid"><i></i></div><div class="bar"><b class="ph"></b></div><div class="tm"><span>0:00</span><span>1:14:31</span></div>',
       bb: '<div class="vid"><i></i></div><div class="ask"><span>Where do they talk about landing?</span><em>Landing &middot; 29:48</em></div><div class="segs"><i style="--d:.3s"></i><i style="--d:.4s"></i><i class="hit" style="--d:.5s"></i><i style="--d:.6s"></i><b class="ph"></b></div><div class="lbls"><span>Mission</span><span>Heat shields</span><span class="hit">Landing</span><span>Q&amp;A</span></div>' },
     "Xcode Symbol Browser": { cls: "p-xs", b: "Symbol Browser",
-      a: '<div class="nav"><div class="tree">' + FILES + FILES + '</div></div><div class="code">' + CODE + '</div>' + REPORT,
-      bb: '<div class="cols"><div class="col" style="--d:.1s">' + sym("A", "#8E8E93", ["QueryEngine", "SourceControl", "SPMBuildCore", "SPMBuild", "SPMSQLite3"], 1, "via", { SourceControl: "3" }) + '</div><div class="col" style="--d:.4s">' + sym("C", "#AF52DE", ["GitRepository"]) + sym("S", "#AE52C2", ["Hash", "Commit", "Tree", "Entry"], 2, "on", { Hash: "1", Tree: "2" }) + '</div><div class="col" style="--d:.7s">' + sym("P", "#34C759", ["location", "contents"]) + sym("M", "#3E83D6", ["init(location:contents:)", "lookup(_:)"], 1, "on", { "init(location:contents:)": "new", "lookup(_:)": "edited" }) + '</div></div>' +
-        '<div class="src"><span><em>355</em><span><i class="kw">public func</i> lookup(_ name: <i class="ty">String</i>) -> <i class="ty">Entry</i>? {</span></span><span class="use"><em></em><span>Used in 14 places</span></span><span><em>350</em><span><i class="kw">public init</i>(location: <i class="ty">Location</i>, contents: [<i class="ty">Entry</i>])</span></span></div>' },
+      a: '<div class="nav"><div class="tree">' + FILES + FILES + '</div></div><div class="code">' + CODE + '</div>',
+      bb: '<div class="cols"><div class="col" style="--d:.1s">' + sym("A", "#8E8E93", ["QueryEngine", "SourceControl", "SPMBuildCore", "SPMSQLite3", "Workspace"], 1, "via") + '</div><div class="col" style="--d:.4s">' + sym("C", "#AF52DE", ["GitRepository"]) + sym("S", "#AE52C2", ["Hash", "Commit", "Tree"], 2, "via") + sym("E", "#D9782D", ["Location"]) + '</div><div class="col" style="--d:.7s">' + sym("P", "#34C759", ["location", "contents"], 1, "on") + sym("M", "#3E83D6", ["init(location:\u2026)"]) + '</div></div>' +
+        '<div class="src"><span><em>346</em><span><i class="kw">public struct</i> <i class="ty">Tree</i> {</span></span><span><em>347</em><span>&nbsp; <i class="kw">public let</i> location: <i class="ty">Location</i></span></span><span class="on"><em>348</em><span>&nbsp; <i class="kw">public let</i> contents: [<i class="ty">Entry</i>]</span></span><span><em>350</em><span>&nbsp; <i class="kw">public init</i>(location: <i class="ty">Location</i>, \u2026)</span></span></div>' },
     "Trails": { cls: "p-tr", b: "Trails",
       a: '<div class="tabs">' + new Array(9).join('<i></i>') + '<b class="cur"></b></div><div class="pgx">' + DOC_L.replace('doc l', 'doc one') + '</div>',
       bb: DOC_L + '<div class="doc r v"><div class="vid2"><i></i></div><div class="ls">' + DOC_R.split('<div class="ls">')[1] + '<div class="hl" style="left:6%;width:39%;top:52%"></div>' +
@@ -1149,7 +1142,9 @@
   var GO = { more: ["Learn more", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
     demo: ["Watch demo", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>'] };
   function key(name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
-  function openPop(pc, from, push) {
+  // walk: the pieces back and next go through, set when the pop-up opens
+  var walk = PIECES;
+  function openPop(pc, from, push, stepped) {
     var d = INFO[pc[0]], body = document.getElementById("labPopB"); shown = pc;
     sheet.style.setProperty("--c", paper(0)); sheet.style.setProperty("--t", inkBar(paper(0)));
     var pt = document.getElementById("labPopT"); pt.className = pc[2] ? "pkg" : ""; pt.innerHTML = '<i class="od" style="background:' + dotc(pc) + '"></i>' + esc(pc[0]) + (pc[2] ? ' <span class="npmtag">npm</span>' : '');
@@ -1158,6 +1153,9 @@
     body.insertAdjacentHTML("beforeend", '<div class="about"><h3>' + esc(d.title) + '</h3>' + (d.text ? '<p>' + esc(d.text).replace(/agent-approvals/g, '<span class="nw">agent-approvals</span>') + '</p>' : '') + (d.src ? '<p class="src">Source: <a href="' + d.src[1] + '" target="_blank" rel="noopener">' + esc(d.src[0]) + '</a></p>' : '') + '</div><div class="foot"><a class="go" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (d.kind === "demo" ? g[1] + g[0] : g[0] + g[1]) + '</a>' + (d.npm ? '<button type="button" class="npm" aria-label="Copy ' + d.npm + '">' + d.npm + '<span>Copy</span></button>' : '') + (d.also ? '<a class="also" href="' + d.also[1] + '">' + esc(d.also[0]) + '</a>' : '') + '</div>');
     var cp = body.querySelector(".npm");
     if (cp) cp.addEventListener("click", function () { var t = cp.querySelector("span"); (navigator.clipboard ? navigator.clipboard.writeText(d.npm) : Promise.reject()).then(function () { t.textContent = "Copied"; setTimeout(function () { t.textContent = "Copy"; }, 1600); }, function () {}); });
+    if (!stepped) walk = !wall.hidden || PIECES.indexOf(pc) < 0 ? ALL : PIECES;
+    var at = walk.indexOf(pc);
+    pop.querySelectorAll(".step").forEach(function (b) { b.setAttribute("aria-disabled", !walk[at + +b.dataset.step]); });
     body.scrollTop = 0; if (from) last = from;
     if (push) { history.pushState({ lab: key(pc[0]) }, "", "#lab-" + key(pc[0])); pushed = true; }
     if (pop.hidden) { pop.hidden = false; document.documentElement.style.overflow = "hidden"; }
@@ -1184,14 +1182,15 @@
     turning = fw.animate([{ transform: "none" }, { transform: pose(flipB) + " rotateY(-180deg)" }], { duration: 520, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" });
     turning.onfinish = finish;
   }
-  // back and next: the same pop-up takes the next piece, and the shelf follows, so closing turns into that card
+  // back and next: the same pop-up takes the next piece, and the shelf follows, so closing turns into that card; it stops at the first and the last
   function step(d) {
     if (pop.hidden || pop.classList.contains("closing")) return;
+    var pc = walk[walk.indexOf(shown) + d]; if (!pc) return;
     if (turning) { turning.onfinish = null; turning.cancel(); turning = null; flat(); }
-    var all = !wall.hidden || PIECES.indexOf(shown) < 0, list = all ? ALL : PIECES, pc = list[(list.indexOf(shown) + d + list.length) % list.length], focus = document.activeElement, b = all && !wall.hidden ? tiles[ALL.indexOf(pc)] : home(pc), move = !reduce && fw.animate, old = move && leave(), shelf = b.parentNode;
+    var focus = document.activeElement, b = home(pc), move = !reduce && fw.animate, old = move && leave(), shelf = b.parentNode;
     shelf.classList.add("still"); if (b._s) b._s.stop(); if (flipB) { flipB.classList.remove("away"); flipB = b; b.classList.add("away"); }
     void shelf.offsetWidth; shelf.classList.remove("still");
-    pop.classList.add("flip"); openPop(pc, b, false); history.replaceState({ lab: key(pc[0]) }, "", "#lab-" + key(pc[0]));
+    pop.classList.add("flip"); openPop(pc, b, false, true); history.replaceState({ lab: key(pc[0]) }, "", "#lab-" + key(pc[0]));
     if (focus && focus.matches && focus.matches(".step")) focus.focus({ preventScroll: true });
     if (move) pass(d, old);
   }
@@ -1296,15 +1295,21 @@
 
   /* See all work: the Lab pieces and the selected ones together. The selected ones have a drawing in the Lab's style, and their pop-up shows their picture. */
   var MORE = [["Rapid UI Prototyping", "", false, "make", "#D77757", "#FFFFFF"], ["Prompted Find", "", false, "find", "#5856D6", "#FF453A"], ["Session Indicator", "", false, "pill", "#FF9500", "#FFFFFF"], ["Smart Find", "", false, "name", "#3B7BF6", "#FFFFFF"], ["Xcode Symbol Browser", "", false, "cols", "#2B57A3", "#6FA0FF"]], PIC = {};
-  ACTS.make = { n: 5, cls: ["", "cu", "pn", "pn hl", "pn"], d: [0, 0, .5, .62, .74],
-    a: [[8, 33, 4, 4], [14, 31.5, 1.2, 7], [8, 88, 25, 0], [37.5, 88, 25, 0], [67, 88, 25, 0]], b: [[8, 33, 62, 4], [72, 31.5, 1.2, 7], [8, 50, 25, 38], [37.5, 50, 25, 38], [67, 50, 25, 38]] };
+  // a small Mac: a command is typed at the bottom of its screen, and its line lights up
+  ACTS.make = { n: 13, cls: ["bd", "bd ft", "sc", "sl", "sl", "", "", "", "", "", "ty", "cu", "hl"], d: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .3, .3, 1],
+    a: [[22.9, 30, 54.3, 55.5], [28.8, 85.5, 42.5, 7.1], [28.2, 34.7, 43.7, 36.6], [28.2, 77.2, 10.6, 2.4], [51.8, 77.2, 20.1, 2.4], [32.9, 38.9, 22.4, 2.4], [32.9, 44, 10.6, 2.4], [32.9, 49.2, 13, 2.4], [32.9, 54.4, 13, 2.4], [32.9, 59.6, 10.6, 2.4], [32.9, 65.9, 0, 2.4], [34.1, 64.9, 1.2, 4.2], [30.5, 37.7, 0, 4.7]],
+    b: [[22.9, 30, 54.3, 55.5], [28.8, 85.5, 42.5, 7.1], [28.2, 34.7, 43.7, 36.6], [28.2, 77.2, 10.6, 2.4], [51.8, 77.2, 20.1, 2.4], [32.9, 38.9, 22.4, 2.4], [32.9, 44, 10.6, 2.4], [32.9, 49.2, 13, 2.4], [32.9, 54.4, 13, 2.4], [32.9, 59.6, 10.6, 2.4], [32.9, 65.9, 22.4, 2.4], [56.5, 64.9, 1.2, 4.2], [30.5, 37.7, 38.9, 4.7]] };
   ACTS.pill = { n: 13, cls: ["pl", "", "", "hot", "", "", "po", "", "ln", "hot", "ln", "", "ln"], d: [0, .1, .16, .22, .28, .34, .5, .7, .7, .8, .8, .9, .9],
     a: [[44, 32, 12, 13], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [16, 52, 68, 0], [22, 56, 0, 0], [31, 57, 0, 3], [22, 56, 0, 0], [31, 57, 0, 3], [22, 56, 0, 0], [31, 57, 0, 3]],
     b: [[24, 32, 52, 13], [30, 36, 4.6, 5], [39, 36, 4.6, 5], [48, 36, 4.6, 5], [57, 36, 4.6, 5], [66, 36, 4.6, 5], [16, 52, 68, 38], [22, 58, 4.6, 5], [31, 59, 34, 3], [22, 68.5, 4.6, 5], [31, 69.5, 44, 3], [22, 79, 4.6, 5], [31, 80, 28, 3]] };
   ACTS.name = { n: 9, cls: ["ic", "hl", "", "ic", "hl", "", "ic", "hl", ""], d: [0, .2, .2, .1, .45, .45, .2, .7, .7],
     a: [[10, 33, 16, 14], [32, 35, 56, 4], [32, 42, 50, 3], [10, 53, 16, 14], [32, 55, 56, 4], [32, 62, 46, 3], [10, 73, 16, 14], [32, 75, 56, 4], [32, 82, 52, 3]],
     b: [[10, 33, 16, 14], [32, 34, 34, 6.5], [32, 43, 20, 2.5], [10, 53, 16, 14], [32, 54, 44, 6.5], [32, 63, 24, 2.5], [10, 73, 16, 14], [32, 74, 28, 6.5], [32, 83, 18, 2.5]] };
-  document.querySelectorAll(".sw-card").forEach(function (c) { var n = c.dataset.name; PIC[n] = c.dataset.id; if (!INFO[n]) INFO[n] = { url: c.getAttribute("href"), kind: "more", title: c.dataset.line, text: "" }; });
+  var SAY = {
+    "Rapid UI Prototyping": "Say your idea in one sentence, and /prototype builds three working versions to pick from. Then /test checks the one you picked, /craft works on how it feels, /video films it in 30 seconds, and /page puts it all on one page to share.",
+    "Session Indicator": "With several agents running, you keep switching windows to see which one is done and which one is stuck. Session Indicator gives each one a dot in the menu bar. Motion means it is working, color means it needs you. Open the list and approve from there.",
+    "Smart Find": "Your Mac names things by rule: a date, a number, or just Untitled. Smart Find reads what is inside instead. One press sorts your tabs, one click names a screenshot, and a few words bring the right window to the front." };
+  document.querySelectorAll(".sw-card").forEach(function (c) { var n = c.dataset.name; PIC[n] = c.dataset.id; if (!INFO[n]) INFO[n] = { url: c.getAttribute("href"), kind: "more", title: c.dataset.line, text: SAY[n] || "" }; });
   // the same order as Selected Work, then the rest of the Lab
   var ALL = MORE.concat(PIECES);
   var wall = document.getElementById("labWall"), grid = wall.querySelector(".grid"), allBtn = document.querySelector(".sw-all"), tiles = [];
