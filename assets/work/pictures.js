@@ -56,7 +56,7 @@ function ico(n,k,cx,cy,sc){var h='',a=1-k;
   if(n==2){h+=r(-18,-14.500,36,29,4,W,I,2)+L('M-18-7.500H18',I,1.8)+[0,1,2].map(function(i){return '<circle cx="'+(-13.500+i*4)+'" cy="-11" r="1.200" fill="'+I+'"/>'}).join('');if(a)h+='<g opacity="'+a+'">'+L('M-12-2H4M-12 3H9M-12 8H0',R,2)+'</g>';[8,13,5,15,10].forEach(function(q,i){if(k)h+=r(-12+i*5.400,11.500-q*k,2.800,q*k,1,i==3?'#2F76F6':I)})}
   if(n==2&&k)h+='<g opacity="'+k+'">'+r(-18,-14.5,36,29,4,'none','#2F76F6',2.4)+'</g>';return '<g transform="translate('+cx+' '+cy+') scale('+sc+')">'+h+'</g>'}
 function star(x,y,q,bg,ink){return '<circle cx="'+x+'" cy="'+y+'" r="'+q+'" fill="'+bg+'"/><path d="M'+x+' '+(y-q*.52)+'q'+q*.1+' '+q*.42+' '+q*.52+' '+q*.52+'q-'+q*.42+' '+q*.1+' -'+q*.52+' '+q*.52+'q-'+q*.1+' -'+q*.42+' -'+q*.52+' -'+q*.52+'q'+q*.42+' -'+q*.1+' '+q*.52+' -'+q*.52+'" fill="'+ink+'"/>'}
-function desk(id,h){return '<defs><linearGradient id="'+id+'g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0F5B46"/><stop offset=".55" stop-color="#2F8F6B"/><stop offset="1" stop-color="#9CCB8E"/></linearGradient></defs><clipPath id="'+id+'w"><rect y="6" width="433" height="268" rx="12"/></clipPath><g clip-path="url(#'+id+'w)"><g transform="translate(0 6)"><rect width="433" height="268" fill="url(#'+id+'g)"/><rect width="433" height="268" style="fill:#000;opacity:var(--night)"/>'+r(0,0,433,21,0,'var(--bar)')+T(12,15,'Finder',11.5,I,'start',600)+T(56,15,'File',11.5,I)+T(84,15,'Edit',11.5,I)+T(114,15,'View',11.5,I)+T(421,15,'Wed Oct 7&#160; 9:41 AM',11.5,I,'end')+h+'</g></g>'+r(.5,6.5,432,267,12,'none',R,1)}
+function desk(id,h){return '<defs><linearGradient id="'+id+'g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset=".55" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g3)"/></linearGradient></defs><clipPath id="'+id+'w"><rect y="6" width="433" height="268" rx="12"/></clipPath><g clip-path="url(#'+id+'w)"><g transform="translate(0 6)"><rect width="433" height="268" fill="url(#'+id+'g)"/>'+r(0,0,433,21,0,'var(--bar)')+T(12,15,'Finder',11.5,I,'start',600)+T(56,15,'File',11.5,I)+T(84,15,'Edit',11.5,I)+T(114,15,'View',11.5,I)+T(421,15,'Wed Oct 7&#160; 9:41 AM',11.5,I,'end')+h+'</g></g>'+r(.5,6.5,432,267,12,'none',R,1)}
 var DO=[['Tabs','sorted'],['Screenshots','named'],['Windows','found']];
 S.smart={d:4.6,f:function(t,id){
   var h='',pr=Math.sin(p(t,1.05,1.35)*Math.PI),BX=216.5,BY=232,A=[[-6,8,-7],[2,-9,5],[5,10,-4]];
@@ -86,6 +86,44 @@ S.xcode={d:5.4,f:function(t,id){
   if(f2)h+='<g opacity="'+f2+'">'+ln(182,344,[['/// A Git tree object.','var(--cm)']])+ln(202,346,[['public struct ',P],['Tree',G],[' {',I]])+ln(222,347,[['    public let ',P],['location: ',I],['Location',G]],lo)+ln(242,348,[['    public let ',P],['contents: ',I],['[Entry]',G]],co)+ln(262,350,[['    public init',P],['(location: ',I],['Location',G],[', &hellip;)',I]])+'</g>';
   var k1=e(p(t,.4,1.1)),k2=e(p(t,1.9,2.5)),k3=e(p(t,3.4,3.8));h+=g(m(m(290,268,k1),408,k2),m(m(m(200,127,k1),62,k2),84,k3),'',cur);return win(id,h)}};
 
+/* The backs of the printed cards. v is their own viewBox, n the one on a phone, where f gets small = true. */
+// Rapid UI: one run in Terminal, each command and what came back
+S.rapidBack={d:4.4,v:'0 0 400 282',f:function(t,id){
+  var F=11,h=r(.5,.5,399,281,10,W),y=88;h+='<clipPath id="'+id+'w"><rect x=".5" y=".5" width="399" height="281" rx="10"/></clipPath><g clip-path="url(#'+id+'w)">'+r(0,0,400,24,0,HI)+'</g>'+L('M.5 24H399.5',R,1);
+  ['#FF5F57','#FEBC2E','#28C840'].forEach(function(q,i){h+='<circle cx="'+(14+i*14)+'" cy="12.5" r="4.5" fill="'+q+'"/>'});h+=T(200,16.4,'menu-bar-todo &ndash; Claude Code',11.5,I,'middle',600);
+  h+=g(10,32,'scale(.3)','<g fill="#ca7b5e"><rect x="6" width="96" height="57"/><rect y="18" width="111" height="8"/><rect x="6" y="63" width="6" height="8"/><rect x="21" y="63" width="6" height="8"/><rect x="84" y="63" width="6" height="8"/><rect x="96" y="63" width="6" height="8"/></g><g fill="#000"><rect x="24" y="15" width="6" height="11"/><rect x="75" y="15" width="7" height="11"/></g>');
+  h+=T(56,41,'Claude Code',F,I,'start',700,MONO)+T(135,41,'v2.1.336',F,M,'start',400,MONO)+T(56,55,'~/ideas/menu-bar-todo',F,M,'start',400,MONO);
+  [['/prototype a to-do list in the Mac menu bar','Three working options: Menu, Popover, In the Bar'],['/test','Broke it on purpose, and fixed it'],['/craft','The check fills, the row folds away'],['/video','A 30-second video'],['/page','A page to share it']].forEach(function(q,i){
+    var a=.15+i*.8,k=typed(q[0],p(t,a,a+.35)),b=p(t,a+.45,a+.6),yy=76+i*30;if(p(t,a,a+.01))h+=T(10,yy,'&gt;',F,M,'start',400,MONO)+T(23,yy,k,F,I,'start',400,MONO);if(b)h+='<g opacity="'+b+'"><circle cx="13.3" cy="'+(yy+10.5)+'" r="3" fill="#2EA44F"/>'+T(23,yy+14.5,q[1],F,M,'start',400,MONO)+'</g>'});
+  h+=L('M10 228H390M10 252H390',R,1)+T(10,244,'&#10095;',F,I,'start',400,MONO)+r(23,234,6.6,13,0,'var(--soft)')+T(10,269,'auto mode on',F,'var(--gold)','start',400,MONO)+T(97,269,'(shift+tab to cycle)',F,M,'start',400,MONO);
+  return h+r(.5,.5,399,281,10,'none',R,1)}};
+
+// Session Indicator: the pill, its list, and what each part is for
+S.siBack={d:3.2,v:'0 0 800 262',n:'428 0 312 262',f:function(t,id,small){
+  var C=['var(--ink)','#F0982E','#E5483A','#2EA44F','none'],h='',a=p(t,.1,.5),b=o(p(t,1,1.5)),d=p(t,2.2,2.6);
+  function dot(x,y,q,i){return '<circle cx="'+x+'" cy="'+y+'" r="'+(i==4?q-.5:q)+'" fill="'+C[i]+'"'+(i==4?' stroke="'+I+'"':'')+'/>'}
+  function btn(x,w,y,s,f){return r(x-w,y-9.5,w,19,9.5,f?'#2F76F6':'none',f?'#2F76F6':R,1)+T(x-w/2,y+4,s,11.5,f?'#fff':I,'middle',500)}
+  h+='<g opacity="'+a+'">'+r(604,2,124,30,15,W,R,1);for(var i=0;i<5;i++)h+=dot(622+i*22,17,6.2,i);h+='</g>';
+  if(b){var q=r(440,44,288,206,10,W,R,1)+T(454,67,'Agent Sessions',13,I,'start',600)+T(714,67,'5 sessions',12,M,'end');
+    [['run-tests','Working&#160; 6m'],['analyze-codebase',''],['write-docs',''],['deploy-pipeline','Done&#160; 2m'],['refactor-api','Idle&#160; 12m']].forEach(function(n,i){var y=94+i*33;if(i==1)q+=r(445,y-15,278,30,6,'var(--sel)');q+=dot(459,y,4.4,i)+T(472,y+4.4,n[0],13,I)+(i==1?btn(652,54,y,'Reject')+btn(715,58,y,'Approve',1):i==2?btn(715,48,y,'Retry',1):T(714,y+4.4,n[1],12,M,'end'))});
+    h+='<g opacity="'+b+'" transform="translate(0 '+(b-1)*8+')">'+q+'</g>'}
+  if(d)h+=g(m(745,700,e(p(t,2.2,2.9))),m(180,133,e(p(t,2.2,2.9))),'',cur);
+  if(!small){[[17,'The pill lives in the menu bar, one dot','for each agent and the state it is in',a,60],[64,'See every session running at once','',b,128],[127,'Answer from the menu, without','switching windows',d,174]].forEach(function(n,i){function no(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+I+'"/>'+T(x,y+4.3,i+1,12,W,'middle',600)}
+    h+='<g opacity="'+n[3]+'">'+no(756,n[0])+no(12,n[4])+T(34,n[4]+5,n[1],15,I)+T(34,n[4]+25,n[2],15,I)+'</g>'})}
+  return h}};
+
+// Xcode Symbol Browser: the same symbols as indents, then in columns
+S.xcodeBack={d:3.6,v:'0 0 800 252',n:'0 0 384 226',f:function(t,id,small){
+  var h='',X=small?0:300,w=small?128:166,F=small?12.5:13.5,k=[o(p(t,.9,1.3)),o(p(t,1.6,2)),o(p(t,2.3,2.7))];
+  function row(x,y,ww,n,s,z){return (s?r(x,y-12,ww,24,5,s==2?'#2F76F6':HI):'')+T(x+9,y+(z||F)*.34,n,z||F,s==2?'#fff':I,'start',s?600:400)}
+  if(!small){h+=T(0,14,'Indented',13,M)+r(.5,26.5,250,224,8,W,R,1);
+    [[0,'QueryEngine',0],[0,'SourceControl',1],[1,'Commit',0],[1,'Tree',1],[2,'init(location:contents:)',0],[2,'lookup(_:)',2],[1,'Location',0],[0,'SourceKitLSPAPI',0]].forEach(function(n,i){var y=49+i*25.7;h+=row(8+n[0]*26,y,234-n[0]*26,n[1],n[2],12.5)});h+=L('M264 138h20M278 132l6 6-6 6',I,1.4)}
+  var top=small?0:26;h+=(small?'':T(X,14,'In columns',13,M))+r(X+.5,top+.5,w*3+(small?-1:1),small?225:224,8,W,R,1);
+  [['Module',['PackageModel','QueryEngine','SourceControl','SourceKitLSPAPI','SPMBuildCore'],2],['Type',['Hash','Commit','Tree','Location','Entry'],2],['Member',['location','contents','init(location:&hellip;)','lookup(_:)'],3]].forEach(function(q,c){
+    var x=X+c*w,s='';if(c)s+=L('M'+x+' '+(top+10)+'V'+(top+184),R,1);q[1].forEach(function(n,i){s+=row(x+7,top+27+i*34,w-14,n,i==q[2]?(c==2?2:1):0)});s+=T(x+16,top+209,q[0],12.5,M);
+    if(c)s+=L(c==1?'M'+(x-7)+' '+(top+95)+'H'+(x+7):'M'+(x-7)+' '+(top+95)+'H'+x+'V'+(top+129)+'H'+(x+7),I,1.2);h+='<g opacity="'+k[c]+'" transform="translate('+(k[c]-1)*10+' 0)">'+s+'</g>'});
+  return h}};
+
 // change only what is different, so an image that stays on screen is never loaded or drawn again from scratch
 var box=document.createElementNS('http://www.w3.org/2000/svg','svg');
 function same(a,b){
@@ -102,9 +140,9 @@ function same(a,b){
   while(x){nx=x.nextSibling;a.removeChild(x);x=nx}
 }
 function load(){['rapid'+(night.matches?'-dark':''),'laptop','snow','map','beams-'+(night.matches?'dark':'light')].forEach(function(n){var i=new Image();i.src='/assets/work/'+n+'.webp';if(i.decode)i.decode().catch(function(){})})}
-window.workPic=function(host,name){
-  var s=S[name],id='w'+(uid++)+'_',raf=0,now=s.d,rate=Math.max(1,s.d/LONGEST);host.innerHTML='<svg viewBox="0 0 433 280" aria-hidden="true" focusable="false"></svg>';var v=host.firstChild;
-  function at(t){now=t;box.innerHTML=s.f(t,id);same(v,box)}
+window.workPic=function(host,name,small){
+  var s=S[name],id='w'+(uid++)+'_',raf=0,now=s.d,rate=Math.max(1,s.d/LONGEST),view=small&&s.n||s.v||'0 0 433 280',box4=view.split(' ');host.style.setProperty('--ar',box4[2]/box4[3]);host.innerHTML='<svg viewBox="'+view+'" aria-hidden="true" focusable="false"></svg>';var v=host.firstChild;
+  function at(t){now=t;box.innerHTML=s.f(t,id,small);same(v,box)}
   function stop(){cancelAnimationFrame(raf);raf=0}
   function play(){stop();if(still){at(s.d);return}var t0=0;raf=requestAnimationFrame(function k(n){if(!t0)t0=n;if(!host.isConnected){raf=0;return}var t=Math.min(s.d,(n-t0)/1000*rate);at(t);raf=t<s.d?requestAnimationFrame(k):0})}
   if(night.addEventListener)night.addEventListener('change',function(){if(host.isConnected&&!raf)at(now)});

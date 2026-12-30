@@ -76,18 +76,18 @@
     .sw-stage { --pk: 56px; --gp: 14px; --s: .86; --cw: calc(100cqw - 2 * (var(--pk) + var(--gp))); --ch: calc(var(--cw) / 1.5454); position: relative; height: var(--ch); overflow: hidden; overflow: clip visible; touch-action: pan-y; }
     .sw-card { position: absolute; left: calc(50% - var(--cw) / 2); top: 0; width: var(--cw); height: var(--ch); will-change: transform; user-select: none; -webkit-user-select: none; }
     .sw-card:not(.on) { pointer-events: none; }
-    .sw-pic { --line: #D4D3CF; --win: #FEFEFD; --hi: #E6E5E1; --code: #FAF9F7; --sel: #DCE8FF; --kw: #9B2393; --ty: #2B6F7A; --cm: #3F7A34; --bar: rgba(236,228,222,.82); --hit: #FCD33B; --night: 0; --act: #1D62E0; --scr: #FDFCFA; --type: #222222; --pick: #F6DDD2; --soft: #777777; }
-    @media (prefers-color-scheme: dark) { .sw-pic { --line: #3A3A3A; --win: #222222; --hi: #3A3A3C; --code: #1D1D1F; --sel: #1E3A66; --kw: #FF7AB2; --ty: #7FD1DE; --cm: #84C77A; --bar: rgba(30,28,34,.82); --night: .5; --act: #7FB0FF; --scr: #1D1D1F; --type: #F2F2F2; --pick: #5C382C; --soft: #A0A0A0; } }
+    .sw-pic { --line: #D4D3CF; --win: #FEFEFD; --hi: #E6E5E1; --code: #FAF9F7; --sel: #DCE8FF; --kw: #9B2393; --ty: #2B6F7A; --cm: #3F7A34; --bar: rgba(236,228,222,.82); --hit: #FCD33B; --act: #1D62E0; --scr: #FDFCFA; --type: #222222; --pick: #F6DDD2; --g1: #6FA68F; --g2: #B4D3B6; --g3: #EEF0D2; --soft: #777777; --gold: #8A6D1F; }
+    @media (prefers-color-scheme: dark) { .sw-pic { --line: #3A3A3A; --win: #222222; --hi: #3A3A3C; --code: #1D1D1F; --sel: #1E3A66; --kw: #FF7AB2; --ty: #7FD1DE; --cm: #84C77A; --bar: rgba(30,28,34,.82); --act: #7FB0FF; --scr: #1D1D1F; --type: #F2F2F2; --pick: #5C382C; --g1: #1D4438; --g2: #37695A; --g3: #7FA58A; --soft: #A0A0A0; --gold: #D9B84A; } }
     .sw-pic svg { display: block; width: 100%; height: 100%; overflow: visible; } .sw-pic svg svg { overflow: hidden; }
     .sw-card .sw-pic { position: absolute; left: 7%; top: 7%; width: 86%; height: 86%; opacity: .3; filter: drop-shadow(0 1px 1px rgba(0,0,0,.16)) drop-shadow(5px 9px 11px rgba(0,0,0,.15)); transition: opacity .35s ease; }
     .sw-card.on .sw-pic { opacity: 1; }
     .sw-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
     .sw-go { position: absolute; z-index: 2; top: 7%; height: 86%; width: var(--pk); min-width: 32px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
     .sw-go.p { left: 0; } .sw-go.n { right: 0; }
-    .sw-go[aria-disabled="true"] { cursor: default; opacity: .22; }
+    .sw-go[aria-disabled="true"] { visibility: hidden; }
     .sw-go svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
     .sw-go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
-    @media (hover: hover) and (pointer: fine) { .sw-go.p:not([aria-disabled="true"]):hover svg { transform: translateX(-3px); } .sw-go.n:not([aria-disabled="true"]):hover svg { transform: translateX(3px); } }
+    @media (hover: hover) and (pointer: fine) { .sw-go.p:hover svg { transform: translateX(-3px); } .sw-go.n:hover svg { transform: translateX(3px); } }
     .sw-names { position: relative; height: 44px; margin-top: 10px; overflow: hidden; touch-action: pan-y; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
     .sw-names button { position: absolute; left: 50%; top: 0; height: 44px; padding: 0 18px; border: 0; background: none; font: inherit; font-size: 21px; letter-spacing: -.02em; white-space: nowrap; color: var(--mid); cursor: pointer; will-change: transform; }
     .sw-names button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 8px; }
@@ -196,7 +196,7 @@
     .lab .spine .sd { position: absolute; left: 50%; bottom: 14px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; transition: opacity .1s ease; }
     .lab .spine.cur .sd { opacity: 0; }
     .lab .od { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
-    .lab .sheet .bar .od { width: 9px; height: 9px; margin-right: 9px; }
+    .lab .sheet .od { width: 8px; height: 8px; margin-right: 8px; }
     .lab .spine .name { position: absolute; left: 11px; bottom: 29px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5px; font-weight: 500; white-space: nowrap; transition: opacity .2s ease .22s; }
     .lab .spine .open { position: absolute; inset: 25px 14px 3px; width: 192px; opacity: 0; transition: opacity .12s ease; }
     .lab .spine.cur { flex-basis: 220px; }
@@ -261,7 +261,7 @@
     .lab .gh .sheet { width: 100%; height: 100%; max-height: none; }
     .lab .gh * { animation: none !important; transition: none !important; }
     .lab .shelf.still .spine, .lab .shelf.still .spine * { transition: none !important; }
-    .lab .fw { position: relative; width: min(840px, 100%); height: min(560px, 100%); min-height: 0; display: flex; flex-direction: column; }
+    .lab .fw { position: relative; width: min(900px, 100%); height: min(582px, 100%); min-height: 0; display: flex; flex-direction: column; }
     .lab .fw .sheet { width: 100%; height: 100%; min-height: 0; }
     .lab .pop.flip .sheet { animation: none !important; }
     .lab .ff { display: none; position: absolute; inset: 0; transform: rotateY(180deg); pointer-events: none; }
@@ -273,37 +273,39 @@
     /* back and next: in the grey on each side, or in the header when there is no grey */
     .lab .step { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
     .lab .step svg { width: 18px; height: 18px; }
-    .lab .step.side { position: absolute; z-index: 2; top: 50%; margin-top: -24px; left: calc(50% - 420px - 68px); box-shadow: 0 0 0 1px var(--rule); }
-    .lab .step.side[data-step="1"] { left: auto; right: calc(50% - 420px - 68px); }
+    .lab .step.side { position: absolute; z-index: 2; top: 50%; margin-top: -24px; left: calc(50% - 450px - 68px); box-shadow: 0 0 0 1px var(--rule); }
+    .lab .step.side[data-step="1"] { left: auto; right: calc(50% - 450px - 68px); }
     .lab .step.in { display: none; flex: none; width: 40px; height: 44px; margin: 0 -6px; background: transparent; }
-    .lab .step[aria-disabled="true"] { cursor: default; color: color-mix(in srgb, var(--ink) 28%, transparent); } .lab .step.side[aria-disabled="true"] { opacity: .45; }
-    .lab .step:not([aria-disabled="true"]):active { transform: scale(.94); }
+    .lab .step[aria-disabled="true"] { visibility: hidden; }
+    .lab .step:active { transform: scale(.94); }
     .lab .step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .lab .pop.closing .step.side { opacity: 0; }
-    @media (hover: hover) and (pointer: fine) { .lab .step.side:not([aria-disabled="true"]):hover { transform: scale(1.06); } }
-    @media (max-width: 999px) { .lab .step.side { display: none; } .lab .step.in { display: grid; } }
+    @media (hover: hover) and (pointer: fine) { .lab .step.side:hover { transform: scale(1.06); } }
+    @media (max-width: 1059px) { .lab .step.side { display: none; } .lab .step.in { display: grid; } }
     @media (prefers-reduced-motion: reduce) { .lab .step { transition: none; } }
-    .lab .sheet { --r: 16px; --msg: 332px; position: relative; background: var(--c); border-radius: var(--r); width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
-    .lab .sheet .bar { flex: none; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 10px 0 28px; color: var(--ink); }
-    /* the back of a 6 by 4 postcard: the message on the left, a thin line, the picture on the right */
-    .lab .sheet::before { content: ""; position: absolute; left: calc(var(--msg) + 28px); top: 28px; bottom: 28px; width: 1px; background: var(--rule); }
-    .lab .sheet .bar b { flex: 1; min-width: 0; font-size: 21px; font-weight: inherit; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lab .sheet { --r: 16px; position: relative; background: var(--c); border-radius: var(--r); width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+    .lab .sheet .bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 10px 0 32px; align-items: flex-start; color: var(--ink); }
+    /* laid out like the backs of the printed cards (8.5 by 5.5): what it is, its name, the words, the link at the right,
+       the picture across the middle, and a line with the name at the foot */
+    .lab .sheet .knd { position: absolute; left: 32px; top: 26px; font-size: 13px; line-height: 18px; color: var(--mid); display: flex; align-items: center; }
+    .lab .sheet .bar b { flex: 1; min-width: 0; margin-top: 35px; line-height: 32px; font-size: 25px; font-weight: inherit; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* a package keeps its name in code type, with npm beside it in the pop-up */
     .lab .pkg { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: -0.02em; }
-    .lab .sheet .bar b.pkg { font-size: 18px; }
+    .lab .sheet .bar b.pkg { font-size: 21px; }
     .lab .sheet .bar .npmtag { margin-left: 4px; padding: 0 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; font-family: "Geist", system-ui, sans-serif; font-size: 11px; font-weight: 400; line-height: 18px; vertical-align: 2px; letter-spacing: 0; }
     .lab .sheet .x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; }
     .lab .sheet .x:hover { background: rgba(127,127,127,.18); }
     .lab .sheet .x svg { width: 14px; height: 14px; }
-    .lab .sheet .scroll { overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 0 28px 28px; display: grid; grid-template: 1fr auto / calc(var(--msg) - 28px) 1fr; column-gap: 56px; row-gap: 16px; }
-    .lab .sheet .about { padding-top: 14px; display: grid; gap: 12px; align-content: start; }
-    .lab .sheet .about h3 { margin: 0; font-size: 17px; line-height: 1.45; font-weight: inherit; letter-spacing: -.01em; color: var(--ink); text-wrap: pretty; }
-    .lab .sheet .about p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--mid); text-wrap: pretty; }
-    .lab .sheet .about .nw { white-space: nowrap; }
-    .lab .sheet .about .src { font-size: 12.5px; line-height: 1.4; color: var(--mid); }
-    .lab .sheet .about .src a { color: inherit; text-underline-offset: 2px; }
-    .lab .sheet .about .src a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-    .lab .sheet .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lab .sheet .scroll { overflow: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 0 32px; display: grid; grid-template: auto minmax(230px, 1fr) auto / minmax(0, 1fr) auto; column-gap: 40px; }
+    .lab .sheet .about { padding-top: 8px; max-width: 580px; min-height: 104px; }
+    .lab .sheet .about h3 { display: inline; font-size: 15.5px; line-height: 1.55; font-weight: inherit; color: var(--ink); }
+    .lab .sheet .about p { display: inline; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--mid); }
+    .lab .sheet .nw { white-space: nowrap; }
+    .lab .sheet .src { font-size: 13px; line-height: 1.4; color: var(--mid); }
+    .lab .sheet .src a { color: inherit; text-underline-offset: 2px; }
+    .lab .sheet .src a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+    .lab .sheet .acts { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 8px; }
+    .lab .sheet .foot { grid-column: 1 / 3; min-height: 58px; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14.5px; color: var(--ink); } .lab .sheet .foot i { font-style: normal; } .lab .sheet .foot span { color: var(--mid); font-size: 13px; }
     .lab .sheet .npm { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background .2s ease; }
     .lab .sheet .npm span { color: var(--mid); font-size: 13px; }
     @media (hover: hover) and (pointer: fine) { .lab .sheet .npm:hover { background: var(--panel); } }
@@ -311,19 +313,20 @@
     .lab .sheet .go svg { width: 12px; height: 12px; flex: none; }
     .lab .sheet .go { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 400; font-size: 14px; }
     .lab .sheet .go:hover { opacity: .88; }
-    .lab .sheet .also { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; color: var(--mid); font-size: 14px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+    .lab .sheet .also { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; margin-right: -12px; border-radius: 999px; color: var(--mid); font-size: 14px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) { .lab .sheet .also:hover { color: var(--ink); } }
     .lab .sheet .also:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .lab .sheet .x:focus-visible, .lab .sheet .go:focus-visible, .lab .seg2 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* the picture side: it sits straight on the card */
-    .lab .pitch { grid-column: 2; grid-row: 1 / 3; min-width: 0; display: grid; gap: 16px; align-content: center; margin-top: -36px; }
+    /* the picture: it sits straight on the card and takes the room that is left */
+    .lab .pitch { grid-column: 1 / 3; min-width: 0; min-height: 0; padding: 14px 0 20px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; justify-items: center; }
+    .lab .pitch.pic { grid-template-rows: minmax(0, 1fr); }
     .lab .ptop { display: flex; justify-content: center; }
     .lab .seg2 { flex: none; display: flex; padding: 2px; border-radius: 999px; background: var(--seg); }
     .lab .seg2 button { position: relative; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mid); font: inherit; font-size: 13px; cursor: pointer; transition: background .2s ease, color .2s ease; }
     .lab .seg2 button::after { content: ""; position: absolute; inset: -6px 0; }
     .lab .seg2 button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 .5px var(--rule); }
-    .lab .win { position: relative; aspect-ratio: 2 / 1; max-width: 100%; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); overflow: hidden; font-size: 11px; line-height: 1.3; color: var(--ink); }
+    .lab .win { position: relative; aspect-ratio: 2 / 1; height: 100%; max-width: 100%; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); overflow: hidden; font-size: 11px; line-height: 1.3; color: var(--ink); }
     .lab .chrome { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-bottom: 1px solid var(--rule); }
     .lab .chrome i { width: 7px; height: 7px; border-radius: 50%; background: var(--sk); }
     .lab .chrome u { flex: 1; height: 8px; margin: 0 18% 0 12%; border-radius: 4px; background: var(--sk); text-decoration: none; }
@@ -477,39 +480,6 @@
     .lab .p-pf .ask em { font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--sub); opacity: 0; transition: opacity .2s ease; }
     .lab .pitch[data-s="b"] .p-pf .ask em { opacity: 1; transition: opacity .5s ease 1.1s; }
 
-    /* Xcode Symbol Browser: Today a file tree and code; with the browser,
-       symbols in columns, and the code of the picked one below */
-    .lab .p-xs .nav { position: absolute; left: 0; top: 0; bottom: 0; width: 34%; padding: 6px 0; background: var(--skl); border-right: 1px solid var(--rule); overflow: hidden; }
-    .lab .p-xs .tree { display: grid; gap: 1px; }
-    .lab .pitch[data-s="a"] .p-xs .tree { animation: hunt 3s cubic-bezier(.45,0,.4,1) both; }
-    .lab .p-xs .f { display: flex; align-items: center; gap: 4px; padding: 2px 6px 2px calc(6px + var(--in, 0) * 9px); font-size: 9.5px; color: var(--mid); white-space: nowrap; }
-    .lab .p-xs .f i { width: 7px; height: 6px; border-radius: 1.5px; background: var(--sk); flex: none; }
-    .lab .p-xs .f.dir { color: var(--ink); }
-    .lab .p-xs .f.dir i { background: var(--sub); opacity: .55; }
-    .lab .p-xs .code { position: absolute; left: calc(34% + 12px); right: 10px; top: 10px; display: grid; gap: 6px; }
-    .lab .p-xs .code .sk { height: 5px; }
-    /* after its clip: modules, then types, then members, each with its letter badge; the definition shows below */
-    .lab .p-xs .cols { position: absolute; left: 0; right: 0; top: 0; height: 60%; display: flex; border-bottom: 1px solid var(--rule); }
-    .lab .p-xs .col { flex: 1; min-width: 0; padding: 6px 5px; border-right: 1px solid var(--rule); display: grid; align-content: start; gap: 1px; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .2s ease; }
-    .lab .p-xs .col:last-child { border-right: 0; }
-    .lab .pitch[data-s="b"] .p-xs .col { opacity: 1; transform: none; transition: opacity .5s ease var(--d), transform .6s cubic-bezier(.32,.72,0,1) var(--d); }
-    .lab .p-xs .col span { display: flex; align-items: center; gap: 5px; padding: 2px 5px; border-radius: 4px; font-size: 9.5px; white-space: nowrap; overflow: hidden; }
-    .lab .p-xs .col span.via { background: var(--skl); font-weight: 600; }
-    .lab .p-xs .col span.on { background: var(--sub); color: #fff; font-weight: 600; }
-    .lab .p-xs .col span.via::after, .lab .p-xs .col span.on::after { content: "\203A"; margin-left: auto; }
-    .lab .p-xs .col:last-child { flex: 1.45; }
-    .lab .p-xs .col:last-child span.on::after { content: none; }
-    .lab .p-xs .col .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
-    .lab .p-xs .bd { width: 10px; height: 10px; border-radius: 2.5px; flex: none; display: grid; place-items: center; font-size: 7px; font-weight: 700; color: #fff; background: var(--bd); }
-    .lab .p-xs .src { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; padding: 5px 0; display: grid; align-content: start; gap: 1px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 9px; opacity: 0; transition: opacity .2s ease; }
-    .lab .pitch[data-s="b"] .p-xs .src { opacity: 1; transition: opacity .5s ease 1s; }
-    .lab .p-xs .src i { font-style: normal; }
-    .lab .p-xs .src > span { display: flex; gap: 10px; padding: 1.5px 10px; white-space: nowrap; overflow: hidden; }
-    .lab .p-xs .src em { width: 18px; flex: none; font-style: normal; color: var(--mid); }
-    .lab .p-xs .src .kw { color: #AF52DE; } .lab .p-xs .src .ty { color: var(--sub); } .lab .p-xs .src .cm { color: var(--mid); }
-    .lab .p-xs .src .on { background: transparent; transition: background .2s ease; }
-    .lab .pitch[data-s="b"] .p-xs .src .on { background: var(--accent-dim); transition: background .5s ease 1.5s; }
-
     /* Trails, after its clip: Today two documents side by side, each scrolled on its own; with Trails, a rail of
        markers between them, and the marked passage in each lights up, joined by a band that pinches to its marker */
     .lab .p-tr .st { inset: 22px 0 0; }
@@ -568,12 +538,17 @@
     @media (prefers-reduced-motion: reduce) { .lab .wall { animation: none; } .lab .t { transition: none; } }
     .lab .k-pill .p { background: var(--t); opacity: .28; } .lab .k-pill .p.pl { opacity: .12; } .lab .k-pill .p.po { opacity: .1; border-radius: 9px; } .lab .k-pill .p.ln { border-radius: 3px; opacity: .35; } .lab .k-pill .p.hot { background: var(--a); opacity: 1; }
     .lab .k-name .p { background: var(--t); opacity: .3; border-radius: 3px; } .lab .k-name .p.ic { border-radius: 5px; opacity: .16; } .lab .k-name.on .p.hl { background: var(--a); opacity: .95; }
-    .lab .k-make .p { background: var(--t); opacity: .45; border-radius: 2px; } .lab .k-make .p.bd { opacity: .2; border-radius: 11px; } .lab .k-make .p.ft { opacity: .3; border-radius: 0 0 5px 5px; } .lab .k-make .p.sc { background: var(--c); opacity: 1; border-radius: 6px; } .lab .k-make .p.sl { opacity: .3; } .lab .k-make .p.ty { opacity: .8; } .lab .k-make .p.cu { background: var(--a); opacity: 1; border-radius: 1px; } .lab .k-make .p.hl { background: var(--a); opacity: .9; border-radius: 3px; }
-    .lab .pitch.pic .sw-pic { display: block; width: 100%; aspect-ratio: 433 / 280; min-height: 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.16)) drop-shadow(5px 9px 11px rgba(0,0,0,.15)); }
-    /* on a phone the same card stands up: picture on top, message below */
-    @media (max-width: 759px) { .lab .fw { height: min(620px, 100%); } .lab .sheet::before { display: none; } .lab .sheet .bar { min-height: 56px; padding: 6px 6px 0 20px; gap: 5px; } .lab .sheet .bar b { font-size: 17.5px; }
-      .lab .sheet .scroll { padding: 4px 20px 0; grid-template: auto 1fr auto / minmax(0, 1fr); row-gap: 14px; } .lab .pitch { grid-column: 1; grid-row: 1; margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--rule); gap: 12px; } .lab .sheet .foot { position: sticky; bottom: 0; background: var(--c); padding: 10px 0 20px; } .lab .win.p-aa, .lab .win.p-sub, .lab .win.p-st { zoom: .82; } .lab .sheet .bar b.pkg { font-size: 16px; } .lab .sheet .npmtag { display: none; } .lab .sheet .foot { flex-wrap: nowrap; } .lab .sheet .go { padding: 0 14px; white-space: nowrap; } .lab .sheet .npm { padding: 0 8px; gap: 6px; font-size: 12.5px; white-space: nowrap; } .lab .sheet .npm span { font-size: 12.5px; } .lab .sheet .about { padding: 0; gap: 8px; } .lab .sheet .about h3 { font-size: 16px; } .lab .sheet .about p { font-size: 14px; line-height: 1.55; } }
-
+    .lab .k-make svg { position: absolute; inset: 0; width: 100%; height: 100%; } .lab .k-make .bd { fill: var(--t); opacity: .2; } .lab .k-make .ft, .lab .k-make .sl { fill: var(--t); opacity: .3; } .lab .k-make .sc { fill: var(--c); } .lab .k-make .ln { fill: var(--t); opacity: .5; }
+    .lab .k-make .hl { fill: var(--a); opacity: .3; } .lab .k-make.on .hl { opacity: 0; transform: translateY(56px); transition: transform 2.3s cubic-bezier(.4,0,.6,1) .1s, opacity .4s ease 2.7s; transition-timing-function: linear(0, 0 9%, .25 20%, .25 31%, .5 42%, .5 53%, .75 64%, .75 75%, 1 87%, 1 100%), ease; }
+    .lab .k-make .ck { fill: none; stroke: var(--a); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.1; } .lab .k-make.on .ck { stroke-dashoffset: 0; transition: stroke-dashoffset .28s ease-out var(--d); }
+    .lab .pitch.pic .sw-pic { display: block; width: 100%; height: 100%; min-height: 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.16)) drop-shadow(5px 9px 11px rgba(0,0,0,.15)); }
+    .lab .pitch.pic .sw-pic.flat { filter: none; }
+    /* on a phone the same card stands up, in the same order */
+    @media (max-width: 759px) { .lab .fw { height: min(640px, 100%); } .lab .sheet .knd { left: 20px; top: 19px; } .lab .sheet .bar { padding: 6px 6px 0 20px; gap: 5px; } .lab .sheet .bar b { margin: 34px -130px 0 0; font-size: 21px; line-height: 28px; } .lab .sheet .bar b.pkg { font-size: 19px; }
+      .lab .sheet .scroll { padding: 0 20px; grid-template: auto auto 1fr auto / minmax(0, 1fr); } .lab .sheet .about { padding-top: 6px; min-height: 0; } .lab .sheet .about h3, .lab .sheet .about p { font-size: 14.5px; line-height: 1.5; }
+      .lab .pitch, .lab .pitch.pic { grid-column: 1; padding: 14px 0; min-height: auto; grid-template-rows: none; align-content: start; } .lab .win { width: 100%; height: auto; } .lab .win.bare { width: auto; height: 200px; } .lab .pitch.pic .sw-pic { height: auto; aspect-ratio: var(--ar, 1.55); } .lab .win.p-aa, .lab .win.p-sub, .lab .win.p-st { zoom: .82; }
+      .lab .sheet .foot { grid-column: 1; grid-row: 3; align-self: end; min-height: 46px; font-size: 13.5px; } .lab .sheet .foot span { font-size: 12.5px; text-align: right; }
+      .lab .sheet .acts { grid-row: 4; position: sticky; bottom: 0; flex-direction: row; justify-content: flex-start; padding: 4px 0 18px; background: var(--c); } .lab .sheet .go { padding: 0 14px; white-space: nowrap; } .lab .sheet .npm { padding: 0 8px; gap: 6px; font-size: 12.5px; white-space: nowrap; } .lab .sheet .npm span { font-size: 12.5px; } }
     /* ── AboutStrip: the art band ── */
     .about-strip {
       display: grid; grid-template-columns: minmax(0, 1fr) 220px;
@@ -692,7 +667,7 @@
       <button type="button" class="cl" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></header><div class="grid"></div></div>
     <div class="pop" id="labPop" hidden role="dialog" aria-modal="true" aria-labelledby="labPopT">
       <button class="step side" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="fw" id="labTurn"><div class="sheet" id="labSheet"><div class="bar"><b id="labPopT" aria-live="polite"></b>
+      <div class="fw" id="labTurn"><div class="sheet" id="labSheet"><span class="knd" id="labPopK"></span><div class="bar"><b id="labPopT" aria-live="polite"></b>
         <button class="step in" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="step in" type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="x" type="button" id="labPopX" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
         <div class="scroll" id="labPopB"></div></div><div class="ff" aria-hidden="true"></div></div>
@@ -893,7 +868,7 @@
       link.addEventListener('blur', stop);
     })();
   </script>
-  <script src="/assets/work/pictures.js?v=1"></script>
+  <script src="/assets/work/pictures.js?v=2"></script>
   <script>
     /* Selected Work. One number, `at`, says where the row is; every picture and every name takes its place from it.
        A spring moves that number, so a second click or a finger never makes the cards start over. */
@@ -938,7 +913,7 @@
     draw(); raf = requestAnimationFrame(tick);
   }
   function run() { if (still) { at = goal; v = 0; draw(); return; } if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
-  function label() { var c = goal; $(".sw-go.p").setAttribute("aria-disabled", c === 0); $(".sw-go.n").setAttribute("aria-disabled", c === N - 1); ns.forEach(function (n, i) { if (i === c) n.el.setAttribute("aria-current", "true"); else n.el.removeAttribute("aria-current"); }); cs.forEach(function (k, i) { k.el.classList.toggle("on", i === c); k.el.tabIndex = i === c ? 0 : -1; k.el.setAttribute("aria-hidden", i !== c); }); under.innerHTML = '<span>' + WORK[c].name + ". </span>" + WORK[c].line; ns.forEach(function (n, i) { n.el.tabIndex = i === c ? 0 : -1; }); }
+  function label() { var c = goal; $(".sw-go.p").setAttribute("aria-disabled", c === 0); $(".sw-go.n").setAttribute("aria-disabled", c === N - 1); var had = document.activeElement; if (had && had.matches(".sw-go[aria-disabled=true]")) $(had.matches(".p") ? ".sw-go.n" : ".sw-go.p").focus({ preventScroll: true }); ns.forEach(function (n, i) { if (i === c) n.el.setAttribute("aria-current", "true"); else n.el.removeAttribute("aria-current"); }); cs.forEach(function (k, i) { k.el.classList.toggle("on", i === c); k.el.tabIndex = i === c ? 0 : -1; k.el.setAttribute("aria-hidden", i !== c); }); under.innerHTML = '<span>' + WORK[c].name + ". </span>" + WORK[c].line; ns.forEach(function (n, i) { n.el.tabIndex = i === c ? 0 : -1; }); }
   // only the picture in the middle plays, once, after it has arrived; the others rest on their last frame
   var mid = -1, wait = 0, seen = false;
   function show(ms) { var c = goal; if (c === mid || !seen || still) return; clearTimeout(wait); if (mid >= 0) cs[mid].pic.rest(); mid = c; cs[c].pic.first(); wait = setTimeout(cs[c].pic.play, ms); }
@@ -978,27 +953,27 @@
   var INFO = {
     "Substrate": { url: "/projects/substrate.html", kind: "more",
       title: "Run a swarm of AI agents without holding it all in your head.",
-      text: "With several agents working at once, you have to keep track of what each one did, what is waiting on you, and whether \u201cdone\u201d really means done. Overseeing AI agents is the most tiring kind of AI work: people who do a lot of it report 14% more mental effort. Substrate turns a goal into a plan with exit criteria you approve, then shows the whole swarm from your menu bar and asks only when it needs you.",
+      text: "Overseeing agents is the most tiring kind of AI work: people who do a lot of it report 14% more mental effort. Substrate turns a goal into a plan you approve, then asks only when it needs you.",
       src: ["Harvard Business Review and BCG, March 2026", "https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry"] },
     "Tags": { url: "https://www.youtube.com/watch?v=SrWk4_VLGWA", kind: "demo",
       title: "Tag a message now, find it later by the tag.",
-      text: "You remember the address or recipe someone sent you, but not when, or even who sent it, so scrolling back and searching don\u2019t help. Tags is a feature concept for iMessage: press and hold any message to give it a tag like #food, then tap that tag in search to see every message you saved with it, from every conversation." },
+      text: "You remember the recipe someone sent you, but not when, or even who sent it. In this concept for iMessage, you press and hold a message to give it a tag like #food, then tap that tag in search to see everything you saved with it." },
     "agent-approvals": { url: "/agent-approvals/", kind: "more", npm: "npm i agent-approvals",
       title: "The interface for the moment an AI agent needs a person.",
-      text: "When every request looks the same, people stop reading: Anthropic found users approve about 93% of permission prompts. agent-approvals is a set of React components that clear routine requests in one click, and make anything that can\u2019t be undone, like a refund, wait for a 1.2 second hold.",
+      text: "When every request looks the same, people stop reading: Anthropic found users approve about 93% of permission prompts. These React components clear routine requests in one click, and make a refund wait for a 1.2 second hold.",
       src: ["Anthropic, How we contain Claude across products, May 2026", "https://www.anthropic.com/engineering/how-we-contain-claude"] },
     "Starling": { url: "/projects/starling.html", kind: "more", also: ["Part of Smart Find", "/projects/smart-find.html"],
       title: "One press, and your tabs sort themselves into named groups.",
-      text: "Too many tabs is common enough to have a name: tab hoarding. Finding one means reading tiny titles one by one, and sorting them by hand takes longer than it is worth. Starling is a browser with one Organize button. It reads every tab, puts related pages together by topic, and names each group in about a second. Groups you named stay yours." },
+      text: "Finding one tab means reading tiny titles one by one, and sorting them by hand takes longer than it is worth. Starling reads every tab and names each group in about a second. Groups you named stay yours." },
     "Prompted Find": { url: "/projects/promptedfind.html", kind: "more", also: ["Part of Smart Find", "/projects/smart-find.html"],
       title: "Ask a question about a video. Land on the moment that answers it.",
-      text: "A document has headings and a table of contents. A video only has time, so finding one part of a 74 minute talk means dragging the scrubber and guessing. Prompted Find breaks a long video into labeled parts by meaning. Ask a question, and the parts that answer it light up on the timeline. One click jumps there." },
+      text: "A document has headings. A video only has time, so finding one part of a 74 minute talk means dragging and guessing. Prompted Find breaks the video into labeled parts, and the ones that answer you light up." },
     "Xcode Symbol Browser": { url: "/projects/xcode-symbol-browser.html", kind: "more",
       title: "Browse a codebase by its symbols, and see the code without opening a file.",
-      text: "In a codebase you don\u2019t know, finding one function means guessing which file it is in. Xcode Symbol Browser is a concept for Xcode that shows what is in the code, not where it is kept: modules, then types, then members, side by side in columns. Pick one, and its code opens right below. It began as a 2024 prototype for finding your way around a new codebase." },
+      text: "In a codebase you don\u2019t know, finding one function means guessing which file it is in. This concept for Xcode shows what is in the code instead: modules, then types, then members, side by side." },
     "Trails": { url: "https://youtu.be/BYO3REaPhIc", kind: "demo",
       title: "Read a document and everything it cites, side by side.",
-      text: "When a paper points to dozens of sources, checking each one means switching tabs and losing your place. Trails is a Safari feature that keeps your main document on the left and opens what it cites on the right, whether that is a web page, a PDF or a video. As you scroll, each source opens at the exact part being cited, joined to the line that cites it. Follow a source\u2019s own references, and they open in the next pane." }
+      text: "Checking dozens of sources means switching tabs and losing your place. Trails is a concept for Safari that opens each source at the exact part being cited, joined to the line that cites it." }
   };
   var N = PIECES.length;
   function lum(hex) { var v = [1, 3, 5].map(function (i) { var c = parseInt(hex.substr(i, 2), 16) / 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
@@ -1087,13 +1062,8 @@
   var BUSY = '<span class="stt"><i class="spin"></i>Working</span>';
   function bub(w, me, x) { return '<div class="bub' + (me ? ' me' : '') + '"' + (x || '') + '><span class="sk" style="--w:' + w + 'px"></span></div>'; }
   var THREAD = [70, 0, 50, 1, 84, 1, 46, 0, 62, 1, 40, 0, 76, 0, 52, 1, 66, 1, 44, 0, 72, 1, 58, 0].reduce(function (h, v, i, a) { return i % 2 ? h : h + bub(v, a[i + 1]); }, '');
-  // Xcode Symbol Browser, Today: a file tree, and lines of code beside it
   // a web page, drawn: a heading and a few lines
   var PAGE = '<div class="pg"><span class="sk" style="width:46%;height:9px"></span><span class="sk" style="width:90%"></span><span class="sk" style="width:82%"></span><span class="sk" style="width:86%"></span><span class="sk" style="width:58%"></span></div>';
-  var FILES = [["Sources", 0, 1], ["App", 1, 1], ["AppDelegate.swift", 2], ["Models", 1, 1], ["Branch.swift", 2], ["Commit.swift", 2], ["GitRepository.swift", 2], ["Remote.swift", 2], ["Views", 1, 1], ["CommitList.swift", 2], ["DiffView.swift", 2], ["Sidebar.swift", 2], ["Utilities", 1, 1], ["Extensions.swift", 2], ["Shell.swift", 2]].reduce(function (h, f) { return h + '<div class="f' + (f[2] ? ' dir' : '') + '" style="--in:' + f[1] + '"><i></i>' + f[0] + '</div>'; }, '');
-  var CODE = [40, 72, 64, 30, 0, 56, 80, 68, 44, 0, 62, 76, 38].reduce(function (h, w) { return h + (w ? '<span class="sk" style="width:' + w + '%"></span>' : '<span></span>'); }, '');
-  // Xcode Symbol Browser, after: a run of symbols of one kind, each with its letter badge; one may be picked
-  function sym(k, c, names, pick, how) { return names.reduce(function (h, n, i) { return h + '<span' + (i === pick ? ' class="' + how + '"' : '') + '><b class="bd" style="--bd:' + c + '">' + k + '</b><s class="nm">' + n + '</s></span>'; }, ''); }
   // Trails: two documents side by side, a heading and lines of text in each
   function doc(side, ws) { var l = ws.concat(ws).reduce(function (h, w) { return h + '<span class="sk" style="width:' + w + '%"></span>'; }, ''); return '<div class="doc ' + side + '"><div class="ls"><span class="sk h"></span>' + l + '</div></div>'; }
   var DOC_L = doc("l", [92, 86, 90, 70, 0, 88, 94, 84, 60, 0, 90, 82, 76]), DOC_R = doc("r", [88, 94, 72, 0, 90, 84, 92, 66, 0, 86, 90, 80, 58]);
@@ -1114,19 +1084,17 @@
     "Prompted Find": { cls: "p-pf", b: "Prompted Find",
       a: '<div class="vid"><i></i></div><div class="bar"><b class="ph"></b></div><div class="tm"><span>0:00</span><span>1:14:31</span></div>',
       bb: '<div class="vid"><i></i></div><div class="ask"><span>Where do they talk about landing?</span><em>Landing &middot; 29:48</em></div><div class="segs"><i style="--d:.3s"></i><i style="--d:.4s"></i><i class="hit" style="--d:.5s"></i><i style="--d:.6s"></i><b class="ph"></b></div><div class="lbls"><span>Mission</span><span>Heat shields</span><span class="hit">Landing</span><span>Q&amp;A</span></div>' },
-    "Xcode Symbol Browser": { cls: "p-xs", b: "Symbol Browser",
-      a: '<div class="nav"><div class="tree">' + FILES + FILES + '</div></div><div class="code">' + CODE + '</div>',
-      bb: '<div class="cols"><div class="col" style="--d:.1s">' + sym("A", "#8E8E93", ["QueryEngine", "SourceControl", "SPMBuildCore", "SPMSQLite3", "Workspace"], 1, "via") + '</div><div class="col" style="--d:.4s">' + sym("C", "#AF52DE", ["GitRepository"]) + sym("S", "#AE52C2", ["Hash", "Commit", "Tree"], 2, "via") + sym("E", "#D9782D", ["Location"]) + '</div><div class="col" style="--d:.7s">' + sym("P", "#34C759", ["location", "contents"], 1, "on") + sym("M", "#3E83D6", ["init(location:\u2026)"]) + '</div></div>' +
-        '<div class="src"><span><em>346</em><span><i class="kw">public struct</i> <i class="ty">Tree</i> {</span></span><span><em>347</em><span>&nbsp; <i class="kw">public let</i> location: <i class="ty">Location</i></span></span><span class="on"><em>348</em><span>&nbsp; <i class="kw">public let</i> contents: [<i class="ty">Entry</i>]</span></span><span><em>350</em><span>&nbsp; <i class="kw">public init</i>(location: <i class="ty">Location</i>, \u2026)</span></span></div>' },
     "Trails": { cls: "p-tr", b: "Trails",
       a: '<div class="tabs">' + new Array(9).join('<i></i>') + '<b class="cur"></b></div><div class="pgx">' + DOC_L.replace('doc l', 'doc one') + '</div>',
       bb: DOC_L + '<div class="doc r v"><div class="vid2"><i></i></div><div class="ls">' + DOC_R.split('<div class="ls">')[1] + '<div class="hl" style="left:6%;width:39%;top:52%"></div>' +
         '<div class="rail"><i style="top:12.8%;background:var(--imsg)"></i><i style="top:29%;background:var(--ok)"></i><i style="top:45.3%;background:var(--red)"></i><i style="top:73%;background:var(--warn)"></i></div>' +
         '<svg class="beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="45,52 48.5,44 51.5,44 56.5,20 56.5,34 51.5,48 48.5,48 45,65"/><path d="M45 58.5 C 47 58.5, 47 46, 50 46 S 54 27, 56.5 27"/></svg>' }
   };
+  // these three have their own picture on the back, the one on the printed card
+  var BACK = { "Rapid UI Prototyping": "rapidBack", "Session Indicator": "siBack", "Xcode Symbol Browser": "xcodeBack" };
   var ptimer = 0;
   function pitch(name) {
-    var P = PITCH[name], el = document.createElement("div"); el.className = "pitch"; if (!P) { el.className = "pitch pic"; el.innerHTML = '<span class="sw-pic"></span>'; var mv = workPic(el.firstChild, PIC[name]); mv.first(); ptimer = setTimeout(mv.play, 900); return el; } el.dataset.s = "a";
+    var P = PITCH[name], el = document.createElement("div"); el.className = "pitch"; if (!P) { el.className = "pitch pic"; el.innerHTML = '<span class="sw-pic"></span>'; var back = BACK[name], mv = workPic(el.firstChild, back || PIC[name], window.innerWidth < 760); if (back) el.firstChild.classList.add("flat"); mv.first(); ptimer = setTimeout(mv.play, 900); return el; } el.dataset.s = "a";
     var win = '<div class="st a">' + P.a + '</div><div class="st b">' + P.bb + '</div>';
     el.innerHTML = '<div class="ptop"><span class="seg2" role="group" aria-label="Compare"><button type="button" data-v="a">Today</button><button type="button" data-v="b">' + P.b + '</button></span></div><div class="win ' + P.cls + '" aria-hidden="true">' + (P.top || (P.bare ? '' : CHROME)) + win + '</div>';
     if (P.bare) el.querySelector(".win").classList.add("bare");
@@ -1139,6 +1107,9 @@
 
   var pop = document.getElementById("labPop"), sheet = document.getElementById("labSheet"), last = null, pushed = false, shown = null;
   function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // what each piece is, above its name
+  var KIND = { "Rapid UI Prototyping": "Claude Code skills", "Prompted Find": "Video feature", "Session Indicator": "Mac menu bar", "Smart Find": "Mac feature", "Xcode Symbol Browser": "Xcode feature",
+    "Starling": "Mac browser", "Trails": "Safari feature", "Substrate": "Mac menu bar", "Tags": "iMessage feature", "agent-approvals": "React components" };
   var GO = { more: ["Learn more", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
     demo: ["Watch demo", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>'] };
   function key(name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
@@ -1147,10 +1118,12 @@
   function openPop(pc, from, push, stepped) {
     var d = INFO[pc[0]], body = document.getElementById("labPopB"); shown = pc;
     sheet.style.setProperty("--c", paper(0)); sheet.style.setProperty("--t", inkBar(paper(0)));
-    var pt = document.getElementById("labPopT"); pt.className = pc[2] ? "pkg" : ""; pt.innerHTML = '<i class="od" style="background:' + dotc(pc) + '"></i>' + esc(pc[0]) + (pc[2] ? ' <span class="npmtag">npm</span>' : '');
-    body.innerHTML = ""; body.appendChild(pitch(pc[0]));
+    var pt = document.getElementById("labPopT"); pt.className = pc[2] ? "pkg" : ""; document.getElementById("labPopK").innerHTML = '<i class="od" style="background:' + dotc(pc) + '"></i>' + KIND[pc[0]]; pt.innerHTML = esc(pc[0]) + (pc[2] ? ' <span class="npmtag">npm</span>' : '');
     var g = GO[d.kind], ext = d.url.charAt(0) !== "/";
-    body.insertAdjacentHTML("beforeend", '<div class="about"><h3>' + esc(d.title) + '</h3>' + (d.text ? '<p>' + esc(d.text).replace(/agent-approvals/g, '<span class="nw">agent-approvals</span>') + '</p>' : '') + (d.src ? '<p class="src">Source: <a href="' + d.src[1] + '" target="_blank" rel="noopener">' + esc(d.src[0]) + '</a></p>' : '') + '</div><div class="foot"><a class="go" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (d.kind === "demo" ? g[1] + g[0] : g[0] + g[1]) + '</a>' + (d.npm ? '<button type="button" class="npm" aria-label="Copy ' + d.npm + '">' + d.npm + '<span>Copy</span></button>' : '') + (d.also ? '<a class="also" href="' + d.also[1] + '">' + esc(d.also[0]) + '</a>' : '') + '</div>');
+    body.innerHTML = '<div class="about"><h3>' + esc(d.title).replace("30-second", '<span class="nw">30-second</span>') + '</h3> <p>' + esc(d.text).replace(/agent-approvals/g, '<span class="nw">agent-approvals</span>') + '</p></div>' +
+      '<div class="acts"><a class="go" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (d.kind === "demo" ? g[1] + g[0] : g[0] + g[1]) + '</a>' + (d.npm ? '<button type="button" class="npm" aria-label="Copy ' + d.npm + '">' + d.npm + '<span>Copy</span></button>' : '') + '</div>' +
+      '<div class="foot"><i class="nw">Ladan Johari</i>' + (d.src ? '<span class="src">Source: <a href="' + d.src[1] + '" target="_blank" rel="noopener">' + esc(d.src[0]) + '</a></span>' : d.also ? '<a class="also" href="' + d.also[1] + '">' + esc(d.also[0]) + '</a>' : '<span>ladanjohari.com</span>') + '</div>';
+    body.insertBefore(pitch(pc[0]), body.lastChild);
     var cp = body.querySelector(".npm");
     if (cp) cp.addEventListener("click", function () { var t = cp.querySelector("span"); (navigator.clipboard ? navigator.clipboard.writeText(d.npm) : Promise.reject()).then(function () { t.textContent = "Copied"; setTimeout(function () { t.textContent = "Copy"; }, 1600); }, function () {}); });
     if (!stepped) walk = !wall.hidden || PIECES.indexOf(pc) < 0 ? ALL : PIECES;
@@ -1191,7 +1164,11 @@
     shelf.classList.add("still"); if (b._s) b._s.stop(); if (flipB) { flipB.classList.remove("away"); flipB = b; b.classList.add("away"); }
     void shelf.offsetWidth; shelf.classList.remove("still");
     pop.classList.add("flip"); openPop(pc, b, false, true); history.replaceState({ lab: key(pc[0]) }, "", "#lab-" + key(pc[0]));
-    if (focus && focus.matches && focus.matches(".step")) focus.focus({ preventScroll: true });
+    if (focus && focus.matches && focus.matches(".step")) {
+      // at an end its arrow goes away, so the keyboard moves to the other one
+      if (focus.getAttribute("aria-disabled") === "true") focus = pop.querySelector((focus.matches(".side") ? ".side" : "#labTurn .in") + '[data-step="' + -focus.dataset.step + '"]');
+      focus.focus({ preventScroll: true });
+    }
     if (move) pass(d, old);
   }
   // one card slides out while the next slides in, both on the same curve; a quick second click starts from where they are
@@ -1223,14 +1200,16 @@
     else if (location.hash.indexOf("#lab-") === 0) history.replaceState(null, "", location.pathname);
   }
   document.getElementById("labPopX").addEventListener("click", closePop);
-  pop.addEventListener("click", function (e) { if (!passing && !sheet.contains(e.target) && !e.target.closest(".step")) closePop(); });
+  // a quick extra click where the last arrow just was does nothing
+  function gone(e) { return [].some.call(pop.querySelectorAll('.step.side[aria-disabled="true"]'), function (b) { var r = b.getBoundingClientRect(); return r.width && e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8; }); }
+  pop.addEventListener("click", function (e) { if (!passing && !sheet.contains(e.target) && !e.target.closest(".step") && !gone(e)) closePop(); });
   document.addEventListener("keydown", function (e) {
     if (pop.hidden) return;
     if (e.key === "Escape") { e.preventDefault(); closePop(); return; }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); return; }
     if (e.key !== "Tab") return;
     // keep focus inside the pop-up
-    var f = [].slice.call(pop.querySelectorAll("button, a[href]")).filter(function (x) { return x.getClientRects().length && !ff.contains(x) && !x.closest(".gh"); }); if (!f.length) return;
+    var f = [].slice.call(pop.querySelectorAll("button, a[href]")).filter(function (x) { return x.getClientRects().length && getComputedStyle(x).visibility !== "hidden" && !ff.contains(x) && !x.closest(".gh"); }); if (!f.length) return;
     var first = f[0], end = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
     else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
@@ -1295,10 +1274,11 @@
 
   /* See all work: the Lab pieces and the selected ones together. The selected ones have a drawing in the Lab's style, and their pop-up shows their picture. */
   var MORE = [["Rapid UI Prototyping", "", false, "make", "#D77757", "#FFFFFF"], ["Prompted Find", "", false, "find", "#5856D6", "#FF453A"], ["Session Indicator", "", false, "pill", "#FF9500", "#FFFFFF"], ["Smart Find", "", false, "name", "#3B7BF6", "#FFFFFF"], ["Xcode Symbol Browser", "", false, "cols", "#2B57A3", "#6FA0FF"]], PIC = {};
-  // a small Mac: a command is typed at the bottom of its screen, and its line lights up
-  ACTS.make = { n: 13, cls: ["bd", "bd ft", "sc", "sl", "sl", "", "", "", "", "", "ty", "cu", "hl"], d: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .3, .3, 1],
-    a: [[22.9, 30, 54.3, 55.5], [28.8, 85.5, 42.5, 7.1], [28.2, 34.7, 43.7, 36.6], [28.2, 77.2, 10.6, 2.4], [51.8, 77.2, 20.1, 2.4], [32.9, 38.9, 22.4, 2.4], [32.9, 44, 10.6, 2.4], [32.9, 49.2, 13, 2.4], [32.9, 54.4, 13, 2.4], [32.9, 59.6, 10.6, 2.4], [32.9, 65.9, 0, 2.4], [34.1, 64.9, 1.2, 4.2], [30.5, 37.7, 0, 4.7]],
-    b: [[22.9, 30, 54.3, 55.5], [28.8, 85.5, 42.5, 7.1], [28.2, 34.7, 43.7, 36.6], [28.2, 77.2, 10.6, 2.4], [51.8, 77.2, 20.1, 2.4], [32.9, 38.9, 22.4, 2.4], [32.9, 44, 10.6, 2.4], [32.9, 49.2, 13, 2.4], [32.9, 54.4, 13, 2.4], [32.9, 59.6, 10.6, 2.4], [32.9, 65.9, 22.4, 2.4], [56.5, 64.9, 1.2, 4.2], [30.5, 37.7, 38.9, 4.7]] };
+  // a small Mac: the light goes down its five commands and checks each one
+  ACTS.make = { n: 0, a: [], b: [], svg: (function () {
+    var h = '<svg viewBox="0 0 192 220" aria-hidden="true"><rect class="ft" x="54" y="174" width="84" height="16" rx="5"/><rect class="bd" x="43" y="62" width="106" height="114" rx="12"/><rect class="sc" x="52" y="71" width="88" height="76" rx="7"/><rect class="sl" x="52" y="158" width="22" height="4" rx="2"/><rect class="sl" x="98" y="158" width="42" height="4" rx="2"/><rect class="hl" x="55" y="74.5" width="82" height="13" rx="3.5"/>';
+    [48, 24, 30, 30, 26].forEach(function (w, i) { var y = 81 + i * 14; h += '<rect class="ln" x="75" y="' + (y - 2) + '" width="' + w + '" height="4" rx="2"/><path class="ck" pathLength="1" style="--d:' + (.25 + i * .5) + 's" d="M61 ' + y + 'l2.8 2.8 5-5.6"/>'; });
+    return h + '</svg>'; })() };
   ACTS.pill = { n: 13, cls: ["pl", "", "", "hot", "", "", "po", "", "ln", "hot", "ln", "", "ln"], d: [0, .1, .16, .22, .28, .34, .5, .7, .7, .8, .8, .9, .9],
     a: [[44, 32, 12, 13], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [47, 36, 4.6, 5], [16, 52, 68, 0], [22, 56, 0, 0], [31, 57, 0, 3], [22, 56, 0, 0], [31, 57, 0, 3], [22, 56, 0, 0], [31, 57, 0, 3]],
     b: [[24, 32, 52, 13], [30, 36, 4.6, 5], [39, 36, 4.6, 5], [48, 36, 4.6, 5], [57, 36, 4.6, 5], [66, 36, 4.6, 5], [16, 52, 68, 38], [22, 58, 4.6, 5], [31, 59, 34, 3], [22, 68.5, 4.6, 5], [31, 69.5, 44, 3], [22, 79, 4.6, 5], [31, 80, 28, 3]] };
@@ -1306,9 +1286,9 @@
     a: [[10, 33, 16, 14], [32, 35, 56, 4], [32, 42, 50, 3], [10, 53, 16, 14], [32, 55, 56, 4], [32, 62, 46, 3], [10, 73, 16, 14], [32, 75, 56, 4], [32, 82, 52, 3]],
     b: [[10, 33, 16, 14], [32, 34, 34, 6.5], [32, 43, 20, 2.5], [10, 53, 16, 14], [32, 54, 44, 6.5], [32, 63, 24, 2.5], [10, 73, 16, 14], [32, 74, 28, 6.5], [32, 83, 18, 2.5]] };
   var SAY = {
-    "Rapid UI Prototyping": "Say your idea in one sentence, and /prototype builds three working versions to pick from. Then /test checks the one you picked, /craft works on how it feels, /video films it in 30 seconds, and /page puts it all on one page to share.",
-    "Session Indicator": "With several agents running, you keep switching windows to see which one is done and which one is stuck. Session Indicator gives each one a dot in the menu bar. Motion means it is working, color means it needs you. Open the list and approve from there.",
-    "Smart Find": "Your Mac names things by rule: a date, a number, or just Untitled. Smart Find reads what is inside instead. One press sorts your tabs, one click names a screenshot, and a few words bring the right window to the front." };
+    "Rapid UI Prototyping": "You pick and correct at every step, so what comes out still has your taste.",
+    "Session Indicator": "With several agents running, you keep switching windows to see which one is done and which one is stuck. Here each one is a dot, and you can answer it from the menu.",
+    "Smart Find": "Most names on a Mac follow a rule: a date, a number, or just Untitled. Smart Find reads what is inside instead, and works in the browser, Finder and Spotlight." };
   document.querySelectorAll(".sw-card").forEach(function (c) { var n = c.dataset.name; PIC[n] = c.dataset.id; if (!INFO[n]) INFO[n] = { url: c.getAttribute("href"), kind: "more", title: c.dataset.line, text: SAY[n] || "" }; });
   // the same order as Selected Work, then the rest of the Lab
   var ALL = MORE.concat(PIECES);
