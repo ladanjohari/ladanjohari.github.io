@@ -286,7 +286,7 @@
     .lab .sheet { --r: 16px; position: relative; background: var(--c); border-radius: var(--r); width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
     .lab .sheet .bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 10px 0 32px; align-items: flex-start; color: var(--ink); }
     /* laid out like the backs of the printed cards (8.5 by 5.5): what it is, its name, the words, the link at the right,
-       the picture across the middle, and a line with the name at the foot */
+       and the picture across the middle */
     .lab .sheet .knd { position: absolute; left: 32px; top: 26px; font-size: 13px; line-height: 18px; color: var(--mid); display: flex; align-items: center; }
     .lab .sheet .bar b { flex: 1; min-width: 0; margin-top: 35px; line-height: 32px; font-size: 25px; font-weight: inherit; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* a package keeps its name in code type, with npm beside it in the pop-up */
@@ -305,7 +305,7 @@
     .lab .sheet .src a { color: inherit; text-underline-offset: 2px; }
     .lab .sheet .src a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
     .lab .sheet .acts { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 8px; }
-    .lab .sheet .foot { grid-column: 1 / 3; min-height: 58px; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14.5px; color: var(--ink); } .lab .sheet .foot i { font-style: normal; } .lab .sheet .foot span { color: var(--mid); font-size: 13px; }
+    .lab .sheet .foot { grid-column: 1 / 3; min-height: 48px; display: flex; align-items: center; justify-content: flex-end; }
     .lab .sheet .npm { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background .2s ease; }
     .lab .sheet .npm span { color: var(--mid); font-size: 13px; }
     @media (hover: hover) and (pointer: fine) { .lab .sheet .npm:hover { background: var(--panel); } }
@@ -547,7 +547,7 @@
     @media (max-width: 759px) { .lab .fw { height: min(640px, 100%); } .lab .sheet .knd { left: 20px; top: 19px; } .lab .sheet .bar { padding: 6px 6px 0 20px; gap: 5px; } .lab .sheet .bar b { margin: 34px -130px 0 0; font-size: 21px; line-height: 28px; } .lab .sheet .bar b.pkg { font-size: 19px; }
       .lab .sheet .scroll { padding: 0 20px; grid-template: auto auto 1fr auto / minmax(0, 1fr); } .lab .sheet .about { padding-top: 6px; min-height: 0; } .lab .sheet .about h3, .lab .sheet .about p { font-size: 14.5px; line-height: 1.5; }
       .lab .pitch, .lab .pitch.pic { grid-column: 1; padding: 14px 0; min-height: auto; grid-template-rows: none; align-content: start; } .lab .win { width: 100%; height: auto; } .lab .win.bare { width: auto; height: 200px; } .lab .pitch.pic .sw-pic { height: auto; aspect-ratio: var(--ar, 1.55); } .lab .win.p-aa, .lab .win.p-sub, .lab .win.p-st { zoom: .82; }
-      .lab .sheet .foot { grid-column: 1; grid-row: 3; align-self: end; min-height: 46px; font-size: 13.5px; } .lab .sheet .foot span { font-size: 12.5px; text-align: right; }
+      .lab .sheet .foot { grid-column: 1; grid-row: 3; align-self: end; min-height: 0; justify-content: flex-start; } .lab .sheet .src { font-size: 12.5px; } .lab .sheet .also { padding: 0; margin: 0; }
       .lab .sheet .acts { grid-row: 4; position: sticky; bottom: 0; flex-direction: row; justify-content: flex-start; padding: 4px 0 18px; background: var(--c); } .lab .sheet .go { padding: 0 14px; white-space: nowrap; } .lab .sheet .npm { padding: 0 8px; gap: 6px; font-size: 12.5px; white-space: nowrap; } .lab .sheet .npm span { font-size: 12.5px; } }
     /* ── AboutStrip: the art band ── */
     .about-strip {
@@ -1122,7 +1122,7 @@
     var g = GO[d.kind], ext = d.url.charAt(0) !== "/";
     body.innerHTML = '<div class="about"><h3>' + esc(d.title).replace("30-second", '<span class="nw">30-second</span>') + '</h3> <p>' + esc(d.text).replace(/agent-approvals/g, '<span class="nw">agent-approvals</span>') + '</p></div>' +
       '<div class="acts"><a class="go" href="' + d.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (d.kind === "demo" ? g[1] + g[0] : g[0] + g[1]) + '</a>' + (d.npm ? '<button type="button" class="npm" aria-label="Copy ' + d.npm + '">' + d.npm + '<span>Copy</span></button>' : '') + '</div>' +
-      '<div class="foot"><i class="nw">Ladan Johari</i>' + (d.src ? '<span class="src">Source: <a href="' + d.src[1] + '" target="_blank" rel="noopener">' + esc(d.src[0]) + '</a></span>' : d.also ? '<a class="also" href="' + d.also[1] + '">' + esc(d.also[0]) + '</a>' : '<span>ladanjohari.com</span>') + '</div>';
+      '<div class="foot">' + (d.src ? '<span class="src">Source: <a href="' + d.src[1] + '" target="_blank" rel="noopener">' + esc(d.src[0]) + '</a></span>' : d.also ? '<a class="also" href="' + d.also[1] + '">' + esc(d.also[0]) + '</a>' : '') + '</div>';
     body.insertBefore(pitch(pc[0]), body.lastChild);
     var cp = body.querySelector(".npm");
     if (cp) cp.addEventListener("click", function () { var t = cp.querySelector("span"); (navigator.clipboard ? navigator.clipboard.writeText(d.npm) : Promise.reject()).then(function () { t.textContent = "Copied"; setTimeout(function () { t.textContent = "Copy"; }, 1600); }, function () {}); });
