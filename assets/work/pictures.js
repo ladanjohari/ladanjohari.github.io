@@ -20,10 +20,10 @@ function chev(x,y,col){return L('M'+x+' '+(y-3.6)+'l3.6 3.6-3.6 3.6',col,1.5)}
 
 // Rapid UI: /prototype typed into the Mac
 S.rapid={d:3.6,f:function(t){
-  var k=typed('/prototype',p(t,.5,1.4)),hop=Math.abs(Math.sin(p(t,1.7,2.7)*Math.PI*2))*22,sc=280/1279,on=o(p(t,1.5,1.7)),h='<image href="/assets/work/rapid.webp" width="1200" height="1279"/>';
-  h+=r(190,186,190,150,0,'#FDFCFA')+'<svg x="190" y="'+(186-hop)+'" width="190" height="150" viewBox="190 186 190 150"><image href="/assets/work/rapid.webp" width="1200" height="1279"/></svg>';
-  if(on)h+='<g opacity="'+on+'">'+r(192,370,828,56,8,'#F6DDD2')+T(200,411,'&gt;',42,'#777','start',400,'Menlo,monospace')+T(248,411,'/prototype',38.4,K,'start',500,'Menlo,monospace')+'</g>';
-  h+=r(238,694,300,52,0,'#FDFCFA')+T(246,734,k,38.4,K,'start',400,'Menlo,monospace')+((t%1<.55||t<1.5)?r(246+k.length*23.1,700,19,37,0,'#777'):'');
+  var k=typed('/prototype',p(t,.5,1.4)),hop=Math.abs(Math.sin(p(t,1.7,2.7)*Math.PI*2))*22,sc=280/1279,on=o(p(t,1.5,1.7)),h='<image href="/assets/work/rapid'+(night.matches?'-dark':'')+'.webp" width="1200" height="1279"/>';
+  h+=r(190,186,190,150,0,'var(--scr)')+'<svg x="190" y="'+(186-hop)+'" width="190" height="150" viewBox="190 186 190 150"><image href="/assets/work/rapid'+(night.matches?'-dark':'')+'.webp" width="1200" height="1279"/></svg>';
+  if(on)h+='<g opacity="'+on+'">'+r(192,370,828,56,8,'var(--pick)')+T(200,411,'&gt;',42,'var(--soft)','start',400,'Menlo,monospace')+T(248,411,'/prototype',38.4,'var(--type)','start',500,'Menlo,monospace')+'</g>';
+  h+=r(238,694,300,52,0,'var(--scr)')+T(246,734,k,38.4,'var(--type)','start',400,'Menlo,monospace')+((t%1<.55||t<1.5)?r(246+k.length*23.1,700,19,37,0,'var(--soft)'):'');
   return g(85,0,'scale('+sc+')',h)}};
 
 // Prompted Find: ask Siri, and the film goes back to the map
@@ -101,7 +101,7 @@ function same(a,b){
     y=ny}
   while(x){nx=x.nextSibling;a.removeChild(x);x=nx}
 }
-function load(){['rapid','laptop','snow','map','beams-'+(night.matches?'dark':'light')].forEach(function(n){var i=new Image();i.src='/assets/work/'+n+'.webp';if(i.decode)i.decode().catch(function(){})})}
+function load(){['rapid'+(night.matches?'-dark':''),'laptop','snow','map','beams-'+(night.matches?'dark':'light')].forEach(function(n){var i=new Image();i.src='/assets/work/'+n+'.webp';if(i.decode)i.decode().catch(function(){})})}
 window.workPic=function(host,name){
   var s=S[name],id='w'+(uid++)+'_',raf=0,now=s.d,rate=Math.max(1,s.d/LONGEST);host.innerHTML='<svg viewBox="0 0 433 280" aria-hidden="true" focusable="false"></svg>';var v=host.firstChild;
   function at(t){now=t;box.innerHTML=s.f(t,id);same(v,box)}
